@@ -1,6 +1,6 @@
 # SwiftyCitizen Current Status
 
-Last verified: October 18, 2026
+Last verified: December 13, 2026
 
 ## Current state
 
@@ -50,7 +50,14 @@ The value-rebuild plan is complete. No product slice is prioritized next; the re
 - **Audio** (`volume_up`) — complete via `SpeechManager` (AVSpeechSynthesizer) in the flashcard session.
 - **On-device accessibility review** (VoiceOver + Dynamic Type at max text sizes) — needs a real iPhone; lowest priority, last on the roadmap (see engineering-hygiene item 4).
 - **Merge the three overlapping Progress specs** into one — a design decision, reported not merged.
-- **SwiftyCitizenCore package migration** (architectural, in progress) — pure-domain types moved into a local Swift package `Packages/SwiftyCitizenCore`; the app consumes them via `import SwiftyCitizenCore`. Committed on branch `feat/swiftycitizencore-integration` and opened as PR #30 (`refactor: integrate pure-domain types into SwiftyCitizenCore package`, base `main`, label `type:refactor`). Spec: `docs/plan/domain-package.md`; tracking: `odd/tasks/swiftycitizencore-integration.md`. Verification (T4) is pending: the app build and the full 282-test suite still need Xcode to trust the local package once, because `xcodebuild` cannot resolve a local package headlessly (`Unable to resolve module dependency: "SwiftyCitizenCore"` is a resolution error, not a type error).
+- **SwiftyCitizenCore package migration** — COMPLETE (PR #30 merged as `c263d74`, 2026-12-13): pure-domain types live in the local Swift package `Packages/SwiftyCitizenCore` (manifest `Package.swift`, swift-tools 5.9, iOS 17); the app consumes them via `import SwiftyCitizenCore`; the `QuestionAttempt.snapshot` SwiftData bridge stays app-side. T4 verified: the CI gate was fully green on the PR (Build / Lint / Docs lint / Test on `xcode-27`) and the suite is 288/288. Tracking: `odd/tasks/swiftycitizencore-integration.md` (Log L5-L7). Note: `docs/plan/domain-package.md`, referenced by the task file, does not exist in this repo; the task log is the applicable documentation surface until that doc is written.
+
+## Session close 2026-12-13 — CI, package integration, Judgment Day
+
+- **CI hardening (PR #31, merged `9ef9ca3`)**: `.github/workflows/swift.yml` (Build on a generic iOS Simulator destination · Lint ratchet PR-only · Docs lint blocking · Test on `xcode-27` only, UITests excluded), `scripts/lint-changed.sh`, `.swift-format` (4 spaces), `.markdownlint.jsonc`, `.github/dependabot.yml`, `docs/standards/ci.md`. Branch protection on `main`: required contexts Build, Lint, Docs lint, Test; conversation resolution required; force-push and deletions blocked; admin enforcement off; delete-branch-on-merge on.
+- **Security baseline (PENDING, operator UI)**: dependency graph, Dependabot alerts + security updates, secret scanning, and push protection must be toggled in Settings → Code security and analysis; the API returns 404/403 with the current token scopes. Details and the re-verification command: `docs/standards/security-baseline.md`.
+- **Judgment Day over PR #30 (post-merge, frozen diff, judges one at a time)**: round 1 froze 20 rows; four were refuted by CI/build evidence (the gate HAD run green before the merge); two severe survivors (JD-A-002, JD-B-003 — graded-only accuracy semantics bundled into the refactor, undocumented and untested) were fixed in PR #33 (merged `b9b5a0f`: `SwiftyCitizenTests/Domain/GradedOnlyAccuracyTests.swift`, 9 tests, plus task-log L6); round 2 cleared both with both judges. Terminal: **APPROVED**. Full ledger and the 8 informational follow-ups: `docs/audit/judgment-day-pr30-ledger.md`.
+- **Next session**: no prioritized product slice. The on-device accessibility review remains last and lowest priority. The Judgment Day follow-ups (dead `WeakSpotsSection`, untested `suffix(lookback)` flip, API-surface leaks, missing package test target, topic-denominator doc contradiction, stale doc comments, pluralization/hardcoded displayNames, stale `domain-package.md` reference) are informational and parked in the ledger doc.
 
 ### Deferred: accessibility review on a real device — LAST, lowest priority
 

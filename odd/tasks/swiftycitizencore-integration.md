@@ -148,3 +148,11 @@ let package = Package(
     ]
 )
 ```
+
+L7. CLOSED (2026-12-13): T4 verified and PR #30 merged as `c263d74`. Evidence: the CI gate
+    ran fully green on the PR (Build / Lint / Docs lint / Test on `xcode-27`; Test 6m38s),
+    local `build-for-testing` exit 0, and the suite is 288/288 after the stale-test fix
+    `b4f98c5` (nil accuracy for self-assessment-only topics). Post-merge Judgment Day over
+    the frozen diff ended APPROVED: round-2 scoped re-judgment cleared JD-A-002/JD-B-003 with
+    both judges; the fix batch is PR #33 (`b9b5a0f`, `GradedOnlyAccuracyTests` 9 tests + L6);
+    the ledger is PR #34 (`df9a5a3`, `docs/audit/judgment-day-pr30-ledger.md`).
