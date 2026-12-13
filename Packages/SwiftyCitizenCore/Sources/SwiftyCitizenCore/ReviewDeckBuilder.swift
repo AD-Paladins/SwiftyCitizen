@@ -46,6 +46,11 @@ public enum ReviewScope: String, Codable, CaseIterable, Identifiable {
 public struct CategorySummary: Equatable {
     public var topics: [String]
     public var counts: [String: Int]
+
+    public init(topics: [String], counts: [String: Int]) {
+        self.topics = topics
+        self.counts = counts
+    }
 }
 
 public enum ReviewDeckBuilder {

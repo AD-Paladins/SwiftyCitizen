@@ -24,13 +24,13 @@ public struct FlashcardAttemptRecord {
 }
 
 public struct FlashcardState {
-    private(set) var questions: [QuestionContent]
-    private(set) var currentIndex: Int
-    private(set) var isRevealed: Bool
-    private(set) var currentAnswer: String?
-    private(set) var attempts: [FlashcardAttemptRecord]
+    public private(set) var questions: [QuestionContent]
+    public private(set) var currentIndex: Int
+    public private(set) var isRevealed: Bool
+    public private(set) var currentAnswer: String?
+    public private(set) var attempts: [FlashcardAttemptRecord]
     /// Leitner box per question (stableID -> box). New cards start in box 1.
-    private(set) var boxes: [String: Int]
+    public private(set) var boxes: [String: Int]
 
     public init(questions: [QuestionContent]) {
         self.questions = questions

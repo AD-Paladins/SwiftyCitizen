@@ -123,4 +123,14 @@ public struct AnswerPresentation {
     public let verdict: Verdict
     public let yourAnswer: String?
     public let officialText: String?
+
+    public init(
+        verdict: Verdict,
+        yourAnswer: String?,
+        officialText: String?
+    ) {
+        self.verdict = verdict
+        self.yourAnswer = yourAnswer
+        self.officialText = officialText
+    }
 }

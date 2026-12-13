@@ -157,7 +157,7 @@ public struct QuestionContentValidator {
 extension QuestionContent {
     /// Returns a copy of this question with `explanation` replaced, leaving every other
     /// field unchanged. Used to populate explanations from an external dataset after load.
-    func withExplanation(_ explanation: String?) -> QuestionContent {
+    public func withExplanation(_ explanation: String?) -> QuestionContent {
         QuestionContent(
             stableID: stableID,
             testVersion: testVersion,
@@ -174,12 +174,12 @@ extension QuestionContent {
         )
     }
 
-    enum AnswerInputMode {
+    public enum AnswerInputMode {
         case selection
         case text
     }
 
-    var answerInputMode: AnswerInputMode {
+    public var answerInputMode: AnswerInputMode {
         guard acceptedAnswerVariants.count >= 2 else {
             return .text
         }
@@ -192,7 +192,7 @@ extension QuestionContent {
 
     private static let distractorPoolMax = 4
 
-    static func distractorOptions(
+    public static func distractorOptions(
         for question: QuestionContent,
         from bank: [QuestionContent]
     ) -> [String] {
@@ -210,7 +210,7 @@ extension QuestionContent {
         return Array(unique.sorted().prefix(distractorPoolMax))
     }
 
-    static func shuffleSeed(for stableID: String) -> UInt64 {
+    public static func shuffleSeed(for stableID: String) -> UInt64 {
         var hash: UInt64 = 0xcbf29ce484222325
         for byte in stableID.utf8 {
             hash ^= UInt64(byte)

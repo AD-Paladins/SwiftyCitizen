@@ -14,6 +14,11 @@ public struct WeakTopic: Equatable, Identifiable {
     /// Distinct weak cards in this topic (missed or low-accuracy).
     public let weakCards: Int
 
+    public init(topic: String, weakCards: Int) {
+        self.topic = topic
+        self.weakCards = weakCards
+    }
+
     public var id: String { topic }
 }
 

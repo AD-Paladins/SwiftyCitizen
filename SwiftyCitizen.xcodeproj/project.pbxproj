@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		41ABF62F30CE5883005489F9 /* SwiftyCitizenCore in Frameworks */ = {isa = PBXBuildFile; productRef = 41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		DD3E1E0A30530ABB0088F895 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -51,6 +55,7 @@
 		DD3E1DF730530ABA0088F895 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				41ABF62F30CE5883005489F9 /* SwiftyCitizenCore in Frameworks */,
 			);
 		};
 		DD3E1E0630530ABB0088F895 /* Frameworks */ = {
@@ -103,12 +108,12 @@
 				DD3E1DFC30530ABA0088F895 /* SwiftyCitizen */,
 			);
 			name = SwiftyCitizen;
+			packageProductDependencies = (
+				41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */,
+			);
 			productName = SwiftyCitizen;
 			productReference = DD3E1DFA30530ABA0088F895 /* SwiftyCitizen.app */;
 			productType = "com.apple.product-type.application";
-			packageDependencies = (
-				DDA0000430530ABA0088F895 /* SwiftyCitizenCore */,
-			);
 		};
 		DD3E1E0830530ABB0088F895 /* SwiftyCitizenTests */ = {
 			isa = PBXNativeTarget;
@@ -185,6 +190,9 @@
 			);
 			mainGroup = DD3E1DF130530ABA0088F895;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				41ABF62D30CE5883005489F9 /* XCLocalSwiftPackageReference "Packages/SwiftyCitizenCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DD3E1DFB30530ABA0088F895 /* Products */;
 			projectDirPath = "";
@@ -669,9 +677,6 @@
 				DD3E1E1A30530ABB0088F895 /* Release configuration for PBXProject "SwiftyCitizen" */,
 			);
 			defaultConfigurationName = Release;
-			packages = (
-				DDA0000230530ABA0088F895 /* Packages */,
-			);
 		};
 		DD3E1E1B30530ABB0088F895 /* Build configuration list for PBXNativeTarget "SwiftyCitizen" */ = {
 			isa = XCConfigurationList;
@@ -701,49 +706,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-/* Begin PBXPackageGroup section */
-		DDA0000230530ABA0088F895 /* Packages */ = {
-			isa = PBXPackageGroup;
-			children = (
-				DDA0000130530ABA0088F895 /* Packages */,
-			);
-			name = "Packages";
-		};
-/* End PBXPackageGroup section */
 
-/* Begin PBXLocalSwiftPackageReference section */
-		DDA0000130530ABA0088F895 /* Packages */ = {
-			isa = PBXLocalSwiftPackageReference;
-			relativePath = "Packages/SwiftyCitizenCore";
+/* Begin XCLocalSwiftPackageReference section */
+		41ABF62D30CE5883005489F9 /* XCLocalSwiftPackageReference "Packages/SwiftyCitizenCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SwiftyCitizenCore;
 		};
-/* End PBXLocalSwiftPackageReference section */
+/* End XCLocalSwiftPackageReference section */
 
-/* Begin PBXPackageDependency section */
-		DDA0000330530ABA0088F895 /* SwiftyCitizenCore */ = {
-			isa = PBXPackageDependency;
-			packageReference = DDA0000130530ABA0088F895 /* Packages */;
-			recipeName = "SwiftyCitizenCore";
+/* Begin XCSwiftPackageProductDependency section */
+		41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftyCitizenCore;
 		};
-/* End PBXPackageDependency section */
-
-/* Begin PBXLocalDependency section */
-		DDA0000430530ABA0088F895 /* SwiftyCitizenCore */ = {
-			isa = PBXLocalDependency;
-			package = DDA0000330530ABA0088F895 /* SwiftyCitizenCore */;
-			productReference = DDA0000530530ABA0088F895 /* SwiftyCitizenCore */;
-		};
-/* End PBXLocalDependency section */
-
-/* Begin PBXFileReference (SwiftyCitizenCore framework) section */
-		DDA0000530530ABA0088F895 /* SwiftyCitizenCore */ = {
-			isa = PBXFileReference;
-			explicitFileType = wrapper.framework;
-			lastKnownFileType = wrapper.framework;
-			name = SwiftyCitizenCore;
-			path = "../SwiftyCitizenCore/.build/debug/SwiftyCitizenCore.framework";
-			sourceTree = "<group>";
-		};
-/* End PBXFileReference section */
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DD3E1DF230530ABA0088F895 /* Project object */;
 	validationLevel = 1;

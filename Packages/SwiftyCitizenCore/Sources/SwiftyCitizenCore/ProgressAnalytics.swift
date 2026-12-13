@@ -13,24 +13,42 @@ public enum ProgressAnalytics {
 
     /// Three-head mastery row for the Diagnostic Mirror: Graduated / In Review / Needs Care.
     public struct Buckets: Equatable {
-        let graduated: Int
-        let inReview: Int
-        let needsCare: Int
+        public let graduated: Int
+        public let inReview: Int
+        public let needsCare: Int
+
+        public init(graduated: Int, inReview: Int, needsCare: Int) {
+            self.graduated = graduated
+            self.inReview = inReview
+            self.needsCare = needsCare
+        }
     }
 
     /// A single point on the weekly accuracy trajectory chart.
     public struct WeekPoint: Equatable {
-        let weekStart: Date
-        let accuracy: Double?
-        let attempts: Int
+        public let weekStart: Date
+        public let accuracy: Double?
+        public let attempts: Int
     }
 
     /// One weak card to drill, mapped to its topic.
     public struct WeakSpot: Equatable {
-        let stableID: String
-        let topic: String
-        let accuracy: Double?
-        let lastAssessment: SelfAssessment?
+        public let stableID: String
+        public let topic: String
+        public let accuracy: Double?
+        public let lastAssessment: SelfAssessment?
+
+        public init(
+            stableID: String,
+            topic: String,
+            accuracy: Double?,
+            lastAssessment: SelfAssessment?
+        ) {
+            self.stableID = stableID
+            self.topic = topic
+            self.accuracy = accuracy
+            self.lastAssessment = lastAssessment
+        }
     }
 
     /// Cards whose latest assessment is `.gotIt` **and** `boxLevel >= 4` — multi-interval mastery,

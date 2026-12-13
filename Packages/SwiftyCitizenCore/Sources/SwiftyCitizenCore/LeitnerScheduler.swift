@@ -25,9 +25,9 @@ public struct LeitnerScheduler {
 
     /// Resulting box, interval, and next due date for a grade applied to `currentBox`.
     public struct Outcome {
-        let box: Int
-        let interval: TimeInterval
-        let dueDate: Date
+        public let box: Int
+        public let interval: TimeInterval
+        public let dueDate: Date
     }
 
     public static func interval(forBox box: Int) -> TimeInterval {

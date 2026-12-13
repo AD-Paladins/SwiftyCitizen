@@ -3,8 +3,9 @@
 //  SwiftyCitizenTests
 //
 
-import Testing
 import Foundation
+import SwiftyCitizenCore
+import Testing
 @testable import SwiftyCitizen
 
 struct SessionWeakTopicsTests {

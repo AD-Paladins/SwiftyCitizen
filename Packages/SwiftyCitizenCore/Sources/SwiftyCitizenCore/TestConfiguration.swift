@@ -30,6 +30,20 @@ public struct TestConfiguration: Codable, Hashable, Identifiable {
     public let passingScore: Int
     public let applicability: TestApplicability
 
+    public init(
+        version: USCISTestVersion,
+        questionBankCount: Int,
+        maximumQuestionsAsked: Int,
+        passingScore: Int,
+        applicability: TestApplicability
+    ) {
+        self.version = version
+        self.questionBankCount = questionBankCount
+        self.maximumQuestionsAsked = maximumQuestionsAsked
+        self.passingScore = passingScore
+        self.applicability = applicability
+    }
+
     public var id: USCISTestVersion { version }
 
     public var passingPercentage: Double? {

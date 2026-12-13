@@ -5,9 +5,10 @@
 //  Created by andres paladines on 9/10/26.
 //
 
-import Testing
 import Foundation
 import SwiftData
+import SwiftyCitizenCore
+import Testing
 @testable import SwiftyCitizen
 
 struct StudyLogicTests {

@@ -9,7 +9,9 @@ public enum OnboardingConfigurationError: Error, Equatable {
 }
 
 public struct OnboardingConfiguration: Codable, Hashable {
-    public static let testVersionChangeDate = DateComponents(calendar: Calendar(identifier: .gregorian), year: 2025, month: 10, day: 20).date!
+    public static let testVersionChangeDate = DateComponents(
+        calendar: Calendar(identifier: .gregorian), year: 2025, month: 10, day: 20
+    ).date!
 
     public var filingDate: Date?
     public var selectedTestVersion: USCISTestVersion?
@@ -17,6 +19,22 @@ public struct OnboardingConfiguration: Codable, Hashable {
     public var disclaimerAccepted: Bool
     public var shuffleQuestions: Bool
     public var dailyReviewGoal: Int = 15
+
+    public init(
+        filingDate: Date?,
+        selectedTestVersion: USCISTestVersion?,
+        isSixtyFiveTwentyEligible: Bool,
+        disclaimerAccepted: Bool,
+        shuffleQuestions: Bool,
+        dailyReviewGoal: Int = 15
+    ) {
+        self.filingDate = filingDate
+        self.selectedTestVersion = selectedTestVersion
+        self.isSixtyFiveTwentyEligible = isSixtyFiveTwentyEligible
+        self.disclaimerAccepted = disclaimerAccepted
+        self.shuffleQuestions = shuffleQuestions
+        self.dailyReviewGoal = dailyReviewGoal
+    }
 
     public var derivedTestVersion: USCISTestVersion? {
         if isSixtyFiveTwentyEligible {
@@ -39,7 +57,9 @@ public struct OnboardingConfiguration: Codable, Hashable {
         guard disclaimerAccepted else { return .disclaimerNotAccepted }
 
         if let expectedVersion = derivedTestVersion, expectedVersion != selectedTestVersion {
-            return .selectedVersionDoesNotMatchFilingDate(expected: expectedVersion, actual: selectedTestVersion)
+            return .selectedVersionDoesNotMatchFilingDate(
+                expected: expectedVersion, actual: selectedTestVersion
+            )
         }
 
         return nil

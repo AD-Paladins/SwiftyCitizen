@@ -14,6 +14,16 @@ public struct MockTestResult: Equatable {
     /// Passing score for the version (from `TestConfiguration`).
     public let passingScore: Int
 
+    public init(
+        asked: Int,
+        correct: Int,
+        passingScore: Int
+    ) {
+        self.asked = asked
+        self.correct = correct
+        self.passingScore = passingScore
+    }
+
     /// Official pass/fail: at least `passingScore` of the asked questions answered correctly.
     public var passed: Bool {
         correct >= passingScore

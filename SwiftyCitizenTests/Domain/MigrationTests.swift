@@ -4,9 +4,10 @@
 //
 //  Persistent-store migration guard for the on-device upgrade path (spec: persistence).
 
-import Testing
 import Foundation
 import SwiftData
+import SwiftyCitizenCore
+import Testing
 @testable import SwiftyCitizen
 
 struct MigrationTests {

@@ -49,6 +49,12 @@ public struct MasteryBreakdown: Equatable {
     public let mastered: Int
     public let due: Int
     public let unseen: Int
+
+    public init(mastered: Int, due: Int, unseen: Int) {
+        self.mastered = mastered
+        self.due = due
+        self.unseen = unseen
+    }
 }
 
 /// Per-topic coverage for a single test version. `accuracy` is nil when the topic has no
@@ -59,6 +65,14 @@ public struct TopicCoverage: Equatable {
     public let due: Int
     public let unseen: Int
     public let accuracy: Double?
+
+    public init(topic: String, mastered: Int, due: Int, unseen: Int, accuracy: Double?) {
+        self.topic = topic
+        self.mastered = mastered
+        self.due = due
+        self.unseen = unseen
+        self.accuracy = accuracy
+    }
 }
 
 public enum StudyProgressMetrics {

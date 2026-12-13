@@ -9,6 +9,7 @@
 //
 
 import SwiftUI
+import SwiftyCitizenCore
 import XCTest
 @testable import SwiftyCitizen
 import Testing

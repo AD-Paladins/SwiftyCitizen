@@ -15,6 +15,18 @@ public struct ContentProvenance: Equatable {
     /// every question traces to one official reference; `>1` means the bank mixes references and
     /// callers must surface that honestly rather than picking one arbitrarily. `0` when empty.
     public let referenceCount: Int
+
+    public init(
+        sourceURL: URL?,
+        sourceRevision: String?,
+        verificationDate: Date?,
+        referenceCount: Int
+    ) {
+        self.sourceURL = sourceURL
+        self.sourceRevision = sourceRevision
+        self.verificationDate = verificationDate
+        self.referenceCount = referenceCount
+    }
 }
 
 extension ContentProvenance {
@@ -30,7 +42,7 @@ extension ContentProvenance {
     /// reports the true number of distinct references so a mixed bank is shown honestly instead of
     /// silently picking the first question's values. Whitespace is ignored when grouping revisions,
     /// matching the loader's validation.
-    static func extract(from questions: [QuestionContent]) -> ContentProvenance {
+    public static func extract(from questions: [QuestionContent]) -> ContentProvenance {
         // Tuples don't conform to Hashable, so a small key struct carries the three fields that
         // together identify one official reference.
         let references = Set(

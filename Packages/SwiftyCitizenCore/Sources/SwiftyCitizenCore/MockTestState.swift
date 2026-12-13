@@ -28,9 +28,9 @@ public struct MockTestState {
     public let maximumQuestionsAsked: Int
     public let passingScore: Int
 
-    private(set) var currentIndex: Int
-    private(set) var answers: [MockTestAnswer]
-    private(set) var skippedIDs: [String]
+    public private(set) var currentIndex: Int
+    public private(set) var answers: [MockTestAnswer]
+    public private(set) var skippedIDs: [String]
 
     public init(
         questions: [QuestionContent],
