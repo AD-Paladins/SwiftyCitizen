@@ -253,7 +253,9 @@ struct ProgressAnalyticsTests {
         let government = ProgressAnalytics.accuracyByDomain(
             attempts: attempts, topicIndex: topicIndex, for: .twoThousandTwentyFive
         ).first { $0.topic == "Government" }!
-        #expect(government.accuracy == 0.0)
+        // Self-assessment-only topics carry no graded signal: accuracy is nil (rendered as "—"),
+        // never a fake 0%.
+        #expect(government.accuracy == nil)
     }
 
     @Test
