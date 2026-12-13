@@ -3,7 +3,7 @@
 ## Review Workload Forecast
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Estimated changed lines | ~70–120 (model removal ~7, new migration test ~50–100, doc ~6) |
 | 400-line budget risk | Low |
 | Chained PRs recommended | No |
@@ -26,9 +26,10 @@ Chain strategy: pending
 Both units are small and interdependent (the test's "new schema" only lacks the fields after unit 1). A single PR is appropriate; no chain needed.
 
 **Focused test command (all verification):**
-```
+
+```bash
 xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen -destination 'platform=iOS Simulator,id=9CC72DE8-ED58-4D07-B736-C9B4B6750139' -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests
-```
+```text
 
 **Runtime harness note:** the migration test needs a PERSISTENT store on disk (`ModelContainer` with `isStoredInMemoryOnly: false` + temp URL, close, reopen). In-memory containers cannot exercise migration. See the Design Tension below for how old-schema rows are produced.
 

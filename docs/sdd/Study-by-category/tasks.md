@@ -4,11 +4,11 @@
 **Delivery**: auto-chain (stacked PRs), 400-line review budget per PR.
 **Verified test command** (use for every slice):
 
-```
+```bash
 xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen \
   -destination 'platform=iOS Simulator,id=11E7E98A-D558-4E53-B211-CB4ACD1FBB38' \
   -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests
-```
+```bash
 
 Slicing follows the pure-builder-first strategy: slice 1 is the entire domain change, fully unit-tested and view-free; slice 2 wires the ephemeral `@State` + native UI on top. Both slices are additive and default-safe (`categories: []`), so each can be reverted independently.
 
@@ -24,12 +24,14 @@ Slicing follows the pure-builder-first strategy: slice 1 is the entire domain ch
 **START:** `ReviewDeckBuilder.build` has the version guard + scope switch inline; no `categories` parameter exists.
 
 **FINISH:**
+
 - Private `scopedDeck(questions:attempts:scope:) -> [QuestionContent]` holds the existing version guard (`guard let version = questions.first?.testVersion else { return [] }`) and the `unanswered`/`needsWork`/`due` switch verbatim.
 - `build` calls `scopedDeck(...)` then, when `categories` is non-empty, returns `scoped.filter { categories.contains($0.topic) }` (bank order preserved by `.filter`); empty set returns the scoped deck unchanged.
 - `build` signature gains `categories: Set<String> = []`; `questionCount` mirrors it and passes `categories:` through to `build`.
 - No new imports; file stays `import Foundation` only.
 
 **Verification:**
+
 - `xcodebuild test ... -only-testing:SwiftyCitizenTests` green (existing tests still pass unchanged).
 - Manual: none (pure domain).
 
@@ -40,11 +42,13 @@ Slicing follows the pure-builder-first strategy: slice 1 is the entire domain ch
 **START:** No per-topic summary exists in the builder.
 
 **FINISH:**
+
 - `struct CategorySummary: Equatable { var topics: [String]; var counts: [String: Int] }` added in the builder file (`topics` = sorted unique topics; `counts` = per-topic count).
 - `static func categorySummary(questions:attempts:scope:) -> CategorySummary` reuses `scopedDeck(...)` (one scope pass) and returns `topics: counts.keys.sorted()` with per-topic counts over the **scope-filtered** deck.
 - Foundation-only, no new imports.
 
 **Verification:**
+
 - `xcodebuild test ... -only-testing:SwiftyCitizenTests` green.
 
 **Rollback:** Delete `CategorySummary` and `categorySummary(...)`.
@@ -54,6 +58,7 @@ Slicing follows the pure-builder-first strategy: slice 1 is the entire domain ch
 **START:** No category tests; only `makeQuestion(id:)` exists (single topic "Government").
 
 **FINISH:** Add a `makeQuestion(id:topic:)` overload (default topic "Government") reusing the existing `snapshot(id:assessment:at:)` helper, plus:
+
 - `categoryFilterEmptySetReturnsScopeDeck` — empty set returns the scope-filtered deck.
 - `categoryFilterSingleTopicKeepsOnlyThatTopic` — one pill → only that topic's questions.
 - `categoryFilterMultiSelectUnionsTopics` — multiple pills → union of selected topics.
@@ -62,6 +67,7 @@ Slicing follows the pure-builder-first strategy: slice 1 is the entire domain ch
 - `categorySummaryReportsSortedTopicsAndCounts` — summary returns sorted topics + counts over the scope-filtered deck (not the whole bank).
 
 **Verification:**
+
 - `xcodebuild test ... -only-testing:SwiftyCitizenTests` green.
 
 **Rollback:** Delete the six new `@Test` methods and the `makeQuestion(id:topic:)` overload.
@@ -78,6 +84,7 @@ Slicing follows the pure-builder-first strategy: slice 1 is the entire domain ch
 **START:** View has only `@State selectedScope`; `count(for:)`/`deck(for:)` take a single scope.
 
 **FINISH:**
+
 - Add `@State private var byCategory = false` and `@State private var selectedCategories: Set<String> = []`.
 - `count(for:)` / `deck(for:)` gain a `categories:` parameter (default `[]`) forwarded to `ReviewDeckBuilder.questionCount/build`.
 - Native `Toggle("By category", isOn: $byCategory)` added as its own section above "Review scope" (apply-time layout decision — see open questions).
@@ -85,6 +92,7 @@ Slicing follows the pure-builder-first strategy: slice 1 is the entire domain ch
 - When `byCategory == true`, the deck/count passed to the start button and resume flow use `selectedCategories`; empty selection yields an empty deck and reuses the existing "Nothing to review" state (start button already gated on count > 0).
 
 **Verification:**
+
 - `xcodebuild test ... -only-testing:SwiftyCitizenTests` green (no new view tests; slice 1 covers filter logic).
 - Manual UI: toggle switches modes; multi-select pills filter the deck; deselecting all shows "Nothing to review" with a disabled start button; toggling back to all-questions restores the full scope-filtered deck.
 
@@ -101,10 +109,10 @@ Slicing follows the pure-builder-first strategy: slice 1 is the entire domain ch
 
 ## Budget forecast
 
-```
+```text
 Decision needed before apply: No
 Chained PRs recommended: Yes
 400-line budget risk: Low
-```
+```text
 
 Planned work stays well under 400 lines per slice (slice 1 ~110 net, slice 2 ~60). Recommend the two chained PRs above as stacked review units; each is additive and independently revertible.

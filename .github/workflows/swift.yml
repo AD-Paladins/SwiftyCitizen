@@ -1,0 +1,107 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Least privilege: this workflow only reads repository contents.
+permissions:
+  contents: read
+
+# A new push to the same ref cancels its superseded runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Runner policy (same as FolderSizeVisualizer's hardened CI): pin the latest
+# STABLE major images, not the floating macos-latest. Xcode-based images pair
+# one Xcode major with its matching OS. Bump these labels when a new major
+# image goes GA; Dependabot does not track runner labels.
+jobs:
+  build:
+    name: Build
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Show Xcode version
+        run: xcode-select -p && xcodebuild -version
+
+      - name: Cache DerivedData
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData
+          key: deriveddata-xcode-27-${{ hashFiles('SwiftyCitizen.xcodeproj/project.pbxproj') }}
+          restore-keys: deriveddata-xcode-27-
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -scheme 'SwiftyCitizen' \
+            -destination 'generic/platform=iOS Simulator'
+
+  lint:
+    name: Lint
+    # Ratchet gate: only lines added or changed against the base ref must be
+    # swift-format clean. Pre-existing repo drift is not gated; a full
+    # reformat is a separate, explicit decision.
+    if: github.event_name == 'pull_request'
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Lint changed lines
+        run: scripts/lint-changed.sh "origin/${{ github.base_ref }}"
+
+  docs-lint:
+    name: Docs lint
+    # Blocking gate: docs/**/*.md must be markdownlint-clean with the repo
+    # config (.markdownlint.jsonc). The tree was brought to zero violations
+    # in this PR, so the gate is blocking from day one.
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: markdownlint-cli2
+        run: npx -y markdownlint-cli2 "docs/**/*.md"
+
+  test:
+    name: Test
+    needs: build
+    # Single image on purpose: the app deploys to iOS 27.0, and the iOS 27
+    # simulator runtime only ships with the Xcode 27 image. A previous-major
+    # row (macos-26 / Xcode 26) cannot install the app at all, so the
+    # FolderSizeVisualizer two-image matrix would be theater here.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Cache DerivedData
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData
+          key: deriveddata-xcode-27-${{ hashFiles('SwiftyCitizen.xcodeproj/project.pbxproj') }}
+          restore-keys: deriveddata-xcode-27-
+
+      # UI tests stay out of CI (FolderSizeVisualizer precedent): they need a
+      # booted simulator and are flaky under load; the unit suite is the gate.
+      - name: Run unit tests
+        run: |
+          SIM_ID=$(xcrun simctl list devices available \
+            | awk -F'[()]' '/iPhone/ { print $2; exit }')
+          if [ -z "$SIM_ID" ]; then
+            echo "::error::no iPhone simulator available on this runner"
+            exit 1
+          fi
+          xcodebuild test \
+            -scheme 'SwiftyCitizenTest' \
+            -destination "platform=iOS Simulator,id=${SIM_ID}" \
+            -only-testing:SwiftyCitizenTests

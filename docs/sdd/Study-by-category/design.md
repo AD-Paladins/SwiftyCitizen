@@ -14,7 +14,7 @@ Pure builder first, view second. The category filter is **Foundation-only** and 
 ## Architecture Decisions
 
 | Choice | Alternatives | Rationale |
-|--------|--------------|-----------|
+| -------- | -------------- | ----------- |
 | Filter logic in `ReviewDeckBuilder` (Foundation-only) | SwiftUI `.filter { }` in the view | Keeps the pure, unit-tested seam; view stays state-only; matches `count(for:)`/`deck(for:)`; prevents filter logic leaking into SwiftUI. |
 | Extract `scopedDeck(...)` private helper | Inline category filter in the scope switch | One scope pass reused by `build` and `categorySummary`; no recomputation. |
 | `categories: Set<String> = []` default param | Required param / new config struct | Additive; existing callers/tests compile unchanged; empty set = no filtering. |
@@ -24,7 +24,7 @@ Pure builder first, view second. The category filter is **Foundation-only** and 
 
 ## Data Flow
 
-```
+```text
 bankQuestions + snapshots  ──► scopedDeck(scope)        (Foundation, pure)
 selectedCategories Set<String> ─► filter by $0.topic   (only if non-empty)
                                         │
@@ -36,12 +36,12 @@ selectedCategories Set<String> ─► filter by $0.topic   (only if non-empty)
    empty deck → "Nothing to review" state
 
 categorySummary(questions:attempts:scope:) ──► pills: "\(topic) (\(count))"
-```
+```swift
 
 ## File Changes
 
 | File | Change | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | `SwiftyCitizen/Core/Domain/ReviewDeckBuilder.swift` | Modify | Add `categories:` param to `build`/`questionCount`; extract private `scopedDeck(...)`; add `categorySummary(...)` + `CategorySummary`. Foundation-only, no new imports. |
 | `SwiftyCitizen/Features/Study/TargetedReviewView.swift` | Modify | `@State byCategory`, `@State selectedCategories: Set<String>`; native Toggle; pills from summary; pass `categories:` to `count(for:)`/`deck(for:)`. |
 | `SwiftyCitizenTests/Domain/TargetedReviewTests.swift` | Modify | New tests reusing `makeQuestion(id:)` + `snapshot(id:assessment:)` helpers. |
@@ -60,9 +60,10 @@ static func build(questions:attempts:scope:categories: Set<String> = []) -> [Que
 // questionCount mirrors build with a categories: param, returns .count
 
 static func categorySummary(questions:attempts:scope:) -> CategorySummary
-```
+```text
 
 **View state (in `TargetedReviewView`):**
+
 - `@State private var byCategory = false` (mode toggle); `@State private var selectedCategories: Set<String> = []` (ephemeral multi-select).
 - Pills iterate `categorySummary(questions:bankQuestions, attempts:snapshots, scope: selectedScope).topics`; label `"\(topic) (\(counts[topic] ?? 0))"`; tap toggles membership.
 
@@ -75,11 +76,11 @@ Reuse existing helpers in `TargetedReviewTests.swift`: `makeQuestion(id:)` and `
 
 Run against the verified command (AGENTS.md):
 
-```
+```bash
 xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen \
   -destination 'platform=iOS Simulator,id=11E7E98A-D558-4E53-B211-CB4ACD1FBB38' \
   -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests
-```
+```text
 
 View state is thin; filter logic is fully covered in the pure builder, so no new view tests are needed for slice 1.
 
@@ -101,6 +102,7 @@ Additive and default-safe: `categories: []` preserves every existing `build`/`qu
 ## Design Created
 
 **Change**: Study by category · **Location**: `docs/sdd/Study-by-category/design.md` (Engram unavailable this session — no memory tool; durable filesystem copy only)
+
 - **Approach**: Pure builder first — optional `categories: Set<String> = []` on `build`/`questionCount`, extracted `scopedDeck(...)` reused by a new pure `categorySummary(...)`. View owns only `@State` mode + selection; native Toggle + `.chip` pills.
 - **Decisions**: filter in Foundation-only `ReviewDeckBuilder`; ephemeral `Set<String>` multi-select (no SwiftData); native chip pills (selected state via conditional tint); default empty set = additive, zero behavior change.
 - **Threats**: N/A — pure domain filter + SwiftUI state; no routing/shell/VCS/network boundary.

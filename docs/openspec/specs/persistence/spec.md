@@ -81,9 +81,9 @@ Because an in-memory `ModelContainer` is recreated from the current schema on ev
 
 The full unit suite SHALL remain green after removal:
 
-```
+```bash
 xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen -destination 'platform=iOS Simulator,id=9CC72DE8-ED58-4D07-B736-C9B4B6750139' -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests
-```
+```text
 
 This proves the removed fields are unreferenced; it does not by itself prove the on-device migration path (see the automated persistent-store migration test above).
 

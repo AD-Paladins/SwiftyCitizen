@@ -1,11 +1,13 @@
 # Apply Progress — Settings: Civic Scholar
 
 ## Goal
+
 Implement the REMAINING phases (2, 3, 4) of the Settings-Civic-Scholar change. Phase 1
 (foundation: `passingPercentage`, `resetSpacedRepetition`, `SettingsRow` primitives) was
 already done and building cleanly; it was not touched.
 
 ## Instructions
+
 - Finish and verify all tasks; end with a clean `xcodebuild build`.
 - No simulator runtime available — verify with build only (tests deferred).
 - Domain/persistence stay `import Foundation` only; restyle reuses existing `CivicText`
@@ -16,6 +18,7 @@ already done and building cleanly; it was not touched.
 ## Completed Tasks
 
 ### Phase 2 — Section subviews
+
 - **2.1** `Features/Settings/ConfigPreferencesSection.swift` — `SettingsCard` with header
   "Study & Exam Preferences" + a `NavigationLink(destination:)` to `TestConfigurationView`
   whose label is a `SettingsKeyValueRow` showing version + filing date + study language.
@@ -29,6 +32,7 @@ already done and building cleanly; it was not touched.
   tag), "Card Text Sizing", "Streak Shield" ("1 active"). No navigation/logic.
 
 ### Phase 3 — Integration / wiring
+
 - **3.1** `Features/Settings/SettingsView.swift` rewritten as a thin `ScrollView` composing
   four section subviews (config, study-set, appearance, danger zone) with icon-led
   `SettingsSectionTitle`s between them; retains `modelContext`, `@Query savedConfigurations`,
@@ -43,6 +47,7 @@ already done and building cleanly; it was not touched.
   source) and populated the previously-empty `"65/20"` key.
 
 ### Phase 4 — Testing / verification
+
 - **4.1** Per-section `#Preview`s with in-memory model container (SettingsView preview
   includes both `SavedOnboardingConfiguration` and `QuestionAttempt`).
 - **4.2** Summary derivation confirmed by inspection: 2008 (6/10), 2025 (12/20), 65/20
@@ -54,8 +59,9 @@ already done and building cleanly; it was not touched.
 - **4.4** `xcodebuild build` → **BUILD SUCCEEDED**, no warnings.
 
 ## Files Changed
+
 | File | Action | What |
-|------|--------|------|
+| ------ | -------- | ------ |
 | `Features/Settings/ConfigPreferencesSection.swift` | Create | Study & Exam Preferences section + editor link; per-version Preview |
 | `Features/Settings/StudySetSummarySection.swift` | Create | Your Study Set summary (derived) + gavel disclaimer; 3 Previews |
 | `Features/Settings/AppearanceSection.swift` | Create | Theme picker + presentation-only rows; `ThemePaletteRow` helper; Preview |
@@ -64,11 +70,13 @@ already done and building cleanly; it was not touched.
 | `docs/sdd/Settings-Civic-Scholar/tasks.md` | Modify | Marked Phases 2–4 tasks `[x]` |
 
 ## Build Result
-```
+
+```text
 ** BUILD SUCCEEDED **
-```
+```bash
 
 ## Deviations from design
+
 - **Reset button API:** the design notes `.buttonRole(.destructive)`; in this SDK that
   modifier is not available on `Button`, so the destructive role is set via the
   `Button(_:role:label:)` initializer (equivalent, and the form the pre-change code used).
@@ -82,18 +90,22 @@ already done and building cleanly; it was not touched.
   constraints and multiline wrapping on the disclaimer.
 
 ## Issues Found
+
 - `NavigationLink(_:destination:label:)` is ambiguous against `isActive:` in this SDK; used
   the unambiguous `NavigationLink(destination:label:)` trailing-closure form instead.
 - `.buttonRole(.destructive)` modifier unavailable; used the `role:` initializer.
 
 ## Remaining Tasks
+
 None.
 
 ## Note
+
 Test execution (`xcodebuild test`) is deferred to a simulator environment. Verification here
 is the build, which succeeds cleanly. Phase 1 unit tests (`TestConfigurationTests`,
 `SettingsResetTests`) cover the 60% derivation and scoped-reset semantics and should be run
 there.
 
 ## Status
+
 All tasks complete; ready for `sdd-verify`.

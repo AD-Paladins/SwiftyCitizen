@@ -25,6 +25,7 @@ scaling for the entire inherited-font population at once.
 ## Scope
 
 ### In Scope
+
 - Remove or replace the root font pin at `SwiftyCitizen/App/SwiftyCitizenApp.swift:45`
   with a scaling semantic font so inherited-font Text reflows app-wide.
 - Add a Dynamic Type preview (and, if feasible in XCTest, a probe test) verifying
@@ -33,6 +34,7 @@ scaling for the entire inherited-font population at once.
   **B3** (`docs/plan/tasks.md:56`) with the brand-lock rationale.
 
 ### Out of Scope
+
 - Converting `CivicText` tokens (11 cases, `SwiftyCitizen/Shared/Theme/CivicText.swift`)
   to semantic fonts. SF Pro Rounded has **no SwiftUI semantic equivalent**; doing so
   loses the locked brand rounded design and violates an explicit design constraint.
@@ -49,11 +51,13 @@ scaling for the entire inherited-font population at once.
 > to modify, so Modified Capabilities is "None".
 
 ### New Capabilities
+
 - `inherited-font-dynamic-type`: inherited-font `Text`/`Label`/`Button` (views with
   no explicit `.font()`) SHALL reflow with Dynamic Type because the app-root font
   environment is a scaling semantic font, not an absolute frozen size.
 
 ### Modified Capabilities
+
 - None. `CivicText` scaling is deferred to B3 and does not change any existing
   spec-level requirement.
 
@@ -76,6 +80,7 @@ Rounded → SF Pro body). Scaling wins over rounded for accessibility; the round
 brand system lives in `CivicText`, which is deferred to B3, not silently converted here.
 
 Verification:
+
 - **Dynamic Type preview** (`#Preview`) in `SwiftyCitizenTests` rendering an
   inherited-font `Text`/`Label`/`Button` across accessibility sizes (e.g.
   `.dynamicTypeSize(.accessibilityLarge)` and up) — the primary reflow check,
@@ -89,7 +94,7 @@ Verification:
 ## Affected Areas
 
 | Area | Impact | Description |
-|------|--------|-------------|
+| ------ | -------- | ------------- |
 | `SwiftyCitizen/App/SwiftyCitizenApp.swift:45` | Modified | Remove/replace root font pin with `.body` |
 | `SwiftyCitizenTests/` (New file) | New | Dynamic Type preview + inherited-font scaling probe test |
 | `SwiftyCitizen/Shared/Theme/CivicText.swift` | Unchanged (deferred) | All 11 cases stay fixed-size rounded; deferred to B3 |
@@ -98,7 +103,7 @@ Verification:
 ## Risks
 
 | Risk | Likelihood | Mitigation |
-|------|------------|------------|
+| ------ | ------------ | ------------ |
 | `CivicText` + direct calls still frozen after 6.1 (accepted known limitation) | High (expected) | Explicitly deferred to B3 with brand-lock rationale; documented as a known limitation, not a regression claim |
 | Fixed section titles (13–18 pt) wrap/clip at `.accessibility5` | Low-Med | Containers remain scrollable per `phase-0.5-design-spec.md`; not in scope to fix |
 | Icon sites misread as text and converted | Low | The two `size: 56` sites are decorative, `.accessibilityHidden(true)` SF Symbols — explicitly left as `.system(size:)` |
