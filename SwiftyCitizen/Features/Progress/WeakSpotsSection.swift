@@ -110,14 +110,19 @@ struct WeakSpotsSection: View {
 
 #Preview("With spots") {
     let spots = [
-        ProgressAnalytics.WeakSpot(stableID: "Q-1801-0042", topic: "Constitution", accuracy: 0.12, lastAssessment: nil),
-        ProgressAnalytics.WeakSpot(stableID: "Q-1801-0117", topic: "Rights & Responsibilities", accuracy: 0.20, lastAssessment: nil),
-        ProgressAnalytics.WeakSpot(stableID: "Q-1801-0203", topic: "Historical Documents", accuracy: nil, lastAssessment: nil)
+        ProgressAnalytics.WeakSpot(
+            stableID: "Q-1801-0042", topic: "Constitution", accuracy: 0.12, lastAssessment: nil),
+        ProgressAnalytics.WeakSpot(
+            stableID: "Q-1801-0117", topic: "Rights & Responsibilities", accuracy: 0.20,
+            lastAssessment: nil),
+        ProgressAnalytics.WeakSpot(
+            stableID: "Q-1801-0203", topic: "Historical Documents", accuracy: nil,
+            lastAssessment: nil),
     ]
     let questions: [String: String] = [
         "Q-1801-0042": "What are the two parts of the U.S. Congress?",
         "Q-1801-0117": "What is the highest voice of the people?",
-        "Q-1801-0203": "Who wrote the Declaration of Independence?"
+        "Q-1801-0203": "Who wrote the Declaration of Independence?",
     ]
     return WeakSpotsSection(
         weakSpots: spots,
