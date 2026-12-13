@@ -17,7 +17,7 @@ Source of intent: `docs/audit/product-value-audit.md` (2026-10-16). Defect IDs (
 ## Decision register (all resolved 2026-10-16 — user approved the recommendations)
 
 | # | Fork | Decision | Affects |
-|---|------|----------|---------|
+| --- | ------ | ---------- | --------- |
 | 1 | "Standard met" badge | Remove it; the coverage line already states the true thing | 2.2 |
 | 2 | `sessionFeedbackEnabled` flag | Remove (feedback always on) | 4.3 |
 | 3 | `studyLanguage` setting | Remove from onboarding + settings — Spanish support was cancelled, the step does nothing | 5.3 |
@@ -33,7 +33,7 @@ covered = distinct questions seen in active version · due = scheduler-based, on
 Everything downstream reads these numbers; fix them first.
 
 | ID | Area | Task | Ref | Size |
-|----|------|------|-----|------|
+| ---- | ------ | ------ | ----- | ------ |
 | 1.1 | Study (flashcards) | Persist `.again` attempts: `assess(.again)` writes a `QuestionAttempt` (assessment `.again`, box 1); resume restores box 1. Repairs Leitner scheduler, review decks, and two Progress buckets at once | D1 | M |
 | 1.2 | Practice (mock test) | Persist skipped question IDs on the session so "Review skipped" survives relaunch; targeted review can later offer a `.skipped` scope | D9 | S-M |
 | 1.3 | Cross-cutting | Version-scoped metrics: pass active test version through `ProgressAnalytics` + `StudyProgressMetrics`; empty state is version-scoped, not global | D10 | M |
@@ -47,7 +47,7 @@ Verify: `ProgressAnalyticsTests`, scheduler tests, new `.again` persistence test
 The worst screen; now that data is honest, cut to the widgets that drive a decision. Target: ~6 widgets from 14.
 
 | ID | Task | Ref | Size |
-|----|------|-----|------|
+| ---- | ------ | ----- | ------ |
 | 2.1 | Hero → last mock test result (score, pass/fail, date) + "N of M seen"; remove heuristic % and back-computed N of M | D2, D3 | M |
 | 2.2 | ⚠️ Decision 1: remove "Interview Ready / Standard met" badge (or reduce to a plain coverage statement) | D2 | S |
 | 2.3 | Weak spots → show question text (not stableID); queue CTA opens the exact weak set it counts; hide section when empty | D8, D17, M1 | M |
@@ -60,7 +60,7 @@ Keep: momentum/streak, topic cards (with fixed counts), weak spots, coverage.
 ## Phase 3 — Home dashboard cleanup (depends on Phase 1)
 
 | ID | Task | Ref | Size |
-|----|------|-----|------|
+| ---- | ------ | ----- | ------ |
 | 3.1 | Remove Daily Milestone card (duplicate of Continue CTA, fabricated target of 10) | §7 | S |
 | 3.2 | Remove tip banner (sample copy, no source) | §7 | S |
 | 3.3 | Remove readiness hero + mastery buckets from Home — Progress owns them; Home keeps Continue CTA + Due next + Today + Bookmarked + config summary | M10 | M |
@@ -69,7 +69,7 @@ Keep: momentum/streak, topic cards (with fixed counts), weak spots, coverage.
 ## Phase 4 — Cut dead/fake surfaces (independent; safe any time, good first warm-up)
 
 | ID | Screen | Task | Ref | Size |
-|----|--------|------|-----|------|
+| ---- | -------- | ------ | ----- | ------ |
 | 4.1 | Practice | Remove oral-practice entry + "Planned for a later phase" placeholder | M4 | S |
 | 4.2 | Settings | Remove fake rows: Streak Shield, Card Text Sizing | §7 | S |
 | 4.3 | Settings | ⚠️ Decision 2: remove `sessionFeedbackEnabled` flag (no UI writer exists) | §7 | S |
@@ -82,7 +82,7 @@ Keep: momentum/streak, topic cards (with fixed counts), weak spots, coverage.
 ## Phase 5 — Product gaps: trust + loop closure
 
 | ID | Screen | Task | Ref | Size |
-|----|--------|------|-----|------|
+| ---- | -------- | ------ | ----- | ------ |
 | 5.1 | Study (session summary) | Session Summary gains weak topics + one next recommended action — the study loop currently ends in a dead end | M6 | M |
 | 5.2 | Settings | "About this content": test version, source URL, last-verified date — `sourceRevision`/`verificationDate` are validated but never shown; core trust gap for a trust-focused product | M2 | S |
 | 5.3 | Onboarding/Settings | ⚠️ Decision 3: remove `studyLanguage` (mandatory onboarding step with zero effect) or make it honest | D13 | S-M |
@@ -100,12 +100,12 @@ Keep: momentum/streak, topic cards (with fixed counts), weak spots, coverage.
 
 ## Sequencing
 
-```
+```text
 Phase 1 (data) ──► Phase 2 (Progress) ─┐
               └──► Phase 3 (Home)     ─┼──► Phase 6 (hygiene/docs)
 Phase 4 (cuts, independent) ───────────┤
 Phase 5 (gaps, independent of 2/3) ────┘
-```
+```text
 
 - Phases 2 and 3 can run in parallel once Phase 1 is green.
 - Phase 4 is pure deletion: safe at any time, quick wins if you want momentum before the domain work.

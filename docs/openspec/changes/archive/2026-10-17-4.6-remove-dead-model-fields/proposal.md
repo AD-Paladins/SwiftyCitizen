@@ -7,6 +7,7 @@ Three SwiftData model properties are written but never read anywhere in producti
 ## Scope
 
 ### In Scope
+
 - Remove `StudySession.startedAt: Date` — declaration (`StudySession.swift:8`), init parameter (`:18`), and write (`:23`). Zero readers.
 - Remove `Bookmark.createdAt: Date` — declaration (`Bookmark.swift:12`), init parameter (`:14`), and write (`:17`). Zero readers.
 - Remove `QuestionAttempt.session: StudySession?` — declaration only (`StudySession.swift:63`). Not `@Relationship`-annotated; the canonical to-many side is `StudySession.attempts`. Zero readers.
@@ -14,6 +15,7 @@ Three SwiftData model properties are written but never read anywhere in producti
 - Update `docs/architecture/data-and-persistence.md` in the same work unit (repo convention).
 
 ### Out of Scope
+
 - `SavedOnboardingConfiguration.shuffleQuestions` — LIVE (mock-test + flashcard shuffling; read in `MockTestSessionView.swift:29`, `FlashcardSessionView.swift:679`, asserted in `ExamTests.swift:246`). Do NOT remove.
 - Any field flowing through `QuestionAttempt.snapshot` (`wasCorrect`, `answeredAt`, `questionStableID`, `assessmentRawValue`, `boxLevel`) or used for resume/metrics (`StudySession.modeRawValue`, `deckStableIDs`, `currentIndex`, `skippedStableIDs`, `endedAt`, `attempts`, `testVersionRawValue`).
 - `FlashcardAttemptRecord.answerText` — pure domain struct (Foundation-only), not a `@Model`, and live anyway.
@@ -24,9 +26,11 @@ Three SwiftData model properties are written but never read anywhere in producti
 > Pure refactor / config change. No spec-level behavior changes.
 
 ### New Capabilities
+
 - None
 
 ### Modified Capabilities
+
 - None
 
 ## Approach
@@ -36,12 +40,14 @@ All three removals are property/relationship **drops**. SwiftData infers a new s
 Concrete edits (~10 lines of model code, one change):
 
 **`Core/Persistence/Models/StudySession.swift`**
+
 - Delete `var startedAt: Date` (line 8).
 - Delete `startedAt: Date = .now,` from the init parameter list (line 18).
 - Delete `self.startedAt = startedAt` (line 23).
 - Delete `var session: StudySession?` (line 63).
 
 **`Core/Persistence/Models/Bookmark.swift`**
+
 - Delete `var createdAt: Date` (line 12).
 - Delete `createdAt: Date = .now` from the init parameter list (line 14).
 - Delete `self.createdAt = createdAt` (line 17).
@@ -53,7 +59,7 @@ On-disk behavior for existing users (v1.0.0): other columns preserved, dropped c
 ## Affected Areas
 
 | Area | Impact | Description |
-|------|--------|-------------|
+| ------ | -------- | ------------- |
 | `SwiftyCitizen/Core/Persistence/Models/StudySession.swift` | Modified | Remove `startedAt` (property + init param + write) and `QuestionAttempt.session` (declaration). |
 | `SwiftyCitizen/Core/Persistence/Models/Bookmark.swift` | Modified | Remove `createdAt` (property + init param + write). |
 | `docs/architecture/data-and-persistence.md` | Modified | Drop `startedAt`, `createdAt`, and `session` from the model tables/notes; note migration policy unchanged. |
@@ -72,7 +78,7 @@ The user chose a **mix of the automated harness and the 5.3 precedent** — acce
 ## Risks
 
 | Risk | Likelihood | Mitigation |
-|------|------------|------------|
+| ------ | ------------ | ------------ |
 | Migration path untested by unit tests (in-memory `ModelContainer` hides the drop) | High (test-wise) / Low (actual) | Device smoke test (option a) or 5.3 precedent + documented caveat (option c). |
 | `session` inverse removal triggers a SwiftData inverse-cascade surprise | Low | `attempts` stays canonical; `session` was never read; grep confirmed zero readers. |
 | Docs drift — `data-and-persistence.md` still lists the removed columns as live | Med | Update docs in the same work unit per repo convention. |

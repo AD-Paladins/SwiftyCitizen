@@ -49,6 +49,7 @@ All domain files are `import Foundation` only (SwiftData-free, SwiftUI-free) so 
 | — | Build + tests + final verification | **DONE** (2026-09-30) | 172 tests pass; app compiles |
 
 Notes:
+
 - Slice 4's "audio" item is complete — audio playback is implemented via `SpeechManager` (AVSpeechSynthesizer) in the flashcard session.
 - The domain slices (1–3) are complete and tested. The UI restyle (slices 4–6) matches the Stitch designs
   using the existing design tokens (`CivicText`, `Space`, `CardStyle`, `AppPalette`) — no domain behavior changed.
@@ -84,6 +85,7 @@ Project: **"App Ciudadanía USA"**, Stitch project ID **`13329010267888174190`**
 | Flashcards – Active Study Session (answered) | `projects/13329010267888174190/screens/f984d29848554909a1516872253f7301` |
 
 Screenshot-only screens (fallback if HTML is unavailable):
+
 - `projects/13329010267888174190/screens/13444306807646877948` — "Flashcards.png"
 - `projects/13329010267888174190/screens/13444306807646879218` — "Flashcards-answered.png"
 
@@ -92,6 +94,7 @@ Screenshot-only screens (fallback if HTML is unavailable):
 > are stable and safe to record here.
 
 Design decisions that constrain the restyle (from `docs/plan/design-redesign-plan.md`):
+
 - Use **SF Pro Rounded** natively (`CivicText` helper → `.system(design: .rounded)`). No font bundling, no
   `Info.plist` edits. Stitch's "Plus Jakarta Sans" is intentionally NOT used.
 - Align the existing `paperEmerald` theme to the Stitch tokens (colors already aligned — see decision log in
@@ -107,10 +110,12 @@ each slice against the code in §2 before assuming it is implemented (re-read `F
 If a slice turns out NOT to be implemented, here is how to finish it:
 
 1. **Read the Stitch designs** in this session:
-   ```
+
+```text
    tools.stitch.get_screen({ name: "projects/13329010267888174190/screens/dee5fca427414a89a3f8d2b941419b4b" })
    tools.stitch.get_screen({ name: "projects/13329010267888174190/screens/f984d29848554909a1516872253f7301" })
-   ```
+```text
+
    The HTML download URLs are signed and expire — re-fetch via `get_screen` each session. Confirm against the
    screenshot-only screens ("Flashcards.png", "Flashcards-answered.png") if the HTML is unavailable.
 
@@ -139,16 +144,20 @@ Xcode 27, deployment target iOS 27.0, simulator iPhone 17e (destination id `9CC7
 New `.swift` files under `SwiftyCitizen/` and `SwiftyCitizenTests/` are auto-picked up (`PBXFileSystemSynchronizedRootGroup`); do not edit `project.pbxproj`.
 
 - Build:
-  ```
+
+```bash
   xcodebuild build -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen \
     -destination 'platform=iOS Simulator,id=9CC72DE8-ED58-4D07-B736-C9B4B6750139'
-  ```
+```text
+
 - Tests (narrow, flashcard-only):
-  ```
+
+```bash
   xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen \
     -destination 'platform=iOS Simulator,id=9CC72DE8-ED58-4D07-B736-C9B4B6750139' \
     -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests
-  ```
+```text
+
 - On simulator: `./run-simulator.sh` (opens DeviceHub).
 
 ## 8. Non-goals (do not add)
@@ -179,7 +188,7 @@ Remaining resolved/cancelled items:
 ## 11. Session log
 
 - **2026-09-30** — Recovery doc created (`docs/plan/flashcard-leitner-ui.md`) + pointer in `product-plan.md` Phase 3
-  + Engram mirror (`flashcard-leitner-ui`, obs #113). Then implemented the UI restyle that the previous agent had
+  - Engram mirror (`flashcard-leitner-ui`, obs #113). Then implemented the UI restyle that the previous agent had
   prepped localization keys for but never wired:
   - `QuestionCard`: ID prefix, topic w/ icon, headline question, `cardStyle()`.
   - `AnswerCard`: verified "Official answer" header, `cardStyle()`.

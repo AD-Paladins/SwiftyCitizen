@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # The repo has no Swift Package Manager manifests, so Dependabot has no
+  # package ecosystem to track yet; it does track the SHA-pinned actions in
+  # .github/workflows. If an SPM package or a dependency manifest appears,
+  # add its ecosystem here.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

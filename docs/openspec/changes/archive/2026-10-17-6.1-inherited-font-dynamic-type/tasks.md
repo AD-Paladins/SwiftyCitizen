@@ -3,7 +3,7 @@
 ## Review Workload Forecast
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Estimated changed lines | ~60–100 |
 | 400-line budget risk | Low |
 | Chained PRs recommended | No |
