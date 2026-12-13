@@ -73,7 +73,7 @@ struct GradedOnlyAccuracyTests {
 
         let government = byTopic.first { $0.topic == "Government" }
         #expect(government?.accuracy == nil)
-        #expect(government?.due == 1)            // coverage still counts self-assessed attempts
+        #expect(government?.due == 1)  // coverage still counts self-assessed attempts
     }
 
     @Test
@@ -101,7 +101,7 @@ struct GradedOnlyAccuracyTests {
         // ProgressAnalytics delegates to the single shared definition; the delegation must not
         // reintroduce a divergent window (e.g. counting flashcard attempts).
         let flashcardOnly = [
-            snapshot(id: "a", assessment: .gotIt, wasCorrect: nil, at: now),
+            snapshot(id: "a", assessment: .gotIt, wasCorrect: nil, at: now)
         ]
         #expect(ProgressAnalytics.perCardAccuracy(flashcardOnly, lastN: 5) == nil)
 
@@ -126,10 +126,11 @@ struct GradedOnlyAccuracyTests {
             snapshot(id: "g", assessment: nil, wasCorrect: true, at: now),
         ]
 
-        let spots = ProgressAnalytics.weakSpots(attempts: attempts, questions: questions, version: .twoThousandTwentyFive)
+        let spots = ProgressAnalytics.weakSpots(
+            attempts: attempts, questions: questions, version: .twoThousandTwentyFive)
 
-        #expect(spots.map(\.stableID) == ["m", "g"])       // "f" excluded: no graded signal
-        #expect(spots.first?.accuracy == 0.0)              // graded-only window, undiluted
+        #expect(spots.map(\.stableID) == ["m", "g"])  // "f" excluded: no graded signal
+        #expect(spots.first?.accuracy == 0.0)  // graded-only window, undiluted
         #expect(spots.last?.accuracy == 1.0)
     }
 
@@ -141,16 +142,22 @@ struct GradedOnlyAccuracyTests {
         let questions = [q(id: "flashHard"), q(id: "gradedLow"), q(id: "unseen")]
         let attempts = [
             // Latest is .hard, history is self-assessed only → NOT flagged now.
-            snapshot(id: "flashHard", assessment: .again, wasCorrect: nil, boxLevel: 1, at: now - 2 * day),
-            snapshot(id: "flashHard", assessment: .hard, wasCorrect: nil, boxLevel: 2, at: now - day),
+            snapshot(
+                id: "flashHard", assessment: .again, wasCorrect: nil, boxLevel: 1, at: now - 2 * day
+            ),
+            snapshot(
+                id: "flashHard", assessment: .hard, wasCorrect: nil, boxLevel: 2, at: now - day),
             // Latest is .hard with graded 0/2 → flagged (0.0 <= 0.5).
-            snapshot(id: "gradedLow", assessment: nil, wasCorrect: false, boxLevel: 2, at: now - 2 * day),
-            snapshot(id: "gradedLow", assessment: .hard, wasCorrect: false, boxLevel: 2, at: now - day),
+            snapshot(
+                id: "gradedLow", assessment: nil, wasCorrect: false, boxLevel: 2, at: now - 2 * day),
+            snapshot(
+                id: "gradedLow", assessment: .hard, wasCorrect: false, boxLevel: 2, at: now - day),
             // "unseen" never attempted → flagged as unseen.
         ]
 
-        let count = ProgressAnalytics.needsCareCount(questions: questions, versionAttempts: attempts)
-        #expect(count == 2)   // gradedLow (low graded accuracy) + unseen
+        let count = ProgressAnalytics.needsCareCount(
+            questions: questions, versionAttempts: attempts)
+        #expect(count == 2)  // gradedLow (low graded accuracy) + unseen
     }
 
     // MARK: ReviewDeckBuilder
@@ -158,7 +165,7 @@ struct GradedOnlyAccuracyTests {
     @Test
     func reviewDeckBuilderPerCardAccuracyMatchesSharedDefinition() {
         let flashcardOnly = [
-            snapshot(id: "a", assessment: .gotIt, wasCorrect: nil, at: now),
+            snapshot(id: "a", assessment: .gotIt, wasCorrect: nil, at: now)
         ]
         #expect(ReviewDeckBuilder.perCardAccuracy(flashcardOnly, lastN: 5) == nil)
 
@@ -168,7 +175,9 @@ struct GradedOnlyAccuracyTests {
         ]
         #expect(ReviewDeckBuilder.perCardAccuracy(mixed, lastN: 5) == 0.0)
         // Both surfaces must agree exactly — they delegate to one definition.
-        #expect(ReviewDeckBuilder.perCardAccuracy(mixed, lastN: 5) == StudyProgressMetrics.perCardAccuracy(mixed, lastN: 5))
+        #expect(
+            ReviewDeckBuilder.perCardAccuracy(mixed, lastN: 5)
+                == StudyProgressMetrics.perCardAccuracy(mixed, lastN: 5))
     }
 
     @Test
@@ -183,7 +192,8 @@ struct GradedOnlyAccuracyTests {
             snapshot(id: "gradedHigh", assessment: nil, wasCorrect: true, at: now - day),
         ]
 
-        let deck = ReviewDeckBuilder.build(questions: questions, attempts: attempts, scope: .lowAccuracy)
+        let deck = ReviewDeckBuilder.build(
+            questions: questions, attempts: attempts, scope: .lowAccuracy)
         #expect(deck.map(\.stableID) == ["gradedLow"])
     }
 
