@@ -102,6 +102,25 @@ L5. VERIFICATION GAP — Package manifest missing (found re-checking T4):
     - Action: create/restore a proper Package.swift (reference from `a562855`), re-run
       `swift build` / `swift test` in the package, then the app suite. Folded into T4.
 
+L6. JUDGMENT-DAY FINDINGS (JD-A-002, JD-B-003) — semantic change bundled in the "refactor" PR #30:
+    The integration PR also changed per-card / per-topic accuracy semantics from "all attempts"
+    to "graded (mock-test) attempts only" (`wasCorrect != nil`). This is user-visible, not a pure
+    refactor, and it shipped without documentation here or in `docs/plan/domain-package.md`:
+    - `StudyProgressMetrics.perCardAccuracy` is now the single shared definition: only mock-test
+      attempts enter the last-N window; flashcard practice never dilutes or fakes an accuracy number.
+    - Topics/cards with self-assessed-only history report `accuracy == nil` (rendered as "—")
+      instead of a fake 0%: `coverageByTopic`, `ProgressAnalytics.accuracyByDomain`, `weakSpots`.
+    - `needsCareCount` no longer flags `.hard` cards whose history is flashcard-only (old accuracy
+      0.0 <= 0.5 flagged them; nil skips). The scheduler's Due scope still surfaces such cards.
+    - `ReviewDeckBuilder` "Low accuracy" fallback excludes self-assessed-only cards — "Low
+      accuracy" now means measured low, not "never mock-tested".
+    Fix (this round, tests + docs only — source semantics intentionally kept):
+    - `SwiftyCitizenTests/Domain/GradedOnlyAccuracyTests.swift` pins the new shared semantics on
+      every affected surface (shared definition, coverageByTopic, accuracyByDomain delegation,
+      weakSpots, needsCare, ReviewDeckBuilder fallback) so the surfaces cannot drift apart
+      silently and any redefinition is a visible test change.
+    - This log entry is the retrospective record of the behavior change in the task file.
+
 ## Slice boundary (delivery strategy)
 
 The feature is delivered as one PR (#30) split into work-unit commits, each its own logical
