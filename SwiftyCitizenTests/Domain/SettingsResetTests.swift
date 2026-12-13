@@ -5,9 +5,10 @@
 //  Created by andres paladines on 9/26/26.
 //
 
-import Testing
 import Foundation
 import SwiftData
+import SwiftyCitizenCore
+import Testing
 @testable import SwiftyCitizen
 
 struct SettingsResetTests {

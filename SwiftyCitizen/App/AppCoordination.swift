@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftUI
+import SwiftyCitizenCore
 
 /// Drives a deep link from the Home dashboard into the targeted-review flow.
 ///

@@ -5,8 +5,9 @@
 //  Created by andres paladines on 10/8/26.
 //
 
-import Testing
 import Foundation
+import SwiftyCitizenCore
+import Testing
 @testable import SwiftyCitizen
 
 struct StudyViewTests {

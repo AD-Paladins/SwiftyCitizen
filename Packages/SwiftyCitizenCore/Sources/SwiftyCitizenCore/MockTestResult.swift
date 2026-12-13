@@ -6,16 +6,26 @@ import Foundation
 /// `deckStableIDs.count`, skipped questions excluded; `correct` = answers whose `wasCorrect` is
 /// true), then hands them here. This type owns only the score / pass arithmetic so it stays
 /// unit-testable without SwiftData or SwiftUI.
-struct MockTestResult: Equatable {
+public struct MockTestResult: Equatable {
     /// Questions asked — the deck size (`deckStableIDs.count`). Skipped questions are excluded.
-    let asked: Int
+    public let asked: Int
     /// Mock answers marked correct (`wasCorrect == true`).
-    let correct: Int
+    public let correct: Int
     /// Passing score for the version (from `TestConfiguration`).
-    let passingScore: Int
+    public let passingScore: Int
+
+    public init(
+        asked: Int,
+        correct: Int,
+        passingScore: Int
+    ) {
+        self.asked = asked
+        self.correct = correct
+        self.passingScore = passingScore
+    }
 
     /// Official pass/fail: at least `passingScore` of the asked questions answered correctly.
-    var passed: Bool {
+    public var passed: Bool {
         correct >= passingScore
     }
 }

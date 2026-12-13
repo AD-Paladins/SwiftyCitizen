@@ -3,9 +3,10 @@
 //  SwiftyCitizenTests
 //
 
-import Testing
 import Foundation
 import SwiftData
+import SwiftyCitizenCore
+import Testing
 @testable import SwiftyCitizen
 
 struct FlashcardLeitnerPersistenceTests {

@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import SwiftyCitizenCore
 import Testing
 
 // MARK: - Probe feasibility note (change 6.1, task 1.3 / 1.5)

@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		41ABF62F30CE5883005489F9 /* SwiftyCitizenCore in Frameworks */ = {isa = PBXBuildFile; productRef = 41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		DD3E1E0A30530ABB0088F895 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -51,6 +55,7 @@
 		DD3E1DF730530ABA0088F895 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				41ABF62F30CE5883005489F9 /* SwiftyCitizenCore in Frameworks */,
 			);
 		};
 		DD3E1E0630530ABB0088F895 /* Frameworks */ = {
@@ -103,6 +108,9 @@
 				DD3E1DFC30530ABA0088F895 /* SwiftyCitizen */,
 			);
 			name = SwiftyCitizen;
+			packageProductDependencies = (
+				41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */,
+			);
 			productName = SwiftyCitizen;
 			productReference = DD3E1DFA30530ABA0088F895 /* SwiftyCitizen.app */;
 			productType = "com.apple.product-type.application";
@@ -182,6 +190,9 @@
 			);
 			mainGroup = DD3E1DF130530ABA0088F895;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				41ABF62D30CE5883005489F9 /* XCLocalSwiftPackageReference "Packages/SwiftyCitizenCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DD3E1DFB30530ABA0088F895 /* Products */;
 			projectDirPath = "";
@@ -695,6 +706,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		41ABF62D30CE5883005489F9 /* XCLocalSwiftPackageReference "Packages/SwiftyCitizenCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SwiftyCitizenCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftyCitizenCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DD3E1DF230530ABA0088F895 /* Project object */;
 	validationLevel = 1;

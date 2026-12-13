@@ -1,5 +1,6 @@
-import SwiftUI
 import Observation
+import SwiftUI
+import SwiftyCitizenCore
 
 @MainActor
 @Observable

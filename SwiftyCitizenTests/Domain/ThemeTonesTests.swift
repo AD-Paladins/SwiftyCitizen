@@ -3,8 +3,9 @@
 //  SwiftyCitizenTests
 //
 
-import Testing
 import Foundation
+import SwiftyCitizenCore
+import Testing
 @testable import SwiftyCitizen
 
 /// Unit tests for the pure color derivation in `ThemeTones`. These lock the readability contracts
