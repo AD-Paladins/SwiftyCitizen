@@ -100,6 +100,7 @@ The aligned Penpot wireframes establish the first implementation slice: onboardi
 The onboarding slice now stores one validated learner configuration in SwiftData and exposes the selected USCIS rules in the placeholder Home state. The dashboard slice replaced that placeholder: the app now runs a tab-based root navigation (Home, Study, Practice, Progress) with a real dashboard, and Study/Practice expose the entry points for flashcards, targeted review, mock test, and oral practice. It preserves this configuration as the source of truth for future study flows and does not change the filing-date boundary or 65/20 selection rules without new domain tests.
 
 During the dashboard slice, the 2008 bank failed content validation: four jurisdiction-dependent questions (2008-020, 2008-023, 2008-043, 2008-044) had empty answer variants, which also blocked the derived 65/20 source. They now use the official "Answers will vary." wording mirrored from the 2025 bank, and all content tests pass again. Future slices should build the study sessions behind these entry points and persist attempts and sessions so the dashboard can render real progress.
+
 - [x] Unit tests cover configuration persistence and version selection without SwiftUI.
 
 #### Phase 1 Flashcard Slice Exit Criteria

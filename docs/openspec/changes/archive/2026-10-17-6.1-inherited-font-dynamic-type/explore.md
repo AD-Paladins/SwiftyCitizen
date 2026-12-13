@@ -17,7 +17,7 @@ Historical note (`current-status.md:135`): the root was originally `.system(desi
 **Direct hardcoded `.system(size:)` calls outside CivicText** (12 call sites, 7 files):
 
 | File | Line(s) | Size | Target |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `App/ContentView.swift` | 43 | 56 | SF Symbol icon (decorative, AX-hidden) |
 | `Features/Study/SessionSummaryView.swift` | 22 | 56 | SF Symbol icon (decorative) |
 | `Shared/UI/Components.swift` | 210, 241 | 20, 13 | UI chrome |

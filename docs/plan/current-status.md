@@ -22,7 +22,7 @@ need logic or data that does not exist yet).
 
 Phase 0.5 closed on September 21, 2026. The cross-cutting audit items below are tracked in `docs/audit/code-and-architecture-audit.md`; item 4 (accessibility device review) is deferred to lowest priority and is no longer part of the 0.5 closure.
 
-- [x] 1. Moved `StudySession.resumeState()` out of the `@Model` into pure `StudyDomain.resumeFlashcardState(...)`; the `@Model` now only exposes its persisted deck, index, and attempts plus a `flashcardAttemptRecord` projection. Tests and architecture docs updated (89 tests pass). PR: https://github.com/AD-Paladins/SwiftyCitizen/pull/1.
+- [x] 1. Moved `StudySession.resumeState()` out of the `@Model` into pure `StudyDomain.resumeFlashcardState(...)`; the `@Model` now only exposes its persisted deck, index, and attempts plus a `flashcardAttemptRecord` projection. Tests and architecture docs updated (89 tests pass). PR: <https://github.com/AD-Paladins/SwiftyCitizen/pull/1>.
 - [x] 2. Added thin tests for `StudyDomain`, `QuestionContent` (validator, `answerInputMode`, `distractorOptions`, `shuffleSeed`), `TestConfiguration`, and `OnboardingConfiguration` (94 tests pass).
 - [x] 3. Deferred mock-test findings resolved: uniform manual advance already removes the "too brief" incorrect feedback; official-answer reveal covers "see the real answer". Added a "Skip this question" defer-to-review affordance for wrong answers (MockTestState.skip() + MockTestResultView skipped section).
 - [ ] 4. Accessibility device review (VoiceOver + Dynamic Type on a real iPhone) — DEFERRED, lowest priority. The code-level VoiceOver/contrast audit is complete; only the on-device checks remain and they are no longer part of the 0.5 closure.

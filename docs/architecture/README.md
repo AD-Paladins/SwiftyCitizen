@@ -18,7 +18,7 @@ Library of implementation-oriented documents that explain *how the app works tod
 | `app-overview.md` | Entry point, tab root, layer boundaries, how a screen builds a session |
 | `flow-flashcards.md` | Flashcards and targeted review: scopes, deck building, resume, self-assessment |
 | `flow-mock-test.md` | Mock test: setup, questions, manual answers, early pass/fail, result, missed-questions review |
-| `flow-targeted-review.md` | Targeted review entry: scopes, counts, resume row | 
+| `flow-targeted-review.md` | Targeted review entry: scopes, counts, resume row |
 | `data-and-persistence.md` | SwiftData schema, models, migration policy, session/attempt lifecycle |
 | `content-pipeline.md` | Bundled JSON banks, loader, validation, derived 65/20 set |
 | `dependencies.md` | File-level dependency map and layer rules |

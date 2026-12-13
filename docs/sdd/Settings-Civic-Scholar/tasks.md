@@ -3,7 +3,7 @@
 ## Review Workload Forecast
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Estimated changed lines | ~320 |
 | 400-line budget risk | Medium |
 | Chained PRs recommended | Yes |
@@ -18,7 +18,7 @@ Chain strategy: size-exception
 ### Suggested Work Units
 
 | Unit | Goal | Likely PR | Focused test command | Runtime harness | Rollback boundary |
-|------|------|-----------|----------------------|-----------------|-------------------|
+| ------ | ------ | ----------- | ---------------------- | ----------------- | ------------------- |
 | 1 | Foundation: `passingPercentage`, scoped reset, primitives | PR 1 | `test ... -only-testing:.../TestConfigurationTests + SettingsResetTests` | In-memory unit tests | domain/reset/primitive files |
 | 2 | Section subviews (config, study-set, appearance) | PR 2 | `build ...` | Section previews | new section files |
 | 3 | Thin root + localization keys | PR 3 | `build ...` | SettingsView + reset preview | SettingsView.swift + xcstrings |

@@ -15,13 +15,13 @@ function) or **gated** (needs data that is not persisted today). Gated elements 
 slots but never fabricate a number — they show an honest "not enough data" state.
 
 | # | Design element | Source / computation | Status |
-|---|----------------|----------------------|--------|
+| --- | ---------------- | ---------------------- | -------- |
 | 1 | Readiness / "Predicted Pass Rate" big % | `StudyProgressMetrics.readinessPercentage` (coverage of bank) — labeled **predicted** (heuristic) | derivable |
 | 2 | Weekly trend "+7% this week" | `passRateWeeklyDelta`: this-week value − prior-week value over `answeredAt` | derivable |
 | 3 | "Interview Ready" verified badge | derived when readiness ≥ passing threshold (`requiredScore` of `TestConfiguration`) | derivable |
 | 4 | Mastery buckets: Graduated / In Review / Needs Care | box-level + assessment + scheduler due — see §2 | derivable |
 | 5 | "68 of 100 Graduated" label | graduated count vs bank count | derivable |
-| 6 | "Standard met for <version>" | `standardMet`: coverage + accuracy meet threshold | derivable |
+| 6 | "Standard met for `<version>`" | `standardMet`: coverage + accuracy meet threshold | derivable |
 | 7 | Topic Coverage — per-topic %, "X of Y Qs" | `coverageByTopic` (mastered/due/unseen/accuracy) + topic totals from `topicIndex` | derivable |
 | 8 | Accuracy Breakdown — overall + per domain | `coverageByTopic[].accuracy` per topic (uses `wasCorrect` + `gotIt`) | derivable |
 | 9 | Critical Weak Spots — lowest accuracy, queue N | lowest-accuracy attempted cards; queue via `ReviewDeckBuilder.needsWork` | derivable |
@@ -74,6 +74,7 @@ struct ProgressAnalytics {
 ```
 
 **Bucket rules (documented, testable):**
+
 - `graduated`: distinct cards whose latest assessment is `.gotIt` **and** `boxLevel >= 4`
   (multi-interval mastery — the design says "ready for oral exam pace").
 - `inReview`: scheduler-due cards (`SpacedRepetitionScheduler.dueCards`) that are NOT graduated
@@ -102,7 +103,7 @@ Sections in order (matches Diagnostic Mirror):
 
 1. **Hero / readiness banner** (replaces current `readinessHero`): primary-background card with
    "Readiness" label, big predicted `%", "(covered of total)" subtitle, weekly trend with arrow,
-   "Interview Ready" verified badge when `standardMet`, "Passing req: X of Y".
+   "Interview Ready" verified badge when`standardMet`, "Passing req: X of Y".
 2. **Mastery buckets row**: three compact cells — Graduated / In Review / Needs Care — each with
    count + one-line meaning (Mastered / Active drill / Unseen-Low).
 3. **"Standard met"** line (check + version name) when `standardMet` is true.
@@ -144,6 +145,7 @@ New keys (prefix by area; never reuse a key): `progressPredictedRate`, `progress
 ## 5. Tests (`SwiftyCitizenTests/ProgressAnalyticsTests.swift`)
 
 Pure-domain tests, no UI:
+
 - `passRate` bounded 0...1 and rises with coverage; `passRateWeeklyDelta` nil with <2 weeks.
 - `buckets`: graduated requires `.gotIt` + boxLevel >= 4; inReview = due − graduated; needsCare
   includes unseen + low-accuracy.

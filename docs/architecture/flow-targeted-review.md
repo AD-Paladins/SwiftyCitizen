@@ -5,7 +5,7 @@ Review the questions that need attention, computed from persisted attempt histor
 ## Quick path
 
 1. Study tab → Targeted review (or arrive here via the Home "Bookmarked" card, which opens the Bookmarked scope directly — see [Deep link](#deep-link-from-home)).
-  2. Pick a scope: Due, Unanswered, Needs work, Low accuracy, or Bookmarked.
+2. Pick a scope: Due, Unanswered, Needs work, Low accuracy, or Bookmarked.
 3. (Optional) Toggle "Show categories" and select one or more topic pills to further narrow the deck.
 4. Start review over the filtered deck (bank order preserved). Bookmarking happens in the flashcard session, not on this list.
 5. If a session is in progress, the list offers `Resume session`.

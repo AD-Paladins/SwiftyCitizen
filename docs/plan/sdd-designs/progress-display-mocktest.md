@@ -1,12 +1,13 @@
 # SDD Design: Progress Display Selectable in MockTestSessionView
 
 ## Overview
+
 Extender el selector de progreso (contador en nav bar ↔ barra de progreso lineal) que ya existe en `FlashcardSessionView` a `MockTestSessionView`. El cambio reutiliza `FlashcardHeaderStyle`, `SessionProgressHeader` y las keys de localización existentes, sin tocar dominio ni persistencia.
 
 ## Files to Modify
 
 | File | Change |
-|------|--------|
+| ------ | -------- |
 | `SwiftyCitizen/Features/Practice/MockTestSessionView.swift` | Agregar `@State headerStyle`, picker segmentado, `ProgressView` condicional, toolbar trailing counter, `progressFraction` computado |
 | `docs/architecture/flow-mock-test.md` | Actualizar: anotar que ahora expone selector de progreso (misma regla que flashcards) |
 | `docs/plan/current-status.md` | Registrar completado bajo "Completed" con referencia a este change |
@@ -16,11 +17,13 @@ Extender el selector de progreso (contador en nav bar ↔ barra de progreso line
 ### 1. MockTestSessionView.swift
 
 **Nuevos state:**
+
 ```swift
 @State private var headerStyle: FlashcardHeaderStyle = .navBarCounter
 ```
 
 **Progress fraction (computado, 1-based):**
+
 ```swift
 private var progressFraction: Double {
     let total = state.maximumQuestionsAsked
@@ -28,9 +31,11 @@ private var progressFraction: Double {
     return Double(min(state.currentIndex + 1, total)) / Double(total)
 }
 ```
+
 *Nota: `state.maximumQuestionsAsked` es el total configurado (p.ej. 20), y `state.currentIndex` es 0-based. `state.progressText` ya devuelve `"\(currentIndex + 1) of \(maximumQuestionsAsked)"`.*
 
 **Picker segmentado (debajo de `SessionProgressHeader`, igual que flashcards):**
+
 ```swift
 Picker("studyFlashcardHeaderStyle", selection: $headerStyle) {
     ForEach(FlashcardHeaderStyle.allCases, id: \.self) { style in
@@ -43,6 +48,7 @@ Picker("studyFlashcardHeaderStyle", selection: $headerStyle) {
 ```
 
 **ProgressView condicional (solo cuando `.progressBar`):**
+
 ```swift
 if headerStyle == .progressBar {
     ProgressView(value: progressFraction)
@@ -53,6 +59,7 @@ if headerStyle == .progressBar {
 ```
 
 **Toolbar trailing counter (solo cuando `.navBarCounter`):**
+
 ```swift
 if headerStyle == .navBarCounter {
     ToolbarItem(placement: .topBarTrailing) {
@@ -67,6 +74,7 @@ if headerStyle == .navBarCounter {
 ### 2. Localization
 
 Reutilizar keys existentes (ya en `FlashcardSessionView`):
+
 - `studyFlashcardHeaderStyle` — label del picker
 - `studyFlashcardHeaderNavBar` — "Nav Bar"
 - `studyFlashcardHeaderProgress` — "Progress Bar"
@@ -77,11 +85,13 @@ Reutilizar keys existentes (ya en `FlashcardSessionView`):
 ### 3. Architecture doc update (`flow-mock-test.md`)
 
 En la tabla de detalles, agregar fila:
+
 | Topic | Decision |
 | --- | --- |
 | Progress display | Selectable: nav bar counter (default) or linear progress bar, via segmented picker — identical to flashcard session (`FlashcardHeaderStyle`, `SessionProgressHeader`) |
 
 En Checklist, agregar:
+
 - [ ] Mock test session shows selectable progress display (counter / bar) matching flashcards UX.
 
 ## Testing
@@ -92,7 +102,7 @@ En Checklist, agregar:
 ## Risks & Mitigations
 
 | Risk | Mitigation |
-|------|------------|
+| ------ | ------------ |
 | `progressFraction` desalineado con `progressText` | Usar misma fórmula 1-based: `(currentIndex + 1) / maximumQuestionsAsked` |
 | Colisión nav bar (título + close + counter) | Flashcards lo usa sin problemas; mock test tiene mismo layout (`navigationTitle("mocktestSessionTitle")` + leading close) |
 | Accessibility | Reutiliza key `studyFlashcardHeaderProgress` ya auditada en flashcards |

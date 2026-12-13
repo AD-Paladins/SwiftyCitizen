@@ -11,7 +11,7 @@ Topic-based category filtering layered on Targeted Review deck-building. Reuses 
 The system SHALL filter a scope-filtered targeted-review deck to questions whose `topic` is in the selected category set. An empty selection applies no category filter.
 
 | Scenario | Given | When | Then |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Select one topic | Deck spans multiple topics | User selects a single topic pill | Deck = all questions of that topic only |
 | Multi-select unions | Deck spans multiple topics | User selects several pills | Deck = union of all selected topics' questions |
 | Deselect removes | Deck = union of two topics | User deselects one pill | Deck = remaining selected topic's questions |
@@ -34,7 +34,7 @@ The system SHALL return, from the scope-filtered deck, the sorted topics present
 The system SHALL expose an all-questions / by-category mode on Targeted Review, layered on the chosen scope. Selection is ephemeral and NOT persisted across sessions. The user MAY select multiple categories.
 
 | Scenario | Given | When | Then |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Toggle to by-category | Mode = all questions | User toggles to by-category | Pills list every topic with its count; deck becomes category-filtered |
 | Toggle back to all | Mode = by-category, some selected | User toggles to all-questions | Deck = full scope-filtered deck, no category filter |
 | Ephemeral selection | User selects categories | Restart session | Selection empty (not restored); mode defaults to all-questions |
@@ -68,7 +68,7 @@ The system SHALL reuse the existing "Nothing to review" state when the category-
 The `build`/`questionCount` operations SHALL accept an optional category set applied after scope filtering. When the set is empty, no category filtering occurs.
 
 | Scenario | Given | When | Then |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Categories provided | Scope-filtered deck | `build` with non-empty set | Result = scope-filtered questions whose topic is selected |
 | Empty categories | Scope-filtered deck | `build` with empty set | Result = full scope-filtered deck (unchanged) |
 

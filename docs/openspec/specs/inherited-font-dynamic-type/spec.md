@@ -108,9 +108,9 @@ indicative only.
 
 The full unit suite SHALL remain green after the change:
 
-```
+```bash
 xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen -destination 'platform=iOS Simulator,id=9CC72DE8-ED58-4D07-B736-C9B4B6750139' -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests
-```
+```text
 
 This proves no existing behavior regressed. It does not by itself prove the
 on-device Dynamic Type reflow (see the Dynamic Type preview above).
