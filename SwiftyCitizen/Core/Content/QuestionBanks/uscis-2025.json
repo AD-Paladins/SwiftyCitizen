@@ -56,7 +56,7 @@
       "isSixtyFiveTwentyQuestion": false
     },
     {
-      "officialQuestion": "The U.S. Constitution starts with the words “We the People.” What does “We the People” mean?",
+      "officialQuestion": "The U.S. Constitution starts with the words \u201cWe the People.\u201d What does \u201cWe the People\u201d mean?",
       "acceptedAnswerVariants": [
         "Self-government",
         "Popular sovereignty",
@@ -175,7 +175,7 @@
       "isSixtyFiveTwentyQuestion": false
     },
     {
-      "officialQuestion": "The words “Life, Liberty, and the pursuit of Happiness” are in what founding document?",
+      "officialQuestion": "The words \u201cLife, Liberty, and the pursuit of Happiness\u201d are in what founding document?",
       "acceptedAnswerVariants": [
         "Declaration of Independence"
       ],
@@ -373,7 +373,7 @@
       "isSixtyFiveTwentyQuestion": false
     },
     {
-      "officialQuestion": "Who is one of your state’s U.S. senators now?",
+      "officialQuestion": "Who is one of your state\u2019s U.S. senators now?",
       "acceptedAnswerVariants": [
         "Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. senators.]"
       ],
@@ -560,7 +560,7 @@
     {
       "officialQuestion": "Some states have more representatives than other states. Why?",
       "acceptedAnswerVariants": [
-        "(Because of) the state’s population",
+        "(Because of) the state\u2019s population",
         "(Because) they have more people",
         "(Because) some states have more people"
       ],
@@ -746,7 +746,7 @@
       "isSixtyFiveTwentyQuestion": false
     },
     {
-      "officialQuestion": "What does the President’s Cabinet do?",
+      "officialQuestion": "What does the President\u2019s Cabinet do?",
       "acceptedAnswerVariants": [
         "Advises the President (of the United States)"
       ],
@@ -965,7 +965,7 @@
         "Provide schooling and education",
         "Provide protection (police)",
         "Provide safety (fire departments)",
-        "Give a driver’s license",
+        "Give a driver\u2019s license",
         "Approve zoning and land use"
       ],
       "answerCardinality": 1,
@@ -1027,7 +1027,7 @@
       "officialQuestion": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.",
       "acceptedAnswerVariants": [
         "Citizens eighteen (18) and older (can vote).",
-        "You don’t have to pay (a poll tax) to vote.",
+        "You don\u2019t have to pay (a poll tax) to vote.",
         "Any citizen can vote. (Women and men can vote.)",
         "A male citizen of any race (can vote)."
       ],
@@ -1068,7 +1068,7 @@
         "Freedom of religion",
         "The right to bear arms"
       ],
-      "answerCardinality": 1,
+      "answerCardinality": 3,
       "stableID": "2025-065",
       "testVersion": "2025",
       "sourceURL": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf",
@@ -1283,7 +1283,7 @@
       "acceptedAnswerVariants": [
         "High taxes",
         "Taxation without representation",
-        "British soldiers stayed in Americans’ houses (boarding, quartering)",
+        "British soldiers stayed in Americans\u2019 houses (boarding, quartering)",
         "They did not have self-government",
         "Boston Massacre",
         "Boston Tea Party (Tea Act)",
@@ -1450,7 +1450,7 @@
     {
       "officialQuestion": "George Washington is famous for many things. Name one.",
       "acceptedAnswerVariants": [
-        "“Father of Our Country”",
+        "\u201cFather of Our Country\u201d",
         "First president of the United States",
         "General of the Continental Army",
         "President of the Constitutional Convention"
@@ -1488,7 +1488,7 @@
     {
       "officialQuestion": "James Madison is famous for many things. Name one.",
       "acceptedAnswerVariants": [
-        "“Father of the Constitution”",
+        "\u201cFather of the Constitution\u201d",
         "Fourth president of the United States",
         "President during the War of 1812",
         "One of the writers of the Federalist Papers"
@@ -1578,7 +1578,7 @@
         "Emancipation Proclamation",
         "(Battle of) Vicksburg",
         "(Battle of) Gettysburg",
-        "Sherman’s March",
+        "Sherman\u2019s March",
         "(Surrender at) Appomattox",
         "(Battle of) Antietam/Sharpsburg",
         "Lincoln was assassinated."
@@ -1679,7 +1679,7 @@
       "isSixtyFiveTwentyQuestion": false
     },
     {
-      "officialQuestion": "Name one leader of the women’s rights movement in the 1800s.",
+      "officialQuestion": "Name one leader of the women\u2019s rights movement in the 1800s.",
       "acceptedAnswerVariants": [
         "Susan B. Anthony",
         "Elizabeth Cady Stanton",
@@ -1834,7 +1834,7 @@
       "isSixtyFiveTwentyQuestion": false
     },
     {
-      "officialQuestion": "Who was the United States’ main rival during the Cold War?",
+      "officialQuestion": "Who was the United States\u2019 main rival during the Cold War?",
       "acceptedAnswerVariants": [
         "Soviet Union",
         "USSR",
@@ -1916,7 +1916,7 @@
       "acceptedAnswerVariants": [
         "Fought for civil rights",
         "Worked for equality for all Americans",
-        "Worked to ensure that people would “not be judged by the color of their skin, but by the contentof their character”"
+        "Worked to ensure that people would \u201cnot be judged by the color of their skin, but by the contentof their character\u201d"
       ],
       "answerCardinality": 1,
       "stableID": "2025-113",
@@ -2118,7 +2118,7 @@
       "isSixtyFiveTwentyQuestion": false
     },
     {
-      "officialQuestion": "The Nation’s first motto was “E Pluribus Unum.” What does that mean?",
+      "officialQuestion": "The Nation\u2019s first motto was \u201cE Pluribus Unum.\u201d What does that mean?",
       "acceptedAnswerVariants": [
         "Out of many, one",
         "We all become one"
@@ -2137,7 +2137,7 @@
       "officialQuestion": "What is Independence Day?",
       "acceptedAnswerVariants": [
         "A holiday to celebrate U.S. independence (from Britain)",
-        "The country’s birthday"
+        "The country\u2019s birthday"
       ],
       "answerCardinality": 1,
       "stableID": "2025-125",
@@ -2152,9 +2152,9 @@
     {
       "officialQuestion": "Name three national U.S. holidays.",
       "acceptedAnswerVariants": [
-        "New Year’s Day",
+        "New Year\u2019s Day",
         "Martin Luther King, Jr. Day",
-        "Presidents Day (Washington’s Birthday)",
+        "Presidents Day (Washington\u2019s Birthday)",
         "Memorial Day",
         "Juneteenth",
         "Independence Day",
