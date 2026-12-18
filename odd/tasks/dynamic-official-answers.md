@@ -1,0 +1,25 @@
+# Dynamic official answers
+
+Resolve the "Answers will vary" / "Visit uscis.gov/.../testupdates" placeholders in the question banks with real, jurisdiction-aware answers. App downloads a curated JSON from this repo (raw.githubusercontent), caches it, allows manual override with overwrite/skip on update.
+
+## Specs
+
+- S1 (user, verbatim): «esa parte de "Answers will vary. [District of Columbia residents should answer that D.C. does not have a governor.]" es algo que no deberia estar ahi, deberia cambiar dependiendo de algun dato que nosotros tengamos que settear, ya sea manualmente en la app o por algun mecanizmo que se encrgue de descargar y actualizar todas las respuestas que tienen este tipo de placeholder como respuesta.»
+- S2 (user, verbatim): «Que tenga las dos opciones; Descarga/actualizacion automatica y que tambien permita la edicion manual. Si se edita manualmente, que al actualizar este la opcion de sobreescribir o saltar la respuesta guardada manualmente.»
+- S3 (user, verbatim): «Las 13 (jurisdiccionales + nacionales)» — scope: every question whose accepted answer is a placeholder. Actual set = 17 entries: 2008-028, 2008-029, 2008-040, 2008-043, 2008-044, 2008-046, 2008-047 + 2008 senator/delegate entries; 2025-023, 2025-030, 2025-038, 2025-039, 2025-057, 2025-061, 2025-062 + 2025 senator/delegate entries (stableIDs to be enumerated from the banks where `acceptedAnswerVariants` starts with "Answers will vary" or "Visit uscis.gov/citizenship/testupdates").
+- S4 (decision): data lives as a single curated JSON at repo root `data/official-answers.json`, OUTSIDE the Xcode synchronized groups (not compiled/bundled into the app target by path); app fetches it at runtime from `https://raw.githubusercontent.com/AD-Paladins/SwiftyCitizen/main/data/official-answers.json`, caches locally, and falls back to cache → official bank placeholder text when unavailable. No API keys in the app binary; external sources (Congress.gov, governors datasets) are consumed only by the repo-side updater, never by the app.
+- S5 (decision): schema v1 — `{"schemaVersion":1,"lastUpdated":ISO8601,"national":{"president","vicePresident","speakerOfTheHouse","chiefJustice","presidentParty","verifiedAt"},"jurisdictions":{"<CODE>":{"stateName","capital","governor","senators":[..],"houseDelegate":null|str,"verifiedAt"}}}` covering 50 states + DC + PR/GU/AS/VI/MP. Capitals are static. Manual overrides are stored client-side per (question stableID, testVersion), never in the shared JSON.
+- S6 (decision): updater runs as a GitHub Action (weekly) that refreshes `data/official-answers.json` from external sources and opens a PR for human review; it never auto-merges. On the app side, when new downloaded data differs from a stored manual override, the app offers "overwrite with downloaded" vs "keep mine".
+
+## Tasks
+
+- T1 (S4,S5): App data layer — `OfficialAnswersService` (fetch, decode, validate schema, cache to disk, fallback chain remote→cache→nil), jurisdiction model additive to `OnboardingConfiguration`/`SavedOnboardingConfiguration` (optional `jurisdictionCode`), picker in onboarding + settings. Tests with injected transport. Commit: pending.
+- T2 (S3,S5): Resolution — stableID→value mapping for the 17 entries; effective `QuestionContent` (resolved variants) used for display (flashcards, mock test official-answer reveal) and evaluation (AnswerEvaluator operates on effective variants); placeholder text remains the fallback when no jurisdiction/data/override. Tests. Commit: pending.
+- T3 (S2,S6): Manual override — SwiftData store per (stableID, testVersion); edit UI; on data refresh, if override exists and downloaded value differs, prompt overwrite/keep. Tests for the conflict rule. Commit: pending.
+- T4 (S5,S6): Curated initial snapshot — populate `data/official-answers.json` with real current officeholders (senators/delegates from unitedstates/congress-legislators current CSV; governors from NGA/Wikipedia; capitals static; national from uscis.gov/citizenship/testupdates), `verifiedAt` per block, sources recorded. Commit: pending.
+- T5 (S6): Updater — `scripts/update-official-answers.py` + `.github/workflows/update-official-answers.yml` (weekly schedule + manual dispatch), opens PR with diff summary, never merges. Commit: pending.
+- T6: Docs — update `docs/architecture/content-pipeline.md`, `data-and-persistence.md`, `dependencies.md`; AGENTS.md note on `data/` ownership. Commit: pending.
+
+## Log
+
+- L1 (user, verbatim): «Justo esa parte de "Answers will vary. [District of Columbia residents should answer that D.C. does not have a governor.]" es algo que no deberia estar ahi, deberia cambiar dependiendo de algun dato que nosotros tengamos que settear, ya sea manualmente en la app o por algun mecanizmo que se encrgue de descargar y actualizar todas las respuestas que tienen este tipo de placeholder como respuesta.» Follow-ups: S2, S3, S4, S5, S6 above (user decisions: both download+manual with overwrite/skip; scope 13→17 entries; repo JSON via raw.githubusercontent, excluded from Xcode project).
