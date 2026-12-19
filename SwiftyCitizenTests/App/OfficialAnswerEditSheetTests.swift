@@ -22,6 +22,8 @@ struct OfficialAnswerEditSheetTests {
     }
 
     @Test func noVariantsPrefillEmpty() {
-        #expect(OfficialAnswerEditSheet.initialPrefill(for: []) == "")
+        #expect(
+            OfficialAnswerEditSheet.initialPrefill(for: []) == ""
+        )
     }
 }
