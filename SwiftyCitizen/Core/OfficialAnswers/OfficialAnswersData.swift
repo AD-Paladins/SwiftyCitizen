@@ -15,7 +15,9 @@ struct NationalOfficeholders: Codable, Equatable {
 struct JurisdictionAnswers: Codable, Equatable {
     let stateName: String
     let capital: String
-    let governor: String
+    /// nil when the jurisdiction has no governor under the official rules
+    /// (DC); the governor question then keeps its official placeholder text.
+    let governor: String?
     let senators: [String]
     /// nil when the jurisdiction has no (voting) House member in the data (e.g. DC in the
     /// curated snapshot); questions then keep their official placeholder text.
