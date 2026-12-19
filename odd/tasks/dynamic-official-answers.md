@@ -18,7 +18,7 @@ Resolve the "Answers will vary" / "Visit uscis.gov/.../testupdates" placeholders
 - T3 (S2,S6): Manual override — SwiftData store per (stableID, testVersion); edit UI; on data refresh, if override exists and downloaded value differs, prompt overwrite/keep. Tests for the conflict rule. Commits: 9d3a799.
 - T4 (S5,S6): Curated initial snapshot — populate `data/official-answers.json` with real current officeholders (senators/delegates from unitedstates/congress-legislators current CSV; governors from NGA/Wikipedia; capitals static; national from uscis.gov/citizenship/testupdates), `verifiedAt` per block, sources recorded. Commit: adc42c0.
 - T5 (S6): Updater — `scripts/update-official-answers.py` + `.github/workflows/update-official-answers.yml` (weekly schedule + manual dispatch), opens PR with diff summary, never merges. Commit: e4a2e4a.
-- T6: Docs — update `docs/architecture/content-pipeline.md`, `data-and-persistence.md`, `dependencies.md`; AGENTS.md note on `data/` ownership. Commit: pending.
+- T6: Docs — update `docs/architecture/content-pipeline.md`, `data-and-persistence.md`, `dependencies.md`; AGENTS.md note on `data/` ownership. Commit: docs sync commit on feat/dynamic-official-answers.
 
 ## Log
 
