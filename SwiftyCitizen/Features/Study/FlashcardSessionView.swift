@@ -664,6 +664,9 @@ struct FlashcardSessionView: View {
                 saveAnswerOverride(for: question, text: text)
             }
         }
+        .alert("officialAnswersSaveFailed", isPresented: $overrideSaveFailed) {
+            Button("officialAnswersSaveFailedOk", role: .cancel) {}
+        }
     }
 
     /// Stored manual overrides in the resolver's key format. Deterministic ordering shared
@@ -683,20 +686,32 @@ struct FlashcardSessionView: View {
         ).first ?? question
     }
 
+    @State private var overrideSaveFailed = false
+
     private func saveAnswerOverride(for question: QuestionContent, text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+        let downloaded = OfficialAnswerResolver.downloadedVariants(
+            for: question.stableID,
+            testVersion: question.testVersion,
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current
+        )?.joined(separator: ", ")
         do {
-            try ManualAnswerOverrideStore.upsert(
+            try ManualAnswerOverrideStore.saveEdit(
                 in: modelContext,
                 stableID: question.stableID,
                 testVersion: question.testVersion,
-                answerText: trimmed
+                answerText: trimmed,
+                downloadedText: downloaded
             )
             try modelContext.save()
         } catch {
             // Never insert when the uniqueness fetch failed: a duplicate row would make the
-            // stored answer nondeterministic (JD-B-004). Skip this save instead.
+            // stored answer nondeterministic (JD-B-004). Surface the failure instead of
+            // discarding it silently so the learner knows the answer was not stored
+            // (JD-A-001/B-003).
+            overrideSaveFailed = true
         }
     }
 

@@ -3658,6 +3658,26 @@
         }
       }
     },
+    "officialAnswersSaveFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answer could not be saved. It will not be available the next time you open this question."
+          }
+        }
+      }
+    },
+    "officialAnswersSaveFailedOk" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
     "officialAnswersConflictKeepMine" : {
       "localizations" : {
         "en" : {

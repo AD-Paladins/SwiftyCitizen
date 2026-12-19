@@ -111,6 +111,44 @@ enum ManualAnswerOverrideStore {
             ))
     }
 
+    /// Persists the learner's edit. When the typed text equals the currently downloaded
+    /// value, no manual override is stored (JD-A-004): an existing row for the key is
+    /// removed so the downloaded answer shows through, otherwise nothing is written.
+    /// Throws only when the store fetch/delete fails; callers surface the failure.
+    static func saveEdit(
+        in context: ModelContext,
+        stableID: String,
+        testVersion: USCISTestVersion,
+        answerText: String,
+        downloadedText: String?
+    ) throws {
+        let rawValue = testVersion.rawValue
+        let descriptor = FetchDescriptor<ManualAnswerOverride>(
+            predicate: #Predicate {
+                $0.questionStableID == stableID && $0.testVersionRawValue == rawValue
+            }
+        )
+        let existing = try context.fetch(descriptor)
+        let downloaded = downloadedText?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let typed = answerText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let downloaded, !downloaded.isEmpty, typed == downloaded {
+            for row in existing {
+                context.delete(row)
+            }
+            return
+        }
+        if let row = existing.first {
+            row.answerText = answerText
+            return
+        }
+        context.insert(
+            ManualAnswerOverride(
+                questionStableID: stableID,
+                testVersion: testVersion,
+                answerText: answerText
+            ))
+    }
+
     /// Key → text map in the format `OfficialAnswerResolver.apply(to:…overrides:)` expects.
     static func snapshots(in context: ModelContext) -> [String: String] {
         let rows = (try? context.fetch(FetchDescriptor<ManualAnswerOverride>())) ?? []

@@ -128,6 +128,58 @@ struct ManualAnswerOverrideTests {
         #expect(ManualAnswerOverrideStore.map(from: rows)["2008-043|2008"] == "Zeta")
     }
 
+    @Test func saveEditRemovesExistingRowWhenTextMatchesDownload() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        try ManualAnswerOverrideStore.upsert(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight,
+            answerText: "Old Answer"
+        )
+        try ManualAnswerOverrideStore.saveEdit(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight,
+            answerText: "Downloaded Answer",
+            downloadedText: "Downloaded Answer"
+        )
+        try context.save()
+        let stored = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
+        #expect(stored.isEmpty)
+    }
+
+    @Test func saveEditStoresWhenTextDiffersFromDownload() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        try ManualAnswerOverrideStore.saveEdit(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight,
+            answerText: "My Answer",
+            downloadedText: "Downloaded Answer"
+        )
+        try context.save()
+        let stored = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
+        #expect(stored.count == 1)
+        #expect(stored.first?.answerText == "My Answer")
+    }
+
+    @Test func saveEditStoresWhenThereIsNoDownload() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        try ManualAnswerOverrideStore.saveEdit(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight,
+            answerText: "My Answer",
+            downloadedText: nil
+        )
+        try context.save()
+        let stored = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
+        #expect(stored.count == 1)
+    }
+
     @Test func overrideRoundTripsThroughTheStore() throws {
         let container = try makeContainer()
         let context = ModelContext(container)
