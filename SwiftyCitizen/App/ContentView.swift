@@ -53,7 +53,7 @@ struct ContentView: View {
             Button("officialAnswersCancel", role: .cancel) {}
         } message: {
             if let conflict = pendingConflict {
-                Text(String(format: String(localized: "officialAnswersConflictMessage %@"), conflict.promptID))
+                Text(String(format: String(localized: "officialAnswersConflictMessage"), conflict.promptID))
             }
         }
     }
