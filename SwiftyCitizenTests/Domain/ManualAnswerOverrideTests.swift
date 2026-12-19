@@ -109,6 +109,25 @@ struct ManualAnswerOverrideTests {
         return try ModelContainer(for: schema, configurations: [configuration])
     }
 
+    @Test func mapIsDeterministicForLegacyDuplicateRows() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        // Legacy duplicates that upsert now prevents: insert them raw.
+        for text in ["Zeta", "Alpha", "Beta"] {
+            context.insert(
+                ManualAnswerOverride(
+                    questionStableID: "2008-043",
+                    testVersion: .twoThousandEight,
+                    answerText: text
+                ))
+        }
+        try context.save()
+        let rows = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
+        #expect(rows.count == 3)
+        // The lexicographically last answerText wins, regardless of fetch order.
+        #expect(ManualAnswerOverrideStore.map(from: rows)["2008-043|2008"] == "Zeta")
+    }
+
     @Test func overrideRoundTripsThroughTheStore() throws {
         let container = try makeContainer()
         let context = ModelContext(container)

@@ -180,17 +180,10 @@ struct MockTestSessionView: View {
         }
     }
 
-    /// Stored manual overrides in the resolver's key format.
+    /// Stored manual overrides in the resolver's key format. Deterministic ordering shared
+    /// with the store (JD-B-002) so legacy duplicate rows cannot change what is displayed.
     private var overrideSnapshots: [String: String] {
-        var result: [String: String] = [:]
-        for row in answerOverrides {
-            result[
-                OfficialAnswerResolver.overrideKey(
-                    stableID: row.questionStableID,
-                    testVersionRawValue: row.testVersionRawValue
-                )] = row.answerText
-        }
-        return result
+        ManualAnswerOverrideStore.map(from: answerOverrides)
     }
 
     /// The bank with effective official answers applied (spec T2). Used for the missed-question

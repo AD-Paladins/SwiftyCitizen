@@ -113,18 +113,21 @@ enum ManualAnswerOverrideStore {
 
     /// Key → text map in the format `OfficialAnswerResolver.apply(to:…overrides:)` expects.
     static func snapshots(in context: ModelContext) -> [String: String] {
-        // Deterministic order (JD-B-004): if legacy duplicate rows exist, the lexicographically
-        // last answerText wins instead of an unspecified fetch order.
-        let descriptor = FetchDescriptor<ManualAnswerOverride>(
-            sortBy: [
-                SortDescriptor(\.questionStableID),
-                SortDescriptor(\.testVersionRawValue),
-                SortDescriptor(\.answerText),
-            ]
-        )
-        let rows = (try? context.fetch(descriptor)) ?? []
+        let rows = (try? context.fetch(FetchDescriptor<ManualAnswerOverride>())) ?? []
+        return map(from: rows)
+    }
+
+    /// Builds the resolver's key → text map for an arbitrary row list. Deterministic
+    /// ordering (JD-B-002): when legacy duplicate (stableID, testVersion) rows exist, the
+    /// lexicographically last answerText wins, so a view holding a live `@Query` list can
+    /// never display or grade a different answer across launches.
+    static func map(from rows: [ManualAnswerOverride]) -> [String: String] {
+        let ordered = rows.sorted { lhs, rhs in
+            (lhs.questionStableID, lhs.testVersionRawValue, lhs.answerText)
+                < (rhs.questionStableID, rhs.testVersionRawValue, rhs.answerText)
+        }
         var result: [String: String] = [:]
-        for row in rows {
+        for row in ordered {
             result[
                 OfficialAnswerResolver.overrideKey(
                     stableID: row.questionStableID,
