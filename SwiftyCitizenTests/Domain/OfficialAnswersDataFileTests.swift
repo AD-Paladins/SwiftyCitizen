@@ -64,5 +64,10 @@ struct OfficialAnswersDataFileTests {
         #expect(pr != nil)
         #expect(pr?.houseDelegate != nil && !(pr?.houseDelegate ?? "").isEmpty)
         #expect(pr?.governor != nil)
+        // JD-A-003: MP elects a nonvoting delegate and must ship one; AS has none.
+        let mp = snapshot.jurisdictions["MP"]
+        #expect(mp != nil)
+        #expect(mp?.houseDelegate != nil && !(mp?.houseDelegate ?? "").isEmpty)
+        #expect(snapshot.jurisdictions["AS"]?.houseDelegate == nil)
     }
 }

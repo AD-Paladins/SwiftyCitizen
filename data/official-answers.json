@@ -291,10 +291,10 @@
     "MP": {
       "capital": "Capitol Hill",
       "governor": "David M. Apatang",
-      "houseDelegate": null,
+      "houseDelegate": "Kimberlyn King-Hinds",
       "senators": [],
       "stateName": "Northern Mariana Islands",
-      "verifiedAt": "2026-12-18"
+      "verifiedAt": "2026-12-19"
     },
     "MS": {
       "capital": "Jackson",
@@ -599,7 +599,7 @@
       "verifiedAt": "2026-12-18"
     }
   },
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "national": {
     "chiefJustice": "John Roberts",
     "president": "Donald J. Trump",

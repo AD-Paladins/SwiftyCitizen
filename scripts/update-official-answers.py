@@ -123,9 +123,10 @@ ALL_CODES = sorted(list(STATE_CODES.values()) + list(TERRITORY_CODES.values()))
 assert len(ALL_CODES) == 56, f"expected 56 jurisdictions, got {len(ALL_CODES)}"
 
 # Codes whose House representation is a nonvoting Resident Commissioner /
-# Delegate (per the official USCIS rules). AS and MP have none; DC and the
-# states have no "houseDelegate" in this schema.
-NONVOTING_DELEGATE_CODES = {"PR", "GU", "VI"}
+# Delegate (per the official USCIS rules). AS has none; DC and the
+# states have no "houseDelegate" in this schema. (JD-A-003: MP does elect
+# a nonvoting Delegate and must be included.)
+NONVOTING_DELEGATE_CODES = {"PR", "GU", "VI", "MP"}
 
 
 # --------------------------------------------------------------------------

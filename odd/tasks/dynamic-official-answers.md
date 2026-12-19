@@ -22,8 +22,20 @@ Resolve the "Answers will vary" / "Visit uscis.gov/.../testupdates" placeholders
 - T7 (JD follow-ups): fix parked Judgment Day follow-ups — conflict prompt derived from state (A-003/B-002), stale override never shadows a real bank answer (A-004), multi-variant prefill not collapsed (A-005/B-003), upsert throws + deterministic snapshots (B-004). Tests added; suite green. Commit: 1a1b2b3.
 - T8 (S5, L7): pin the shipped snapshot — `data/official-answers.json` must decode through the app's real decoder as shipped. Bug found: DC governor `null` vs non-optional `String` made the whole file undecodable (fixtures never pinned the real file). Fix: `JurisdictionAnswers.governor` → `String?`; new `OfficialAnswersDataFileTests` (RED 3× `.invalidJSON` → GREEN). Updater re-run vs live sources: no changes, exit 0. Suite 335/335. Commits: fix slice on feat/dynamic-official-answers (PR #36).
 
+- T9 (JD-A-003): add MP (Northern Mariana Islands) nonvoting delegate to updater `NONVOTING_DELEGATE_CODES`, `validate()`, and the shipped JSON; pin in `OfficialAnswersDataFileTests`. Route: inline.
+- T10 (JD-B-002): views build the override map deterministically (same sort key as `ManualAnswerOverrideStore.snapshots`) instead of raw unordered `@Query` order. Route: inline.
+- T11 (JD-A-001/B-003): surface failed override saves with user feedback in both session views instead of a silent catch. Route: inline.
+- T12 (JD-A-002/B-001): conflict dialog shows the question text (looked up from the bank by stableID) instead of the raw identifier. Route: inline.
+- T13 (JD-A-004): saving an edit whose text equals the currently resolved downloaded value must not create a manual override (spurious future conflict). Route: inline.
+- T14 (JD-A-005): updater delegate selection uses the latest term (max start/end) like the senator path. Route: inline.
+- T15 (JD-A-006): extract and test the conflict-presentation wiring (dismissed-deferral, sequential surfacing). Route: inline.
+- T16 (JD-B-004): tighten `parse_national` so a restructured USCIS page fails validation instead of writing a wrong national value. Route: inline.
+- T17 (JD-B-005): weekly workflow must not stall silently when a previous refresh PR was closed; use a fresh branch when an open-or-closed PR exists. Route: inline.
+- T18 (JD-B-006): update `flow-*.md` architecture docs for the new interactions per AGENTS.md. Route: inline.
+
 ## Log
 
+- L8 (user, verbatim): «Vamos a empezar a resolver todos esos comments. Empecemos por los mas importantes» — work all JD round-2 rows as ordinary follow-ups T9-T18, most important first (WARNINGs before SUGGESTIONs).
 - L7 (user, verbatim): «Imagino que para las pruebas antes del PR, ejecutaste esto y luego probaste que todos los datos sean consumibles por la app y presentables verdad?» — verification audit found a REAL bug: the shipped `data/official-answers.json` (DC governor `null`) was NOT decodable by `OfficialAnswersService.decodeSnapshot` because `JurisdictionAnswers.governor` was a non-optional `String`; fixture tests never pinned the real file. Fix: `governor` is now `String?` (resolver already treated nil as "keep placeholder"); new `SwiftyCitizenTests/Domain/OfficialAnswersDataFileTests.swift` pins the shipped file through the app decoder (RED observed: 3× `.invalidJSON`; GREEN after fix). Updater re-run against live sources: "no changes; file left untouched", exit 0. See T8.
 - L6 (user, verbatim): «Genial. Vamos por los follow ups» — work the parked JD follow-ups (A-003/B-002, A-004, A-005/B-003, B-004). Fixed inline with tests; see ledger §Follow-ups and T7.
 - L3 (user, verbatim): «haz build o core la app lo minimo posible. Veo que se cayo un monton de veces la app, estoy trabajando en algo mas y se me traba la PC.» — supersedes L2 partially: ONE minimal `xcodebuild build` (compile gate, no tests, no simulator launch) allowed; user PC is resource-constrained.
