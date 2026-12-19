@@ -1,0 +1,30 @@
+# Judgment Day ledger — dynamic-official-answers
+
+Date: 2026-12-19. Target: committed range `origin/main..HEAD` on `feat/dynamic-official-answers` (12 commits, 30 changed paths, ~3247 authored lines; full 4R scale). Reference frozen candidate tree: `c349729af9f82ef70021c23afc473a941eb162ab`.
+
+Judges: `jd-judge-a` (mxtq79ix-4-78sj) and `jd-judge-b` (mxtqtses-6-cry2, relaunched after the first instance stalled on an unbounded bash call). Blind, read-only, no builds/tests per user constraint. Skill resolution: paths-injected (`skills/xcode27-accessibility/SKILL.md` to both judges).
+
+## Frozen rows (initial discovery)
+
+No BLOCKER or CRITICAL rows from either judge. Corroborations noted; all rows are informational (WARNING/SUGGESTION) and never schedule fixes inside the JD flow.
+
+| ID | Judge | Severity | Location | Claim (condensed) | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| JD-A-001 / JD-B-001 | A, B | WARNING | `SwiftyCitizen/App/ContentView.swift:56` | Conflict dialog looks up `"officialAnswersConflictMessage %@"`; catalog defines the key without `%@` → raw key shown to the learner. | Fixed by parent as ordinary work (use existing key with `String(format:)`). |
+| JD-A-002 | A | WARNING | `SwiftyCitizen/Core/OfficialAnswers/OfficialAnswersService.swift:74` | `.iso8601` requires RFC 3339; production snapshot is date-only → remote decode fails, feature inert in prod while tests (full timestamps) stay green. Externally corroborated (Apple docs: RFC 3339; swift.org forum + Oliver Dew: date-only fails). | Fixed by parent as ordinary work (custom decoding accepting RFC 3339 + date-only). |
+| JD-A-003 / JD-B-002 | A, B | WARNING | `SwiftyCitizen/App/ContentView.swift:37` | Conflict prompt driven by `onChange(of: promptID)`; does not fire for a conflict present at first render (service loads cache synchronously) nor for a second conflict sharing the promptID → prompt silently never offered. | Open informational follow-up. |
+| JD-A-004 | A | SUGGESTION | `SwiftyCitizen/Core/OfficialAnswers/OfficialAnswerResolver.swift:117` | Stored override applies unconditionally; a stale override would shadow a future non-placeholder bank answer. | Open informational follow-up. |
+| JD-A-005 / JD-B-003 | A, B | SUGGESTION | `SwiftyCitizen/Core/OfficialAnswers/OfficialAnswerEditSheet.swift:18` | Edit sheet prefills comma-joined variants and saves as one variant; multi-variant (two-senators) grading degrades if the learner saves the prefill unedited. | Open informational follow-up. |
+| JD-B-004 | B | SUGGESTION | `SwiftyCitizen/Core/OfficialAnswers/ManualAnswerOverride.swift:95` | `upsert` uses `try? fetch`: a throwing fetch inserts a duplicate row; `snapshots()` collapses duplicates in unspecified order → nondeterministic override text. | Open informational follow-up. |
+
+## Rounds
+
+Correction rounds used: 0 (no severe rows survived discovery). The two parent fixes above are ordinary ODD work outside the JD flow and do not consume a JD round.
+
+## Final verification
+
+Per user constraint no tests or builds were run. Structural verification: both fixes read back in place; catalog key `officialAnswersConflictMessage` confirmed to contain `%@` in its en value; production snapshot confirmed date-only (`lastUpdated`/`verifiedAt` = `2026-12-18`); decoder now accepts both formats with a corrupted-data error otherwise.
+
+## Terminal judgment
+
+**JUDGMENT: APPROVED** — no severe rows survived; informational follow-ups parked above.
