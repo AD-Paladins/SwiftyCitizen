@@ -1,0 +1,619 @@
+{
+  "jurisdictions": {
+    "AK": {
+      "capital": "Juneau",
+      "governor": "Jonathan Kreiss-Tomkins",
+      "houseDelegate": null,
+      "senators": [
+        "Dan Sullivan",
+        "Lisa Murkowski"
+      ],
+      "stateName": "Alaska",
+      "verifiedAt": "2026-12-18"
+    },
+    "AL": {
+      "capital": "Montgomery",
+      "governor": "Kay Ivey",
+      "houseDelegate": null,
+      "senators": [
+        "Katie Boyd Britt",
+        "Tommy Tuberville"
+      ],
+      "stateName": "Alabama",
+      "verifiedAt": "2026-12-18"
+    },
+    "AR": {
+      "capital": "Little Rock",
+      "governor": "Sarah Huckabee Sanders",
+      "houseDelegate": null,
+      "senators": [
+        "John Boozman",
+        "Tom Cotton"
+      ],
+      "stateName": "Arkansas",
+      "verifiedAt": "2026-12-18"
+    },
+    "AS": {
+      "capital": "Pago Pago",
+      "governor": "Pula Nikolao Pula",
+      "houseDelegate": null,
+      "senators": [],
+      "stateName": "American Samoa",
+      "verifiedAt": "2026-12-18"
+    },
+    "AZ": {
+      "capital": "Phoenix",
+      "governor": "Katie Hobbs",
+      "houseDelegate": null,
+      "senators": [
+        "Mark Kelly",
+        "Ruben Gallego"
+      ],
+      "stateName": "Arizona",
+      "verifiedAt": "2026-12-18"
+    },
+    "CA": {
+      "capital": "Sacramento",
+      "governor": "Gavin Newsom",
+      "houseDelegate": null,
+      "senators": [
+        "Adam B. Schiff",
+        "Alex Padilla"
+      ],
+      "stateName": "California",
+      "verifiedAt": "2026-12-18"
+    },
+    "CO": {
+      "capital": "Denver",
+      "governor": "Jared Polis",
+      "houseDelegate": null,
+      "senators": [
+        "John W. Hickenlooper",
+        "Michael F. Bennet"
+      ],
+      "stateName": "Colorado",
+      "verifiedAt": "2026-12-18"
+    },
+    "CT": {
+      "capital": "Hartford",
+      "governor": "Ned Lamont",
+      "houseDelegate": null,
+      "senators": [
+        "Christopher Murphy",
+        "Richard Blumenthal"
+      ],
+      "stateName": "Connecticut",
+      "verifiedAt": "2026-12-18"
+    },
+    "DC": {
+      "capital": "Washington",
+      "governor": null,
+      "houseDelegate": null,
+      "senators": [],
+      "stateName": "District of Columbia",
+      "verifiedAt": "2026-12-18"
+    },
+    "DE": {
+      "capital": "Dover",
+      "governor": "Matt Meyer",
+      "houseDelegate": null,
+      "senators": [
+        "Christopher A. Coons",
+        "Lisa Blunt Rochester"
+      ],
+      "stateName": "Delaware",
+      "verifiedAt": "2026-12-18"
+    },
+    "FL": {
+      "capital": "Tallahassee",
+      "governor": "Ron DeSantis",
+      "houseDelegate": null,
+      "senators": [
+        "Ashley Moody",
+        "Rick Scott"
+      ],
+      "stateName": "Florida",
+      "verifiedAt": "2026-12-18"
+    },
+    "GA": {
+      "capital": "Atlanta",
+      "governor": "Brian Kemp",
+      "houseDelegate": null,
+      "senators": [
+        "Jon Ossoff",
+        "Raphael G. Warnock"
+      ],
+      "stateName": "Georgia",
+      "verifiedAt": "2026-12-18"
+    },
+    "GU": {
+      "capital": "Hagåtña",
+      "governor": "Lou Leon Guerrero",
+      "houseDelegate": "James C. Moylan",
+      "senators": [],
+      "stateName": "Guam",
+      "verifiedAt": "2026-12-18"
+    },
+    "HI": {
+      "capital": "Honolulu",
+      "governor": "Josh Green",
+      "houseDelegate": null,
+      "senators": [
+        "Brian Schatz",
+        "Mazie K. Hirono"
+      ],
+      "stateName": "Hawaii",
+      "verifiedAt": "2026-12-18"
+    },
+    "IA": {
+      "capital": "Des Moines",
+      "governor": "Kim Reynolds",
+      "houseDelegate": null,
+      "senators": [
+        "Chuck Grassley",
+        "Joni Ernst"
+      ],
+      "stateName": "Iowa",
+      "verifiedAt": "2026-12-18"
+    },
+    "ID": {
+      "capital": "Boise",
+      "governor": "Brad Little",
+      "houseDelegate": null,
+      "senators": [
+        "James E. Risch",
+        "Mike Crapo"
+      ],
+      "stateName": "Idaho",
+      "verifiedAt": "2026-12-18"
+    },
+    "IL": {
+      "capital": "Springfield",
+      "governor": "JB Pritzker",
+      "houseDelegate": null,
+      "senators": [
+        "Richard J. Durbin",
+        "Tammy Duckworth"
+      ],
+      "stateName": "Illinois",
+      "verifiedAt": "2026-12-18"
+    },
+    "IN": {
+      "capital": "Indianapolis",
+      "governor": "Mike Braun",
+      "houseDelegate": null,
+      "senators": [
+        "Jim Banks",
+        "Todd Young"
+      ],
+      "stateName": "Indiana",
+      "verifiedAt": "2026-12-18"
+    },
+    "KS": {
+      "capital": "Topeka",
+      "governor": "Laura Kelly",
+      "houseDelegate": null,
+      "senators": [
+        "Jerry Moran",
+        "Roger Marshall"
+      ],
+      "stateName": "Kansas",
+      "verifiedAt": "2026-12-18"
+    },
+    "KY": {
+      "capital": "Frankfort",
+      "governor": "Andy Beshear",
+      "houseDelegate": null,
+      "senators": [
+        "Mitch McConnell",
+        "Rand Paul"
+      ],
+      "stateName": "Kentucky",
+      "verifiedAt": "2026-12-18"
+    },
+    "LA": {
+      "capital": "Baton Rouge",
+      "governor": "Jeff Landry",
+      "houseDelegate": null,
+      "senators": [
+        "Bill Cassidy",
+        "John Kennedy"
+      ],
+      "stateName": "Louisiana",
+      "verifiedAt": "2026-12-18"
+    },
+    "MA": {
+      "capital": "Boston",
+      "governor": "Maura Healey",
+      "houseDelegate": null,
+      "senators": [
+        "Edward J. Markey",
+        "Elizabeth Warren"
+      ],
+      "stateName": "Massachusetts",
+      "verifiedAt": "2026-12-18"
+    },
+    "MD": {
+      "capital": "Annapolis",
+      "governor": "Wes Moore",
+      "houseDelegate": null,
+      "senators": [
+        "Angela D. Alsobrooks",
+        "Chris Van Hollen"
+      ],
+      "stateName": "Maryland",
+      "verifiedAt": "2026-12-18"
+    },
+    "ME": {
+      "capital": "Augusta",
+      "governor": "Janet Mills",
+      "houseDelegate": null,
+      "senators": [
+        "Angus S. King, Jr.",
+        "Susan M. Collins"
+      ],
+      "stateName": "Maine",
+      "verifiedAt": "2026-12-18"
+    },
+    "MI": {
+      "capital": "Lansing",
+      "governor": "Gretchen Whitmer",
+      "houseDelegate": null,
+      "senators": [
+        "Elissa Slotkin",
+        "Gary C. Peters"
+      ],
+      "stateName": "Michigan",
+      "verifiedAt": "2026-12-18"
+    },
+    "MN": {
+      "capital": "Saint Paul",
+      "governor": "Tim Walz",
+      "houseDelegate": null,
+      "senators": [
+        "Amy Klobuchar",
+        "Tina Smith"
+      ],
+      "stateName": "Minnesota",
+      "verifiedAt": "2026-12-18"
+    },
+    "MO": {
+      "capital": "Jefferson City",
+      "governor": "Mike Kehoe",
+      "houseDelegate": null,
+      "senators": [
+        "Eric Schmitt",
+        "Josh Hawley"
+      ],
+      "stateName": "Missouri",
+      "verifiedAt": "2026-12-18"
+    },
+    "MP": {
+      "capital": "Capitol Hill",
+      "governor": "David M. Apatang",
+      "houseDelegate": null,
+      "senators": [],
+      "stateName": "Northern Mariana Islands",
+      "verifiedAt": "2026-12-18"
+    },
+    "MS": {
+      "capital": "Jackson",
+      "governor": "Tate Reeves",
+      "houseDelegate": null,
+      "senators": [
+        "Cindy Hyde-Smith",
+        "Roger F. Wicker"
+      ],
+      "stateName": "Mississippi",
+      "verifiedAt": "2026-12-18"
+    },
+    "MT": {
+      "capital": "Helena",
+      "governor": "Greg Gianforte",
+      "houseDelegate": null,
+      "senators": [
+        "Steve Daines",
+        "Tim Sheehy"
+      ],
+      "stateName": "Montana",
+      "verifiedAt": "2026-12-18"
+    },
+    "NC": {
+      "capital": "Raleigh",
+      "governor": "Josh Stein",
+      "houseDelegate": null,
+      "senators": [
+        "Ted Budd",
+        "Thom Tillis"
+      ],
+      "stateName": "North Carolina",
+      "verifiedAt": "2026-12-18"
+    },
+    "ND": {
+      "capital": "Bismarck",
+      "governor": "Kelly Armstrong",
+      "houseDelegate": null,
+      "senators": [
+        "John Hoeven",
+        "Kevin Cramer"
+      ],
+      "stateName": "North Dakota",
+      "verifiedAt": "2026-12-18"
+    },
+    "NE": {
+      "capital": "Lincoln",
+      "governor": "Jim Pillen",
+      "houseDelegate": null,
+      "senators": [
+        "Deb Fischer",
+        "Pete Ricketts"
+      ],
+      "stateName": "Nebraska",
+      "verifiedAt": "2026-12-18"
+    },
+    "NH": {
+      "capital": "Concord",
+      "governor": "Kelly Ayotte",
+      "houseDelegate": null,
+      "senators": [
+        "Jeanne Shaheen",
+        "Margaret Wood Hassan"
+      ],
+      "stateName": "New Hampshire",
+      "verifiedAt": "2026-12-18"
+    },
+    "NJ": {
+      "capital": "Trenton",
+      "governor": "Mikie Sherrill",
+      "houseDelegate": null,
+      "senators": [
+        "Andy Kim",
+        "Cory A. Booker"
+      ],
+      "stateName": "New Jersey",
+      "verifiedAt": "2026-12-18"
+    },
+    "NM": {
+      "capital": "Santa Fe",
+      "governor": "Michelle Lujan Grisham",
+      "houseDelegate": null,
+      "senators": [
+        "Ben Ray Luján",
+        "Martin Heinrich"
+      ],
+      "stateName": "New Mexico",
+      "verifiedAt": "2026-12-18"
+    },
+    "NV": {
+      "capital": "Carson City",
+      "governor": "Joe Lombardo",
+      "houseDelegate": null,
+      "senators": [
+        "Catherine Cortez Masto",
+        "Jacky Rosen"
+      ],
+      "stateName": "Nevada",
+      "verifiedAt": "2026-12-18"
+    },
+    "NY": {
+      "capital": "Albany",
+      "governor": "Kathy Hochul",
+      "houseDelegate": null,
+      "senators": [
+        "Charles E. Schumer",
+        "Kirsten E. Gillibrand"
+      ],
+      "stateName": "New York",
+      "verifiedAt": "2026-12-18"
+    },
+    "OH": {
+      "capital": "Columbus",
+      "governor": "Mike DeWine",
+      "houseDelegate": null,
+      "senators": [
+        "Bernie Moreno",
+        "Sherrod Brown"
+      ],
+      "stateName": "Ohio",
+      "verifiedAt": "2026-12-18"
+    },
+    "OK": {
+      "capital": "Oklahoma City",
+      "governor": "Kevin Stitt",
+      "houseDelegate": null,
+      "senators": [
+        "James Lankford",
+        "Kevin Hern"
+      ],
+      "stateName": "Oklahoma",
+      "verifiedAt": "2026-12-18"
+    },
+    "OR": {
+      "capital": "Salem",
+      "governor": "Tina Kotek",
+      "houseDelegate": null,
+      "senators": [
+        "Jeff Merkley",
+        "Ron Wyden"
+      ],
+      "stateName": "Oregon",
+      "verifiedAt": "2026-12-18"
+    },
+    "PA": {
+      "capital": "Harrisburg",
+      "governor": "Josh Shapiro",
+      "houseDelegate": null,
+      "senators": [
+        "David McCormick",
+        "John Fetterman"
+      ],
+      "stateName": "Pennsylvania",
+      "verifiedAt": "2026-12-18"
+    },
+    "PR": {
+      "capital": "San Juan",
+      "governor": "Jenniffer González-Colón",
+      "houseDelegate": "Pablo José Hernández",
+      "senators": [],
+      "stateName": "Puerto Rico",
+      "verifiedAt": "2026-12-18"
+    },
+    "RI": {
+      "capital": "Providence",
+      "governor": "Dan McKee",
+      "houseDelegate": null,
+      "senators": [
+        "Jack Reed",
+        "Sheldon Whitehouse"
+      ],
+      "stateName": "Rhode Island",
+      "verifiedAt": "2026-12-18"
+    },
+    "SC": {
+      "capital": "Columbia",
+      "governor": "Henry McMaster",
+      "houseDelegate": null,
+      "senators": [
+        "Darline Graham",
+        "Tim Scott"
+      ],
+      "stateName": "South Carolina",
+      "verifiedAt": "2026-12-18"
+    },
+    "SD": {
+      "capital": "Pierre",
+      "governor": "Larry Rhoden",
+      "houseDelegate": null,
+      "senators": [
+        "John Thune",
+        "Mike Rounds"
+      ],
+      "stateName": "South Dakota",
+      "verifiedAt": "2026-12-18"
+    },
+    "TN": {
+      "capital": "Nashville",
+      "governor": "Bill Lee",
+      "houseDelegate": null,
+      "senators": [
+        "Bill Hagerty",
+        "Marsha Blackburn"
+      ],
+      "stateName": "Tennessee",
+      "verifiedAt": "2026-12-18"
+    },
+    "TX": {
+      "capital": "Austin",
+      "governor": "Greg Abbott",
+      "houseDelegate": null,
+      "senators": [
+        "John Cornyn",
+        "Ted Cruz"
+      ],
+      "stateName": "Texas",
+      "verifiedAt": "2026-12-18"
+    },
+    "UT": {
+      "capital": "Salt Lake City",
+      "governor": "Spencer Cox",
+      "houseDelegate": null,
+      "senators": [
+        "John R. Curtis",
+        "Mike Lee"
+      ],
+      "stateName": "Utah",
+      "verifiedAt": "2026-12-18"
+    },
+    "VA": {
+      "capital": "Richmond",
+      "governor": "Abigail Spanberger",
+      "houseDelegate": null,
+      "senators": [
+        "Mark R. Warner",
+        "Tim Kaine"
+      ],
+      "stateName": "Virginia",
+      "verifiedAt": "2026-12-18"
+    },
+    "VI": {
+      "capital": "Charlotte Amalie",
+      "governor": "Albert Bryan Jr.",
+      "houseDelegate": "Stacey E. Plaskett",
+      "senators": [],
+      "stateName": "U.S. Virgin Islands",
+      "verifiedAt": "2026-12-18"
+    },
+    "VT": {
+      "capital": "Montpelier",
+      "governor": "Phil Scott",
+      "houseDelegate": null,
+      "senators": [
+        "Bernard Sanders",
+        "Peter Welch"
+      ],
+      "stateName": "Vermont",
+      "verifiedAt": "2026-12-18"
+    },
+    "WA": {
+      "capital": "Olympia",
+      "governor": "Bob Ferguson",
+      "houseDelegate": null,
+      "senators": [
+        "Maria Cantwell",
+        "Patty Murray"
+      ],
+      "stateName": "Washington",
+      "verifiedAt": "2026-12-18"
+    },
+    "WI": {
+      "capital": "Madison",
+      "governor": "Tony Evers",
+      "houseDelegate": null,
+      "senators": [
+        "Ron Johnson",
+        "Tammy Baldwin"
+      ],
+      "stateName": "Wisconsin",
+      "verifiedAt": "2026-12-18"
+    },
+    "WV": {
+      "capital": "Charleston",
+      "governor": "Patrick Morrisey",
+      "houseDelegate": null,
+      "senators": [
+        "James C. Justice",
+        "Shelley Moore Capito"
+      ],
+      "stateName": "West Virginia",
+      "verifiedAt": "2026-12-18"
+    },
+    "WY": {
+      "capital": "Cheyenne",
+      "governor": "Mark Gordon",
+      "houseDelegate": null,
+      "senators": [
+        "Cynthia M. Lummis",
+        "John Barrasso"
+      ],
+      "stateName": "Wyoming",
+      "verifiedAt": "2026-12-18"
+    }
+  },
+  "lastUpdated": "2026-12-18",
+  "national": {
+    "chiefJustice": "John Roberts",
+    "president": "Donald J. Trump",
+    "presidentParty": "Republican",
+    "speakerOfTheHouse": "Mike Johnson",
+    "verifiedAt": "2026-12-18",
+    "vicePresident": "JD Vance"
+  },
+  "schemaVersion": 1,
+  "sources": {
+    "capitals": "static (repo-maintained; verified 2024 against state government sites)",
+    "congressMembers": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml",
+    "governors": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+    "governorsApi": "https://en.wikipedia.org/w/api.php?action=parse&page=List%20of%20current%20United%20States%20governors&format=json&prop=wikitext&redirects=1",
+    "national": "https://www.uscis.gov/citizenship/testupdates"
+  }
+}
