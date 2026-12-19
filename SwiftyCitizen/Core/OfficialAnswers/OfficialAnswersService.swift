@@ -1,0 +1,96 @@
+import Foundation
+import Observation
+
+/// Fetches, validates, and caches the curated official-answers snapshot (spec T1/S4/S5).
+///
+/// Fallback chain: remote → local cache → nil. A nil result means the UI keeps showing the
+/// official bank placeholder text; the service never fabricates answers. The cache lives in
+/// Application Support as raw JSON so it survives relaunches and offline launches.
+@Observable
+final class OfficialAnswersService {
+    static let cacheFileName = "official-answers.json"
+
+    /// Latest snapshot in memory: the most recent successful remote download, or the cached
+    /// snapshot when the download failed. nil until a cache exists or the first fetch lands.
+    private(set) var current: OfficialAnswersData?
+
+    private let transport: any OfficialAnswersTransport
+    private let cacheDirectoryURL: URL?
+
+    init(
+        transport: any OfficialAnswersTransport = URLSessionOfficialAnswersTransport(),
+        cacheDirectoryURL: URL? = nil
+    ) {
+        self.transport = transport
+        self.cacheDirectoryURL = cacheDirectoryURL
+        self.current = cachedData()
+    }
+
+    var cacheURL: URL {
+        (cacheDirectoryURL ?? Self.defaultCacheDirectory())
+            .appendingPathComponent(Self.cacheFileName, isDirectory: false)
+    }
+
+    static func defaultCacheDirectory() -> URL {
+        // The directory is created on cache write; reading a missing directory just yields nil.
+        FileManager.default.urls(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask
+        ).first ?? FileManager.default.temporaryDirectory
+    }
+
+    /// Decoded cache snapshot, or nil when the cache is missing or corrupt.
+    func cachedData() -> OfficialAnswersData? {
+        guard let data = try? Data(contentsOf: cacheURL) else { return nil }
+        return try? Self.decodeSnapshot(data)
+    }
+
+    /// Downloads and validates the snapshot, caching it on success. On any failure it falls
+    /// back to the cache (and finally to nil). Returns the snapshot the app should use now.
+    @discardableResult
+    func refresh() async -> OfficialAnswersData? {
+        if let remote = try? await fetchAndValidate(), remote.schemaVersion == OfficialAnswersData.supportedSchemaVersion {
+            writeCache(remote)
+            current = remote
+            return remote
+        }
+        let cached = cachedData()
+        current = cached
+        return cached
+    }
+
+    private func fetchAndValidate() async throws -> OfficialAnswersData {
+        let data = try await transport.fetch()
+        return try Self.decodeSnapshot(data)
+    }
+
+    /// Decodes schema v1; throws `invalidJSON` for malformed payloads and `unsupportedSchema`
+    /// for any version other than the one this build understands (the cache is never replaced
+    /// by an unsupported payload).
+    static func decodeSnapshot(_ data: Data) throws -> OfficialAnswersData {
+        let snapshot: OfficialAnswersData
+        do {
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
+            snapshot = try decoder.decode(OfficialAnswersData.self, from: data)
+        } catch {
+            throw OfficialAnswersError.invalidJSON
+        }
+        guard snapshot.schemaVersion == OfficialAnswersData.supportedSchemaVersion else {
+            throw OfficialAnswersError.unsupportedSchema(actual: snapshot.schemaVersion)
+        }
+        return snapshot
+    }
+
+    private func writeCache(_ snapshot: OfficialAnswersData) {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        guard let data = try? encoder.encode(snapshot) else { return }
+        let url = cacheURL
+        try? FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try? data.write(to: url, options: .atomic)
+    }
+}
