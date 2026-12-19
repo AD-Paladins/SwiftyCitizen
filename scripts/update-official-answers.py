@@ -282,16 +282,38 @@ def parse_governors(wikitext: str) -> dict[str, str]:
 # --------------------------------------------------------------------------
 
 def parse_national(html: str) -> dict[str, str]:
-    """First accepted-answer <li> after each national-official question."""
+    """Accepted answer after each national-official question.
+
+    The page lists several accepted variants as <li> items (e.g. "Donald J. Trump",
+    "Donald Trump", "Trump"). USCIS orders them editorially, primary first, and the
+    primary is what learners are expected to type, so we keep the first <li>. To
+    address JD-B-004 (a layout change silently writing a nickname or note), we now
+    parse every <li> of the first <ul> after the question and warn on stderr when the
+    variants disagree, so a human reviewing the updater PR sees the ambiguity; an
+    empty or missing list still raises.
+    """
     def first_answer(question: str) -> str:
         idx = html.find(question)
         if idx < 0:
             raise RuntimeError(f"question not found on USCIS page: {question!r}")
-        m = re.search(r"<ul>\s*<li>(.*?)</li>", html[idx:], re.S)
+        m = re.search(r"<ul>(.*?)</ul>", html[idx:], re.S)
         if not m:
             raise RuntimeError(f"no accepted answer after: {question!r}")
-        answer = re.sub(r"<[^>]+>", "", m.group(1))
-        return answer.replace("&nbsp;", " ").strip()
+        variants = []
+        for li in re.findall(r"<li>(.*?)</li>", m.group(1), re.S):
+            text = re.sub(r"<[^>]+>", "", li).replace("&nbsp;", " ")
+            text = re.sub(r"\s+", " ", text).strip()
+            if text:
+                variants.append(text)
+        if not variants:
+            raise RuntimeError(f"no accepted answer after: {question!r}")
+        if len(set(variants)) > 1:
+            print(
+                f"note: {question!r} lists {len(variants)} answer variants "
+                f"({'; '.join(variants)}); using the first one",
+                file=sys.stderr,
+            )
+        return variants[0]
 
     president = first_answer("name of the President of the United States now")
     vice = first_answer("name of the Vice President of the United States now")
