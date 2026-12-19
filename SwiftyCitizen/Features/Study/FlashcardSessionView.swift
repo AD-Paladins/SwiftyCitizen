@@ -201,9 +201,28 @@ struct QuestionCard: View {
      // Plain stored value (the child SpeakerButton owns @ObservedObject + isSpeaking); AnswerCard only
      // forwards the manager it is given. The flashcard session always injects one.
      let speechManager: SpeechManager
+     /// Manual-override edit affordance (spec T3/S2). nil hides the pencil: only questions that
+     /// still show an official placeholder and map to a schema field may be edited.
+     let onEditAnswer: (() -> Void)?
 
       @Environment(ThemeManager.self) private var themeManager
       private var palette: AppPalette { themeManager.palette }
+
+      init(
+          question: QuestionContent,
+          notice: String?,
+          userAnswer: String?,
+          grading: Bool,
+          speechManager: SpeechManager,
+          onEditAnswer: (() -> Void)? = nil
+      ) {
+          self.question = question
+          self.notice = notice
+          self.userAnswer = userAnswer
+          self.grading = grading
+          self.speechManager = speechManager
+          self.onEditAnswer = onEditAnswer
+      }
 
       private var presentation: AnswerPresentation {
           AnswerEvaluator.presentation(for: userAnswer, against: question)
@@ -309,6 +328,20 @@ struct QuestionCard: View {
                  Text("studyFlashcardOfficialAnswer")
                      .font(CivicText.labelSM.font.weight(.semibold))
                      .foregroundStyle(palette.ink)
+
+                 // Edit affordance near the official-answer reveal (spec T3/S2).
+                 if let onEditAnswer {
+                     Spacer()
+                     Button(action: onEditAnswer) {
+                         Image(systemName: "pencil")
+                             .font(CivicText.labelSM.font)
+                             .foregroundStyle(palette.dimmed)
+                             .frame(width: 44, height: 44)
+                             .contentShape(Rectangle())
+                     }
+                     .buttonStyle(.borderless)
+                     .accessibilityLabel(String(localized: "officialAnswersEditTitle"))
+                 }
              }
 
             ForEach(Array(question.acceptedAnswerVariants.enumerated()), id: \.offset) { variant in
@@ -465,8 +498,11 @@ struct FlashcardSessionView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(ThemeManager.self) private var themeManager
     @Environment(SessionActivityCoordinator.self) private var sessionCoordinator
+    @Environment(OfficialAnswersService.self) private var officialAnswers
     private var palette: AppPalette { themeManager.palette }
     @Query private var bookmarks: [Bookmark]
+    @Query private var answerOverrides: [ManualAnswerOverride]
+    @State private var editingQuestion: QuestionContent? = nil
 
     @State private var state: FlashcardState
     @State private var session: StudySession?
@@ -549,12 +585,19 @@ struct FlashcardSessionView: View {
 
                                  if state.isRevealed {
                                      let answerForQuestion = userAnswers[question.stableID] ?? state.currentAnswer
+                                     // Display and grading use the effective question: resolved
+                                     // official answer (downloaded data or manual override) when
+                                     // available, otherwise the original bank content (spec T2).
+                                     let effective = effectiveQuestion(for: question)
                                      AnswerCard(
-                                          question: question,
+                                          question: effective,
                                           notice: nil,
                                           userAnswer: answerForQuestion,
                                           grading: userAnswers[question.stableID] != nil,
-                                          speechManager: speechManager
+                                          speechManager: speechManager,
+                                          onEditAnswer: OfficialAnswerResolver.canOverrideAnswer(question)
+                                              ? { editingQuestion = effective }
+                                              : nil
                                       )
                                  }
                              }
@@ -598,6 +641,47 @@ struct FlashcardSessionView: View {
                   Button("studyFlashcardKeepStudying", role: .cancel) {}
               }
           )
+        // Manual official-answer edit (spec T3/S2), offered next to the official-answer reveal.
+        .sheet(item: $editingQuestion) { question in
+            OfficialAnswerEditSheet(question: question) { text in
+                saveAnswerOverride(for: question, text: text)
+            }
+        }
+    }
+
+    /// Stored manual overrides in the resolver's key format.
+    private var overrideSnapshots: [String: String] {
+        var result: [String: String] = [:]
+        for row in answerOverrides {
+            result[OfficialAnswerResolver.overrideKey(
+                stableID: row.questionStableID,
+                testVersionRawValue: row.testVersionRawValue
+            )] = row.answerText
+        }
+        return result
+    }
+
+    /// The question as it should be displayed and graded (spec T2): resolved official answer
+    /// when jurisdiction + data (or an override) exist, otherwise the original bank content.
+    private func effectiveQuestion(for question: QuestionContent) -> QuestionContent {
+        OfficialAnswerResolver.apply(
+            to: [question],
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current,
+            overrides: overrideSnapshots
+        ).first ?? question
+    }
+
+    private func saveAnswerOverride(for question: QuestionContent, text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        ManualAnswerOverrideStore.upsert(
+            in: modelContext,
+            stableID: question.stableID,
+            testVersion: question.testVersion,
+            answerText: trimmed
+        )
+        try? modelContext.save()
     }
 
     @ViewBuilder
@@ -754,5 +838,6 @@ struct FlashcardSessionView: View {
     }
     .environment(ThemeManager())
     .environment(SessionActivityCoordinator())
-    .modelContainer(for: [SavedOnboardingConfiguration.self, StudySession.self, QuestionAttempt.self, Bookmark.self], inMemory: true)
+    .environment(OfficialAnswersService())
+    .modelContainer(for: [SavedOnboardingConfiguration.self, StudySession.self, QuestionAttempt.self, Bookmark.self, ManualAnswerOverride.self], inMemory: true)
 }

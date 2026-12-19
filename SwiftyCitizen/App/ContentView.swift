@@ -11,23 +11,109 @@ import SwiftyCitizenCore
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(OfficialAnswersService.self) private var officialAnswers
     @Query private var savedConfigurations: [SavedOnboardingConfiguration]
+    @Query private var answerOverrides: [ManualAnswerOverride]
+    @State private var showsConflictPrompt = false
 
     var body: some View {
-        if let configuration = savedConfigurations.first?.configuration {
-            MainTabView(configuration: configuration)
-        } else {
-            NavigationStack {
-                WelcomeView()
+        Group {
+            if let configuration = savedConfigurations.first?.configuration {
+                MainTabView(configuration: configuration)
+            } else {
+                NavigationStack {
+                    WelcomeView()
+                }
             }
         }
+        // Dynamic official answers (spec T1/S6): refresh the downloaded snapshot on launch.
+        // The fallback chain (remote → cache → nil) lives in the service; a nil result just
+        // leaves the official bank placeholder text in place.
+        .task {
+            await officialAnswers.refresh()
+        }
+        // When new data differs from a stored manual override, offer overwrite-vs-keep (S6).
+        // Conflicts are handled one at a time; resolving one surfaces the next, if any.
+        .onChange(of: pendingConflict?.promptID) { _, newValue in
+            if newValue != nil {
+                showsConflictPrompt = true
+            }
+        }
+        .confirmationDialog(
+            "officialAnswersConflictTitle",
+            isPresented: $showsConflictPrompt,
+            titleVisibility: .visible
+        ) {
+            Button("officialAnswersConflictKeepMine") {
+                resolvePendingConflict(.keepMine)
+            }
+            Button("officialAnswersConflictOverwrite") {
+                resolvePendingConflict(.overwrite)
+            }
+            Button("officialAnswersCancel", role: .cancel) {}
+        } message: {
+            if let conflict = pendingConflict {
+                Text(String(format: String(localized: "officialAnswersConflictMessage %@"), conflict.promptID))
+            }
+        }
+    }
+
+    /// A stored manual override whose value differs from the freshly downloaded answer and has
+    /// not already been acknowledged by the learner (spec S6).
+    private struct OverrideConflict: Identifiable {
+        let row: ManualAnswerOverride
+        let downloadedText: String
+        var promptID: String { row.questionStableID }
+        var id: String {
+            OfficialAnswerResolver.overrideKey(
+                stableID: row.questionStableID,
+                testVersionRawValue: row.testVersionRawValue
+            )
+        }
+    }
+
+    private var pendingConflict: OverrideConflict? {
+        let data = officialAnswers.current
+        let jurisdictionCode = savedConfigurations.first?.jurisdictionCode
+        for row in answerOverrides {
+            guard let version = USCISTestVersion(rawValue: row.testVersionRawValue),
+                  let variants = OfficialAnswerResolver.downloadedVariants(
+                      for: row.questionStableID,
+                      testVersion: version,
+                      jurisdictionCode: jurisdictionCode,
+                      data: data
+                  ) else { continue }
+            let downloadedText = variants.joined(separator: ", ")
+            if ManualAnswerOverridePolicy.needsPrompt(
+                overrideText: row.answerText,
+                keptDownloadedText: row.keptDownloadedText,
+                downloadedText: downloadedText
+            ) {
+                return OverrideConflict(row: row, downloadedText: downloadedText)
+            }
+        }
+        return nil
+    }
+
+    private func resolvePendingConflict(_ choice: ManualAnswerOverridePolicy.Choice) {
+        guard let conflict = pendingConflict else { return }
+        let resolved = ManualAnswerOverridePolicy.resolve(
+            overrideText: conflict.row.answerText,
+            keptDownloadedText: conflict.row.keptDownloadedText,
+            downloadedText: conflict.downloadedText,
+            choice: choice
+        )
+        conflict.row.answerText = resolved.answerText
+        conflict.row.keptDownloadedText = resolved.keptDownloadedText
+        try? modelContext.save()
     }
 }
 
 #Preview {
     ContentView()
         .environment(ThemeManager())
-        .modelContainer(for: [SavedOnboardingConfiguration.self], inMemory: true)
+        .environment(OfficialAnswersService())
+        .modelContainer(for: [SavedOnboardingConfiguration.self, ManualAnswerOverride.self], inMemory: true)
 }
 
 private struct WelcomeView: View {

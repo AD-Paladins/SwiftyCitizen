@@ -9,9 +9,11 @@ struct MockTestSessionView: View {
 
     @Environment(ThemeManager.self) private var themeManager
     @Environment(SessionActivityCoordinator.self) private var sessionCoordinator
+    @Environment(OfficialAnswersService.self) private var officialAnswers
     private var palette: AppPalette { themeManager.palette }
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Query private var answerOverrides: [ManualAnswerOverride]
 
     @State private var state: MockTestState
     @State private var answer = ""
@@ -20,6 +22,7 @@ struct MockTestSessionView: View {
     @State private var confirmsExit = false
     @State private var review: MockTestAnswer?
     @State private var showOfficialAnswer = false
+    @State private var editingQuestion: QuestionContent? = nil
 
     init(configuration: OnboardingConfiguration, version: USCISTestVersion) {
         self.configuration = configuration
@@ -74,7 +77,15 @@ struct MockTestSessionView: View {
                                 if review.needsOfficialAnswerReveal, let question = state.currentQuestion {
                                     revealButton(question: question)
                                     if showOfficialAnswer {
-                                        AcceptedAnswerCard(question: question)
+                                        // Reveal shows the effective official answer (resolved
+                                        // downloaded data or manual override; spec T2/T3).
+                                        let effective = effectiveQuestion(for: question)
+                                        AcceptedAnswerCard(question: effective)
+                                        if OfficialAnswerResolver.canOverrideAnswer(question) {
+                                            editOfficialAnswerButton {
+                                                editingQuestion = effective
+                                            }
+                                        }
                                     }
                                 }
                                 if !review.isCorrect {
@@ -151,11 +162,82 @@ struct MockTestSessionView: View {
              }
              Button("mocktestSessionKeepGoing", role: .cancel) {}
          }
+        // Manual official-answer edit (spec T3/S2), offered next to the official-answer reveal.
+        .sheet(item: $editingQuestion) { question in
+            OfficialAnswerEditSheet(question: question) { text in
+                saveAnswerOverride(for: question, text: text)
+            }
+        }
+    }
+
+    /// Stored manual overrides in the resolver's key format.
+    private var overrideSnapshots: [String: String] {
+        var result: [String: String] = [:]
+        for row in answerOverrides {
+            result[OfficialAnswerResolver.overrideKey(
+                stableID: row.questionStableID,
+                testVersionRawValue: row.testVersionRawValue
+            )] = row.answerText
+        }
+        return result
+    }
+
+    /// The bank with effective official answers applied (spec T2). Used for the missed-question
+    /// review and the official-answer reveal; grading receives the same effective content via
+    /// `MockTestState.record(_:evaluating:)`.
+    private var resolvedBank: [QuestionContent] {
+        OfficialAnswerResolver.apply(
+            to: bank,
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current,
+            overrides: overrideSnapshots
+        )
+    }
+
+    private func effectiveQuestion(for question: QuestionContent) -> QuestionContent {
+        OfficialAnswerResolver.apply(
+            to: [question],
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current,
+            overrides: overrideSnapshots
+        ).first ?? question
+    }
+
+    private func saveAnswerOverride(for question: QuestionContent, text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        ManualAnswerOverrideStore.upsert(
+            in: modelContext,
+            stableID: question.stableID,
+            testVersion: question.testVersion,
+            answerText: trimmed
+        )
+        try? modelContext.save()
+    }
+
+    private func editOfficialAnswerButton(action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "pencil")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(palette.ink)
+                Text("officialAnswersEditTitle")
+                     .font(.subheadline.weight(.medium))
+                     .foregroundStyle(palette.ink)
+                Spacer()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.bordered)
+        .tint(palette.primary)
+        .accessibilityLabel(String(localized: "officialAnswersEditTitle"))
     }
 
     private var missedQuestions: [QuestionContent] {
-        let bank = (try? QuestionBankLoader().load(version: version)) ?? []
-        let bankByID = Dictionary(uniqueKeysWithValues: bank.map { ($0.stableID, $0) })
+        // Resolved content flows into the targeted-review session too (spec T2).
+        let bankByID = Dictionary(uniqueKeysWithValues: resolvedBank.map { ($0.stableID, $0) })
         return state.answers
             .filter { !$0.isCorrect }
             .compactMap { bankByID[$0.questionStableID] }
@@ -254,7 +336,10 @@ struct MockTestSessionView: View {
     private func submit() {
         let response = answerText
         guard !response.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        guard let recorded = state.record(response) else {
+        // AnswerEvaluator grades against the effective content (resolved official answer);
+        // with no jurisdiction/data/override this is the original bank question unchanged.
+        let effective = state.currentQuestion.map { effectiveQuestion(for: $0) }
+        guard let recorded = state.record(response, evaluating: effective) else {
             selectedOptionIndexes = []
             answer = ""
             return

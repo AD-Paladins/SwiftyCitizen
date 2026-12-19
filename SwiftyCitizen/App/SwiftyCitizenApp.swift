@@ -15,6 +15,9 @@ struct SwiftyCitizenApp: App {
     // F1: Home deep-link to the Bookmarked scope. F4: tab-switch guard coordination.
     @State private var pendingNavigation = PendingNavigation()
     @State private var sessionCoordinator = SessionActivityCoordinator()
+    // Dynamic official answers: downloaded snapshot + cache (spec T1). Refreshed on launch;
+    // sessions read `current` when they are constructed.
+    @State private var officialAnswers = OfficialAnswersService()
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -22,6 +25,7 @@ struct SwiftyCitizenApp: App {
             StudySession.self,
             QuestionAttempt.self,
             Bookmark.self,
+            ManualAnswerOverride.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -43,6 +47,7 @@ struct SwiftyCitizenApp: App {
                   .environment(themeManager)
                   .environment(pendingNavigation)
                   .environment(sessionCoordinator)
+                  .environment(officialAnswers)
                   // Scaling semantic base font so inherited-font Text/Label/Button reflow with Dynamic Type.
                   // (Was pinned to an absolute 16pt rounded size, which froze Dynamic Type for the whole subtree.)
                   .environment(\.font, .body)
