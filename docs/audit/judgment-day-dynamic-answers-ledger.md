@@ -25,6 +25,10 @@ Correction rounds used: 0 (no severe rows survived discovery). The two parent fi
 
 Per user constraint no tests or builds were run. Structural verification: both fixes read back in place; catalog key `officialAnswersConflictMessage` confirmed to contain `%@` in its en value; production snapshot confirmed date-only (`lastUpdated`/`verifiedAt` = `2026-12-18`); decoder now accepts both formats with a corrupted-data error otherwise.
 
+## Post-JD verification (2026-12-19)
+
+After the user lifted the no-tests/no-builds constraint (PC freed), the full suite ran on the final branch state: **327 tests in 31 suites, all passed** (`xcodebuild test … -only-testing:SwiftyCitizenTests`, iPhone 18 Pro simulator). This includes the 39 feature tests that had never been compiled/run under the earlier constraint (one compile error from the JD-A-002 fix was caught and fixed: missing `try` on `singleValueContainer()`). Minimal launch re-verified: app installs, launches, and renders Home with intact data.
+
 ## Terminal judgment
 
 **JUDGMENT: APPROVED** — no severe rows survived; informational follow-ups parked above.
