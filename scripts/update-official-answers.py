@@ -160,6 +160,9 @@ def parse_legislators(text: str) -> tuple[dict[str, list[str]], dict[str, str]]:
     regular layout). Returns (senators by state code, delegates by code)."""
     senators: dict[str, list[str]] = {}
     delegates: dict[str, str] = {}
+    # JD-A-005: delegate seats are chosen by latest term across members, so a
+    # turnover cannot write the outgoing delegate's name in YAML file order.
+    delegate_candidates: dict[str, list[tuple[str, dict]]] = {}
     member_name: str | None = None
     terms: list[dict] = []
     in_terms = False
@@ -176,9 +179,8 @@ def parse_legislators(text: str) -> tuple[dict[str, list[str]], dict[str, str]]:
         state = term.get("state")
         if term["type"] == "sen" and state in STATE_CODES.values():
             senators.setdefault(state, []).append(member)
-        elif (term["type"] == "rep" and state in NONVOTING_DELEGATE_CODES
-              and state not in delegates):
-            delegates[state] = member
+        elif term["type"] == "rep" and state in NONVOTING_DELEGATE_CODES:
+            delegate_candidates.setdefault(state, []).append((member, term))
 
     for line in text.splitlines():
         if line.startswith("- id:"):
@@ -199,7 +201,7 @@ def parse_legislators(text: str) -> tuple[dict[str, list[str]], dict[str, str]]:
             cur_term = {"type": m.group(1)}
             terms.append(cur_term)
             continue
-        m = re.match(r"^    (state|party|end):\s*(.*)$", line)
+        m = re.match(r"^    (state|party|end|start):\s*(.*)$", line)
         if m and cur_term is not None:
             cur_term[m.group(1)] = _strip_quotes(m.group(2))
             continue
@@ -207,6 +209,12 @@ def parse_legislators(text: str) -> tuple[dict[str, list[str]], dict[str, str]]:
             in_terms = False
             cur_term = None
     flush(member_name, terms)
+
+    for state, candidates in delegate_candidates.items():
+        delegates[state] = max(
+            candidates,
+            key=lambda mt: (mt[1].get("start", ""), mt[1].get("end") or ""),
+        )[0]
 
     state_codes = sorted(set(STATE_CODES.values()) - {"DC"})
     missing = [c for c in state_codes if len(senators.get(c, [])) != 2]
