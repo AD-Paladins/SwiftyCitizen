@@ -19,6 +19,10 @@ public struct OnboardingConfiguration: Codable, Hashable {
     public var disclaimerAccepted: Bool
     public var shuffleQuestions: Bool
     public var dailyReviewGoal: Int = 15
+    /// Additive optional (dynamic official answers): the learner's state/territory code from
+    /// `USJurisdictions`. nil keeps the pre-existing behavior exactly: jurisdiction-dependent
+    /// questions show their official placeholder text.
+    public var jurisdictionCode: String?
 
     public init(
         filingDate: Date?,
@@ -26,7 +30,8 @@ public struct OnboardingConfiguration: Codable, Hashable {
         isSixtyFiveTwentyEligible: Bool,
         disclaimerAccepted: Bool,
         shuffleQuestions: Bool,
-        dailyReviewGoal: Int = 15
+        dailyReviewGoal: Int = 15,
+        jurisdictionCode: String? = nil
     ) {
         self.filingDate = filingDate
         self.selectedTestVersion = selectedTestVersion
@@ -34,6 +39,7 @@ public struct OnboardingConfiguration: Codable, Hashable {
         self.disclaimerAccepted = disclaimerAccepted
         self.shuffleQuestions = shuffleQuestions
         self.dailyReviewGoal = dailyReviewGoal
+        self.jurisdictionCode = jurisdictionCode
     }
 
     public var derivedTestVersion: USCISTestVersion? {

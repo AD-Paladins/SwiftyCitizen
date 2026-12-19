@@ -14,6 +14,9 @@ struct TestConfigurationView: View {
     @State private var disclaimerAccepted: Bool
     @State private var shuffleQuestions: Bool
     @State private var dailyReviewGoal: Int
+    /// "" means "not set" (nil jurisdictionCode): the picker maps the sentinel both ways so an
+    /// unset jurisdiction keeps the pre-existing placeholder behavior exactly.
+    @State private var jurisdictionCode: String
 
     init(configuration: OnboardingConfiguration? = nil) {
         _filingDate = State(initialValue: configuration?.filingDate ?? Date())
@@ -21,6 +24,7 @@ struct TestConfigurationView: View {
         _disclaimerAccepted = State(initialValue: configuration?.disclaimerAccepted ?? false)
         _shuffleQuestions = State(initialValue: configuration?.shuffleQuestions ?? false)
         _dailyReviewGoal = State(initialValue: configuration?.dailyReviewGoal ?? 15)
+        _jurisdictionCode = State(initialValue: configuration?.jurisdictionCode ?? "")
     }
 
     private var configuration: OnboardingConfiguration {
@@ -30,7 +34,8 @@ struct TestConfigurationView: View {
             isSixtyFiveTwentyEligible: isSixtyFiveTwentyEligible,
             disclaimerAccepted: disclaimerAccepted,
             shuffleQuestions: shuffleQuestions,
-            dailyReviewGoal: effectiveDailyGoal
+            dailyReviewGoal: effectiveDailyGoal,
+            jurisdictionCode: jurisdictionCode.isEmpty ? nil : jurisdictionCode
         )
     }
 
@@ -110,6 +115,34 @@ struct TestConfigurationView: View {
                                 .foregroundStyle(palette.dimmed)
                                 .multilineTextAlignment(.leading)
                         }
+                    }
+                }
+
+                HStack(alignment: .center, spacing: Space.sm.value) {
+                    Image(systemName: "map")
+                        .foregroundStyle(palette.primary)
+                        .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    Text("configJurisdictionSection")
+                        .font(CivicText.bodyMD.font)
+                        .foregroundStyle(palette.dimmed)
+                }
+
+                ConfigCard(topPadding: Space.xs.value) {
+                    VStack(alignment: .leading, spacing: Space.sm.value) {
+                        Picker("configJurisdictionLabel", selection: $jurisdictionCode) {
+                            Text(String(localized: "configJurisdictionNotSet")).tag("")
+                            ForEach(USJurisdictions.all) { jurisdiction in
+                                Text(jurisdiction.name).tag(jurisdiction.code)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .tint(palette.primary)
+                        .font(CivicText.headlineSM.font)
+
+                        Text("configJurisdictionNote")
+                            .font(CivicText.bodySM.font)
+                            .foregroundStyle(palette.dimmed)
+                            .multilineTextAlignment(.leading)
                     }
                 }
 

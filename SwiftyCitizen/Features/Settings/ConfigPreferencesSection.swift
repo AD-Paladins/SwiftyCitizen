@@ -10,7 +10,13 @@ struct ConfigPreferencesSection: View {
     private var summaryValue: String {
          let version = configuration.selectedTestVersion?.displayName ?? String(localized: "commonNotSet")
          let filing = configuration.filingDate?.formatted(date: .abbreviated, time: .omitted) ?? String(localized: "commonNotSet")
-         return "\(version) · \(filing)"
+         var parts = [version, filing]
+         // Jurisdiction is additive: nil keeps the previous two-part summary unchanged.
+         if let code = configuration.jurisdictionCode,
+            let name = USJurisdictions.name(for: code) {
+             parts.append(name)
+         }
+         return parts.joined(separator: " · ")
      }
 
     var body: some View {
