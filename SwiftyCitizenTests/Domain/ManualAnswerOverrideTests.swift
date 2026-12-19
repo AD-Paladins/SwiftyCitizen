@@ -128,6 +128,35 @@ struct ManualAnswerOverrideTests {
         #expect(ManualAnswerOverrideStore.map(from: rows)["2008-043|2008"] == "Zeta")
     }
 
+    // MARK: - Conflict presentation deferral (JD-A-006)
+
+    @Test func conflictDeferralPresentsFirstPendingWhenNothingDismissed() {
+        #expect(
+            OfficialAnswersConflictDeferral.nextPresentable(
+                pendingIDs: ["a", "b"],
+                dismissedIDs: []
+            ) == "a"
+        )
+    }
+
+    @Test func conflictDeferralSkipsDismissedAndSurfacesNext() {
+        #expect(
+            OfficialAnswersConflictDeferral.nextPresentable(
+                pendingIDs: ["a", "b"],
+                dismissedIDs: ["a"]
+            ) == "b"
+        )
+    }
+
+    @Test func conflictDeferralReturnsNilWhenAllDismissed() {
+        #expect(
+            OfficialAnswersConflictDeferral.nextPresentable(
+                pendingIDs: ["a", "b"],
+                dismissedIDs: ["a", "b"]
+            ) == nil
+        )
+    }
+
     @Test func saveEditRemovesExistingRowWhenTextMatchesDownload() throws {
         let container = try makeContainer()
         let context = ModelContext(container)

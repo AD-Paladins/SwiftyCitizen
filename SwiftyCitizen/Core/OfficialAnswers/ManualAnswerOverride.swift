@@ -80,6 +80,16 @@ enum ManualAnswerOverridePolicy {
     }
 }
 
+/// The cancelled-conflict deferral rule (JD-A-006, tested in isolation): the learner may
+/// cancel a conflict prompt; it stays dismissed until the next launch, and cancelling one
+/// surfaces the next pending conflict in deterministic order.
+enum OfficialAnswersConflictDeferral {
+    /// The first pending conflict id the UI may present, skipping dismissed ones.
+    static func nextPresentable(pendingIDs: [String], dismissedIDs: Set<String>) -> String? {
+        pendingIDs.first { !dismissedIDs.contains($0) }
+    }
+}
+
 /// Single writer for the override store: every mutation goes through `upsert`, which keeps the
 /// (stableID, testVersion) key unique instead of duplicating rows.
 enum ManualAnswerOverrideStore {

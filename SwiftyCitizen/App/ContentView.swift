@@ -56,7 +56,7 @@ struct ContentView: View {
             }
             Button("officialAnswersCancel", role: .cancel) {}
         } message: {
-            if let conflict = pendingConflict {
+            if let conflict = presentableConflict {
                 Text(
                     String(
                         format: String(localized: "officialAnswersConflictMessage"),
@@ -84,9 +84,10 @@ struct ContentView: View {
         }
     }
 
-    private var pendingConflict: OverrideConflict? {
+    private var pendingConflicts: [OverrideConflict] {
         let data = officialAnswers.current
         let jurisdictionCode = savedConfigurations.first?.jurisdictionCode
+        var conflicts: [OverrideConflict] = []
         for row in answerOverrides {
             guard let version = USCISTestVersion(rawValue: row.testVersionRawValue),
                 let variants = OfficialAnswerResolver.downloadedVariants(
@@ -102,26 +103,34 @@ struct ContentView: View {
                 keptDownloadedText: row.keptDownloadedText,
                 downloadedText: downloadedText
             ) {
-                return OverrideConflict(
-                    row: row,
-                    downloadedText: downloadedText,
-                    questionText: QuestionBankLoader.officialQuestionText(
-                        for: row.questionStableID,
-                        version: version
-                    ) ?? row.questionStableID
-                )
+                conflicts.append(
+                    OverrideConflict(
+                        row: row,
+                        downloadedText: downloadedText,
+                        questionText: QuestionBankLoader.officialQuestionText(
+                            for: row.questionStableID,
+                            version: version
+                        ) ?? row.questionStableID
+                    ))
             }
         }
-        return nil
+        // Deterministic surfacing order (JD-A-006): sorted by conflict id so the sequence
+        // does not depend on the unordered @Query fetch.
+        return conflicts.sorted { $0.id < $1.id }
     }
 
     /// The pending conflict the UI may present: excludes ones the learner cancelled this
-    /// session so a cancelled prompt stays dismissed until the next launch (JD-A-003/B-002).
+    /// session so a cancelled prompt stays dismissed until the next launch (JD-A-003/B-002);
+    /// the rule lives in `OfficialAnswersConflictDeferral` and is tested in isolation
+    /// (JD-A-006).
     private var presentableConflict: OverrideConflict? {
-        guard let conflict = pendingConflict, !dismissedConflictIDs.contains(conflict.id) else {
-            return nil
-        }
-        return conflict
+        guard
+            let id = OfficialAnswersConflictDeferral.nextPresentable(
+                pendingIDs: pendingConflicts.map(\.id),
+                dismissedIDs: dismissedConflictIDs
+            )
+        else { return nil }
+        return pendingConflicts.first { $0.id == id }
     }
 
     private func resolvePendingConflict(_ choice: ManualAnswerOverridePolicy.Choice) {
