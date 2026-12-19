@@ -396,7 +396,8 @@ struct AnswerCard: View {
         if let explanation = question.explanation, !explanation.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Image(systemName: "book.closed")  // distinct study-aid icon; avoid translate/globe/checkmark/sparkles
+                    // Distinct study-aid icon; avoid translate/globe/checkmark/sparkles.
+                    Image(systemName: "book.closed")
                         .font(CivicText.labelSM.font)
                         .foregroundStyle(palette.dimmed)
                         .accessibilityHidden(true)
