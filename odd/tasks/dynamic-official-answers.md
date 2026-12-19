@@ -22,4 +22,6 @@ Resolve the "Answers will vary" / "Visit uscis.gov/.../testupdates" placeholders
 
 ## Log
 
+- L3 (user, verbatim): «haz build o core la app lo minimo posible. Veo que se cayo un monton de veces la app, estoy trabajando en algo mas y se me traba la PC.» — supersedes L2 partially: ONE minimal `xcodebuild build` (compile gate, no tests, no simulator launch) allowed; user PC is resource-constrained.
+- L2 (user, verbatim): «no hagas tests ni builds» — original constraint: no test files; verification readback/structural only (build portion superseded by L3).
 - L1 (user, verbatim): «Justo esa parte de "Answers will vary. [District of Columbia residents should answer that D.C. does not have a governor.]" es algo que no deberia estar ahi, deberia cambiar dependiendo de algun dato que nosotros tengamos que settear, ya sea manualmente en la app o por algun mecanizmo que se encrgue de descargar y actualizar todas las respuestas que tienen este tipo de placeholder como respuesta.» Follow-ups: S2, S3, S4, S5, S6 above (user decisions: both download+manual with overwrite/skip; scope 13→17 entries; repo JSON via raw.githubusercontent, excluded from Xcode project).
