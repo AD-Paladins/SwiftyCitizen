@@ -237,6 +237,19 @@ struct OfficialAnswerResolverTests {
         )
     }
 
+    @Test func staleOverrideDoesNotShadowRealBankAnswer() {
+        // JD-A-004: once the bank publishes a real answer, a stale manual override must not
+        // shadow it — real bank content always wins.
+        let bank = [question("2025-061", variants: ["Real Governor Name"])]
+        let resolved = OfficialAnswerResolver.apply(
+            to: bank,
+            jurisdictionCode: nil,
+            data: nil,
+            overrides: ["2025-061|2025": "Stale Override"]
+        )
+        #expect(resolved.first?.acceptedAnswerVariants == ["Real Governor Name"])
+    }
+
     @Test func blankOverrideIsIgnored() {
         let bank = [question("2025-061", variants: ["Answers will vary. [Governor placeholder.]"])]
         let resolved = OfficialAnswerResolver.apply(

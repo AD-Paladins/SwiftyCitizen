@@ -693,13 +693,18 @@ struct FlashcardSessionView: View {
     private func saveAnswerOverride(for question: QuestionContent, text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        ManualAnswerOverrideStore.upsert(
-            in: modelContext,
-            stableID: question.stableID,
-            testVersion: question.testVersion,
-            answerText: trimmed
-        )
-        try? modelContext.save()
+        do {
+            try ManualAnswerOverrideStore.upsert(
+                in: modelContext,
+                stableID: question.stableID,
+                testVersion: question.testVersion,
+                answerText: trimmed
+            )
+            try modelContext.save()
+        } catch {
+            // Never insert when the uniqueness fetch failed: a duplicate row would make the
+            // stored answer nondeterministic (JD-B-004). Skip this save instead.
+        }
     }
 
     @ViewBuilder

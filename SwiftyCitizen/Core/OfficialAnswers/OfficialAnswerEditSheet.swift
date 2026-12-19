@@ -3,7 +3,9 @@ import SwiftyCitizenCore
 
 /// Edit affordance for a question's official answer (spec T3/S2): the learner types the answer
 /// the app should use instead of the official placeholder. Saved as a `ManualAnswerOverride`
-/// keyed by (stableID, testVersion). The prefill is the current effective answer text.
+/// keyed by (stableID, testVersion). The prefill is the single effective variant, or empty when
+/// several are accepted so an unedited save cannot collapse them into one unmatchable string
+/// (JD-A-005/B-003); the full accepted list then renders read-only.
 struct OfficialAnswerEditSheet: View {
     let question: QuestionContent
     let onSave: (String) -> Void
@@ -15,7 +17,14 @@ struct OfficialAnswerEditSheet: View {
     init(question: QuestionContent, onSave: @escaping (String) -> Void) {
         self.question = question
         self.onSave = onSave
-        _text = State(initialValue: question.acceptedAnswerVariants.joined(separator: ", "))
+        _text = State(initialValue: Self.initialPrefill(for: question.acceptedAnswerVariants))
+    }
+
+    /// Prefill rule (JD-A-005/B-003): a single accepted variant prefills the field so an
+    /// unedited save preserves grading; several variants joined with ", " would match nothing,
+    /// so the field starts empty and the official list renders read-only.
+    static func initialPrefill(for variants: [String]) -> String {
+        variants.count == 1 ? variants[0] : ""
     }
 
     private var trimmedText: String {
@@ -37,6 +46,17 @@ struct OfficialAnswerEditSheet: View {
                 .font(CivicText.bodySM.font)
                 .foregroundStyle(palette.dimmed)
                 .multilineTextAlignment(.leading)
+
+            if question.acceptedAnswerVariants.count > 1 {
+                Text("officialAnswersEditVariantsNote")
+                    .font(CivicText.bodySM.font)
+                    .foregroundStyle(palette.dimmed)
+                ForEach(question.acceptedAnswerVariants, id: \.self) { variant in
+                    Text(variant)
+                        .font(CivicText.bodySM.font.weight(.medium))
+                        .foregroundStyle(palette.ink)
+                }
+            }
 
             TextField("officialAnswersEditPlaceholder", text: $text, axis: .vertical)
                 .lineLimit(1...4)

@@ -83,19 +83,23 @@ enum ManualAnswerOverridePolicy {
 /// Single writer for the override store: every mutation goes through `upsert`, which keeps the
 /// (stableID, testVersion) key unique instead of duplicating rows.
 enum ManualAnswerOverrideStore {
+    /// Throws when the uniqueness fetch fails; callers must skip the write in that case,
+    /// because inserting without a successful uniqueness check could duplicate the key
+    /// (JD-B-004).
     static func upsert(
         in context: ModelContext,
         stableID: String,
         testVersion: USCISTestVersion,
         answerText: String
-    ) {
+    ) throws {
         let rawValue = testVersion.rawValue
         let descriptor = FetchDescriptor<ManualAnswerOverride>(
             predicate: #Predicate {
                 $0.questionStableID == stableID && $0.testVersionRawValue == rawValue
             }
         )
-        if let existing = try? context.fetch(descriptor), let row = existing.first {
+        let existing = try context.fetch(descriptor)
+        if let row = existing.first {
             row.answerText = answerText
             return
         }
@@ -109,7 +113,16 @@ enum ManualAnswerOverrideStore {
 
     /// Key → text map in the format `OfficialAnswerResolver.apply(to:…overrides:)` expects.
     static func snapshots(in context: ModelContext) -> [String: String] {
-        let rows = (try? context.fetch(FetchDescriptor<ManualAnswerOverride>())) ?? []
+        // Deterministic order (JD-B-004): if legacy duplicate rows exist, the lexicographically
+        // last answerText wins instead of an unspecified fetch order.
+        let descriptor = FetchDescriptor<ManualAnswerOverride>(
+            sortBy: [
+                SortDescriptor(\.questionStableID),
+                SortDescriptor(\.testVersionRawValue),
+                SortDescriptor(\.answerText),
+            ]
+        )
+        let rows = (try? context.fetch(descriptor)) ?? []
         var result: [String: String] = [:]
         for row in rows {
             result[

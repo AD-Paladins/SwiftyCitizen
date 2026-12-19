@@ -23,7 +23,8 @@ enum OfficialAnswerField {
 /// - A field resolves only when its value exists and is non-empty (empty/nil values — e.g.
 ///   DC's governor or a null house delegate — keep the placeholder, which is the correct
 ///   official guidance for those residents).
-/// - A manual override for (stableID, testVersion) wins over downloaded data.
+/// - A manual override for (stableID, testVersion) wins over downloaded data, but only while
+///   the question still shows a placeholder; real bank content is never overridden.
 /// - With no jurisdiction and no override, the bank is returned unchanged (spec T2 fallback).
 enum OfficialAnswerResolver {
     /// The 17 entries enumerated from the banks (spec S3). Note: 2008-039 ("How many justices
@@ -111,6 +112,10 @@ enum OfficialAnswerResolver {
         overrides: [String: String] = [:]
     ) -> [QuestionContent] {
         questions.map { question in
+            // A real (non-placeholder) bank answer always wins: a stale manual override must
+            // never shadow content the bank later published (JD-A-004).
+            guard isPlaceholder(question.acceptedAnswerVariants) else { return question }
+
             let key = overrideKey(
                 stableID: question.stableID,
                 testVersionRawValue: question.testVersion.rawValue
@@ -121,7 +126,7 @@ enum OfficialAnswerResolver {
                 return question.withAcceptedAnswerVariants([text])
             }
 
-            guard isPlaceholder(question.acceptedAnswerVariants),
+            guard
                 let resolved = downloadedVariants(
                     for: question.stableID,
                     testVersion: question.testVersion,

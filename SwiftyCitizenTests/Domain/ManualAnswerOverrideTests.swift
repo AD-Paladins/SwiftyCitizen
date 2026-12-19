@@ -113,7 +113,7 @@ struct ManualAnswerOverrideTests {
         let container = try makeContainer()
         let context = ModelContext(container)
 
-        ManualAnswerOverrideStore.upsert(
+        try ManualAnswerOverrideStore.upsert(
             in: context,
             stableID: "2025-061",
             testVersion: .twoThousandTwentyFive,
@@ -133,14 +133,14 @@ struct ManualAnswerOverrideTests {
         let container = try makeContainer()
         let context = ModelContext(container)
 
-        ManualAnswerOverrideStore.upsert(
+        try ManualAnswerOverrideStore.upsert(
             in: context, stableID: "2008-043", testVersion: .twoThousandEight, answerText: "First"
         )
-        ManualAnswerOverrideStore.upsert(
+        try ManualAnswerOverrideStore.upsert(
             in: context, stableID: "2008-043", testVersion: .twoThousandEight, answerText: "Second"
         )
         // A different version of the same question is a different key: separate row.
-        ManualAnswerOverrideStore.upsert(
+        try ManualAnswerOverrideStore.upsert(
             in: context, stableID: "2008-043", testVersion: .sixtyFiveTwenty, answerText: "Third"
         )
         try context.save()
@@ -153,11 +153,32 @@ struct ManualAnswerOverrideTests {
         #expect(byVersion["65/20"] == "Third")
     }
 
+    @Test func snapshotsResolveLegacyDuplicatesDeterministically() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        // Legacy duplicate rows (pre-fix upsert could create them when the uniqueness fetch
+        // failed): snapshots must pick one deterministically instead of unspecified order.
+        context.insert(
+            ManualAnswerOverride(
+                questionStableID: "2025-061", testVersion: .twoThousandTwentyFive,
+                answerText: "Zeta"
+            ))
+        context.insert(
+            ManualAnswerOverride(
+                questionStableID: "2025-061", testVersion: .twoThousandTwentyFive,
+                answerText: "Alpha"
+            ))
+        try context.save()
+
+        let snapshots = ManualAnswerOverrideStore.snapshots(in: context)
+        #expect(snapshots["2025-061|2025"] == "Zeta")
+    }
+
     @Test func snapshotsAreScopedByStableIDAndVersion() throws {
         let container = try makeContainer()
         let context = ModelContext(container)
 
-        ManualAnswerOverrideStore.upsert(
+        try ManualAnswerOverrideStore.upsert(
             in: context, stableID: "2025-061", testVersion: .twoThousandTwentyFive,
             answerText: "My Own"
         )

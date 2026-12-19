@@ -14,7 +14,7 @@ struct ContentView: View {
     @Environment(OfficialAnswersService.self) private var officialAnswers
     @Query private var savedConfigurations: [SavedOnboardingConfiguration]
     @Query private var answerOverrides: [ManualAnswerOverride]
-    @State private var showsConflictPrompt = false
+    @State private var dismissedConflictIDs: Set<String> = []
 
     var body: some View {
         Group {
@@ -33,15 +33,19 @@ struct ContentView: View {
             await officialAnswers.refresh()
         }
         // When new data differs from a stored manual override, offer overwrite-vs-keep (S6).
-        // Conflicts are handled one at a time; resolving one surfaces the next, if any.
-        .onChange(of: pendingConflict?.promptID) { _, newValue in
-            if newValue != nil {
-                showsConflictPrompt = true
-            }
-        }
+        // Presentation is derived from state, not change detection, so a conflict already
+        // present at first render also presents, and resolving one surfaces the next, if any
+        // (JD-A-003/B-002). Cancel defers the conflict until the next launch.
         .confirmationDialog(
             "officialAnswersConflictTitle",
-            isPresented: $showsConflictPrompt,
+            isPresented: Binding(
+                get: { presentableConflict != nil },
+                set: { isPresented in
+                    if !isPresented, let conflict = presentableConflict {
+                        dismissedConflictIDs.insert(conflict.id)
+                    }
+                }
+            ),
             titleVisibility: .visible
         ) {
             Button("officialAnswersConflictKeepMine") {
@@ -99,8 +103,17 @@ struct ContentView: View {
         return nil
     }
 
+    /// The pending conflict the UI may present: excludes ones the learner cancelled this
+    /// session so a cancelled prompt stays dismissed until the next launch (JD-A-003/B-002).
+    private var presentableConflict: OverrideConflict? {
+        guard let conflict = pendingConflict, !dismissedConflictIDs.contains(conflict.id) else {
+            return nil
+        }
+        return conflict
+    }
+
     private func resolvePendingConflict(_ choice: ManualAnswerOverridePolicy.Choice) {
-        guard let conflict = pendingConflict else { return }
+        guard let conflict = presentableConflict else { return }
         let resolved = ManualAnswerOverridePolicy.resolve(
             overrideText: conflict.row.answerText,
             keptDownloadedText: conflict.row.keptDownloadedText,

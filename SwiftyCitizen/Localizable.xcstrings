@@ -3728,6 +3728,16 @@
         }
       }
     },
+    "officialAnswersEditVariantsNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepted official answers:"
+          }
+        }
+      }
+    },
     "officialAnswersSave" : {
       "localizations" : {
         "en" : {
