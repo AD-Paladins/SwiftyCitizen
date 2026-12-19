@@ -69,6 +69,10 @@ Never let a pure domain file (which must stay `import Foundation` only) import S
 
 `App/DemoSeeder.swift` (`DemoSeeder.seedIfNeeded(in:)`) seeds a demo 2008 configuration that bypasses onboarding. It is wired at `SwiftyCitizenApp.swift` behind the `#if FILL_USER_DATA` compile flag, so it is inert in release builds and only activates when that flag is defined — the dev backdoor for reaching post-onboarding screens in UI tests. Do not remove it or change its compile-gating.
 
+### Dynamic official answers data
+
+`data/official-answers.json` is a curated runtime data file at the repo root, deliberately OUTSIDE the Xcode project (not bundled). The app fetches it from raw.githubusercontent.com with a local cache and falls back to the bank placeholder text when unavailable. `scripts/update-official-answers.py` + the weekly `.github/workflows/update-official-answers.yml` refresh it from public sources and open a review PR (never auto-merge). Prefer fixing the updater over hand-editing the JSON; any hand edit must carry a verified `verifiedAt`.
+
 ### Phase Transition Review
 
 - At the end of every phase, review the next planned phase before starting it.

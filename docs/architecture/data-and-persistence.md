@@ -18,6 +18,7 @@ erDiagram
 | `StudySession` | One study flow run; mode, version, started/ended, deck order, position |
 | `QuestionAttempt` | One answered question inside a session |
 | `Bookmark` | One "review later" marker for a question, scoped by test version; independent of sessions |
+| `ManualAnswerOverride` | One learner-edited answer per (question stableID, test version), with the overwrite/keep-mine conflict policy |
 
 ## Models
 
@@ -27,6 +28,7 @@ erDiagram
 - `init` and `update(from:)` use `precondition(configuration.isValid)` — invalid configs cannot persist.
 - `ContentView` reads `savedConfigurations.first` to pick Welcome vs MainTab.
 - `shuffleQuestions` is stored as a nullable column so stores created before it existed migrate cleanly; `.configuration` defaults a missing value to `false`. The shuffle flag flows from here into the `shuffleEnabled:` argument of `selectQuestions(...)` / `makeState(...)` for flashcards and mock tests.
+- `jurisdictionCode` is an optional `String?` (the picker uses a `""` sentinel ↔ nil) so stores created before it migrate cleanly; it selects the jurisdiction used to resolve dynamic official answers (see `content-pipeline.md`).
 - `dailyReviewGoal` is the user-configurable daily review target (distinct questions reviewed today), default `15`. It drives the hero ring's goal via `HomeDashboardView.goal` and is edited in `TestConfigurationView` with per-version preset pills; a value outside the active version's presets falls back to `15` through the view's `effectiveDailyGoal`. Optional/defaulted so stores created before it migrate cleanly.
 
 ### StudySession
@@ -64,6 +66,12 @@ erDiagram
 - Independent of `StudySession` — a global learner preference for which questions to revisit. No relationship back to a session.
 - One row per (question, version) pair; toggling reuses the existing row or inserts a new one.
 - Registered in `SwiftyCitizenApp.swift`'s shared `Schema`; every preview that lists `StudySession`/`QuestionAttempt` also lists `Bookmark`.
+
+### ManualAnswerOverride
+
+- One row per (stableID, testVersion): learner-edited answer text plus `keptDownloadedText` (the downloaded value the learner chose to keep when the overwrite/keep-mine prompt appeared).
+- Overrides win over downloaded data; the conflict prompt re-arms on refresh while the learner's choice is pending (cancel leaves it pending).
+- Registered in `SwiftyCitizenApp.swift`'s shared `Schema`.
 
 ## Session lifecycle
 

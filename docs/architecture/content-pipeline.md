@@ -58,7 +58,17 @@ Selection is used when a question has ≥2 fixed official variants; otherwise th
 ## Known content corrections
 
 - 2008-088, 2025-028, 2025-037 previously declared `answerCardinality = 2` while the official question asks for one; fixed to 1 (the banks still validate).
-- 2008-020, 2008-023, 2008-043, 2008-044 had empty variants; now use the official "Answers will vary." wording mirrored from the 2025 bank. Until a jurisdiction-aware answer path exists, these are placeholders.
+- 2008-020, 2008-023, 2008-043, 2008-044 had empty variants; now use the official "Answers will vary." wording mirrored from the 2025 bank. The jurisdiction-aware answer path now exists (see *Dynamic official answers* below); the placeholder wording remains the fallback whenever no jurisdiction or snapshot is available.
+
+## Dynamic official answers
+
+Placeholder answers ("Answers will vary…", "Visit uscis.gov/citizenship/testupdates…") on 17 entries (8 jurisdiction-dependent + 9 national "now" questions across the 2008/2025 banks) are resolved at display/evaluation time and never baked into the banks:
+
+- `data/official-answers.json` (repo root, deliberately outside the Xcode synchronized groups): curated schema-v1 snapshot — 56 jurisdictions (50 states + DC + PR/GU/AS/VI/MP) plus national officials, `verifiedAt` per block and `sources` recorded. Served at runtime through raw.githubusercontent.com.
+- `OfficialAnswersService` (`SwiftyCitizen/Core/OfficialAnswers/`): protocol-injectable transport; fetch → validate → cache in Application Support; fallback chain remote → cache → nil. No API keys in the app.
+- `OfficialAnswerResolver`: maps the 17 stableIDs to snapshot fields and builds an effective `QuestionContent` via `withAcceptedAnswerVariants(_:)`; banks and `AnswerEvaluator` stay untouched. Resolution is jurisdiction-anchored — national fields also require a configured jurisdiction — so a nil jurisdiction reproduces exactly the current placeholder behavior.
+- `ManualAnswerOverride` (SwiftData, keyed by stableID + test version): manual edits win over downloaded data; on refresh, if a downloaded value differs from an existing override, the app offers overwrite vs keep-mine (spec S6).
+- Updater: `scripts/update-official-answers.py` + `.github/workflows/update-official-answers.yml` (weekly cron + manual dispatch) refresh the JSON from Congress/NGA/Wikipedia/USCIS sources and open a review PR; they never auto-merge.
 
 ## Checklist
 
