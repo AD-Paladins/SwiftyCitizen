@@ -10,6 +10,9 @@ final class SavedOnboardingConfiguration {
     var disclaimerAccepted: Bool
     var shuffleQuestions: Bool?
     var dailyReviewGoal: Int = 15
+    /// Additive optional property (dynamic official answers): lightweight migration adds it to
+    /// existing stores without a custom migration; pre-existing rows decode to nil.
+    var jurisdictionCode: String?
 
     init(configuration: OnboardingConfiguration) {
         precondition(configuration.isValid, "Only valid onboarding configurations can be persisted")
@@ -19,6 +22,7 @@ final class SavedOnboardingConfiguration {
         self.disclaimerAccepted = configuration.disclaimerAccepted
         self.shuffleQuestions = configuration.shuffleQuestions
         self.dailyReviewGoal = configuration.dailyReviewGoal
+        self.jurisdictionCode = configuration.jurisdictionCode
     }
 
     func update(from configuration: OnboardingConfiguration) {
@@ -29,10 +33,12 @@ final class SavedOnboardingConfiguration {
         self.disclaimerAccepted = configuration.disclaimerAccepted
         self.shuffleQuestions = configuration.shuffleQuestions
         self.dailyReviewGoal = configuration.dailyReviewGoal
+        self.jurisdictionCode = configuration.jurisdictionCode
     }
 
     var configuration: OnboardingConfiguration? {
-        guard let selectedTestVersion = USCISTestVersion(rawValue: selectedTestVersionRawValue) else {
+        guard let selectedTestVersion = USCISTestVersion(rawValue: selectedTestVersionRawValue)
+        else {
             return nil
         }
 
@@ -42,7 +48,8 @@ final class SavedOnboardingConfiguration {
             isSixtyFiveTwentyEligible: isSixtyFiveTwentyEligible,
             disclaimerAccepted: disclaimerAccepted,
             shuffleQuestions: shuffleQuestions ?? false,
-            dailyReviewGoal: dailyReviewGoal
+            dailyReviewGoal: dailyReviewGoal,
+            jurisdictionCode: jurisdictionCode
         )
     }
 }

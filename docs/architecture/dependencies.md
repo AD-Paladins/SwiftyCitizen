@@ -61,6 +61,21 @@ flowchart LR
     TestConfiguration --> USCISTestVersion
 ```
 
+### Dynamic official answers
+
+```mermaid
+flowchart LR
+    OfficialAnswersService --> OfficialAnswersData
+    OfficialAnswersService --> OfficialAnswersTransport
+    OfficialAnswerResolver --> QuestionContent
+    OfficialAnswerResolver --> OfficialAnswersData
+    FlashcardSessionView --> OfficialAnswerResolver
+    MockTestSessionView --> OfficialAnswerResolver
+    ContentView --> OfficialAnswersService
+    ContentView --> ManualAnswerOverride
+    TestConfigurationView --> USJurisdictions
+```
+
 ### Pure domain internal
 
 ```mermaid
@@ -98,6 +113,13 @@ flowchart LR
 | `MockTestSessionView.swift` | SwiftUI, SwiftData | `MockTestState`, `ExamEngine`, `QuestionBankLoader`, `StudySession`, `QuestionAttempt` |
 | `MockTestSetupView.swift` | SwiftUI | `ConfigurationSummaryView`, `MockTestSessionView`, `QuestionBankLoader` |
 | `MockTestState.swift` | Foundation | `QuestionContent`, `AnswerEvaluator` |
+| `USJurisdictions.swift` | Foundation | — |
+| `OfficialAnswersData.swift` | Foundation | — |
+| `OfficialAnswersTransport.swift` | Foundation | — |
+| `OfficialAnswersService.swift` | Foundation | `OfficialAnswersData`, `OfficialAnswersTransport` |
+| `OfficialAnswerResolver.swift` | Foundation | `QuestionContent`, `OfficialAnswersData` |
+| `ManualAnswerOverride.swift` | Foundation, SwiftData | — |
+| `OfficialAnswerEditSheet.swift` | SwiftUI | `ManualAnswerOverride` |
 | `OnboardingConfiguration.swift` | Foundation | `TestConfiguration` |
 | `OnboardingConfigurationStore.swift` | Foundation, SwiftData | `OnboardingConfiguration` |
 | `PracticeView.swift` | SwiftUI, SwiftData | `MockTestSetupView`, `StudyEntryPointView` |

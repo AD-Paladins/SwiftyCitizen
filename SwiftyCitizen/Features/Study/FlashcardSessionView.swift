@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 
 struct SessionProgressHeader: View {
@@ -28,7 +28,8 @@ struct SessionProgressHeader: View {
                 .foregroundStyle(palette.ink)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .accessibilityLabel("\(String(localized: "studyFlashcardProgressPrefix"))\(progressText)")
+                .accessibilityLabel(
+                    "\(String(localized: "studyFlashcardProgressPrefix"))\(progressText)")
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
@@ -81,7 +82,8 @@ struct FlashcardSessionHeader: View {
                         .font(CivicText.labelSM.font)
                         .foregroundStyle(palette.warning)
                 }
-                .accessibilityLabel("\(String(localized: "studyFlashcardLeitnerBoxPrefix"))\(currentBox)")
+                .accessibilityLabel(
+                    "\(String(localized: "studyFlashcardLeitnerBoxPrefix"))\(currentBox)")
 
                 // ponytail: bookmark toggle at the far right so the learner can save the
                 // current question without leaving the session.
@@ -193,44 +195,64 @@ struct QuestionCard: View {
     }
 }
 
-  struct AnswerCard: View {
-     let question: QuestionContent
-     let notice: String?
-     let userAnswer: String?
+struct AnswerCard: View {
+    let question: QuestionContent
+    let notice: String?
+    let userAnswer: String?
     let grading: Bool
-     // Plain stored value (the child SpeakerButton owns @ObservedObject + isSpeaking); AnswerCard only
-     // forwards the manager it is given. The flashcard session always injects one.
-     let speechManager: SpeechManager
+    // Plain stored value (the child SpeakerButton owns @ObservedObject + isSpeaking); AnswerCard only
+    // forwards the manager it is given. The flashcard session always injects one.
+    let speechManager: SpeechManager
+    /// Manual-override edit affordance (spec T3/S2). nil hides the pencil: only questions that
+    /// still show an official placeholder and map to a schema field may be edited.
+    let onEditAnswer: (() -> Void)?
 
-      @Environment(ThemeManager.self) private var themeManager
-      private var palette: AppPalette { themeManager.palette }
+    @Environment(ThemeManager.self) private var themeManager
+    private var palette: AppPalette { themeManager.palette }
 
-      private var presentation: AnswerPresentation {
-          AnswerEvaluator.presentation(for: userAnswer, against: question)
-      }
+    init(
+        question: QuestionContent,
+        notice: String?,
+        userAnswer: String?,
+        grading: Bool,
+        speechManager: SpeechManager,
+        onEditAnswer: (() -> Void)? = nil
+    ) {
+        self.question = question
+        self.notice = notice
+        self.userAnswer = userAnswer
+        self.grading = grading
+        self.speechManager = speechManager
+        self.onEditAnswer = onEditAnswer
+    }
 
-      static func hasExplanation(_ question: QuestionContent) -> Bool { question.explanation != nil }
+    private var presentation: AnswerPresentation {
+        AnswerEvaluator.presentation(for: userAnswer, against: question)
+    }
 
-     var body: some View {
-         VStack(alignment: .leading, spacing: 12) {
-             if grading {
-                 switch presentation.verdict {
-                 case .correct:
-                     verdictColumn(yourColor: palette.success, yourImage: "checkmark.seal.fill")
-                 case .partial:
-                     verdictColumn(yourColor: palette.warning, yourImage: "exclamationmark.triangle.fill")
-                 case .incorrect:
-                     comparisonColumn
-                 case .unanswered:
-                     officialVariants(success: false)
-                 }
-             } else {
-                  plainComparison
-              }
+    static func hasExplanation(_ question: QuestionContent) -> Bool { question.explanation != nil }
 
-              explanationBlock()
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if grading {
+                switch presentation.verdict {
+                case .correct:
+                    verdictColumn(yourColor: palette.success, yourImage: "checkmark.seal.fill")
+                case .partial:
+                    verdictColumn(
+                        yourColor: palette.warning, yourImage: "exclamationmark.triangle.fill")
+                case .incorrect:
+                    comparisonColumn
+                case .unanswered:
+                    officialVariants(success: false)
+                }
+            } else {
+                plainComparison
+            }
 
-              if let notice, !notice.isEmpty {
+            explanationBlock()
+
+            if let notice, !notice.isEmpty {
                 Text(notice)
                     .font(.footnote)
                     .foregroundStyle(palette.warning)
@@ -239,17 +261,18 @@ struct QuestionCard: View {
 
             if question.isJurisdictionDependent {
                 notice(
-                     systemImage: "location",
-                     text: String(localized: "studyFlashcardAnswerDependsNotice")
-                 )
-             }
+                    systemImage: "location",
+                    text: String(localized: "studyFlashcardAnswerDependsNotice")
+                )
+            }
 
-             if case .exactly(let count) = question.answerCardinality, count > 1 {
-                 notice(
-                     systemImage: "number",
-                     text: "\(String(localized: "studyFlashcardProvidePrefix"))\(count) \(String(localized: "commonOf"))\(String(localized: "studyFlashcardAnswersShownSuffix"))"
-                 )
-             }
+            if case .exactly(let count) = question.answerCardinality, count > 1 {
+                notice(
+                    systemImage: "number",
+                    text:
+                        "\(String(localized: "studyFlashcardProvidePrefix"))\(count) \(String(localized: "commonOf"))\(String(localized: "studyFlashcardAnswersShownSuffix"))"
+                )
+            }
 
             SourceBadge(question: question)
         }
@@ -273,19 +296,19 @@ struct QuestionCard: View {
     }
 
     private var plainComparison: some View {
-         VStack(alignment: .leading, spacing: 12) {
-             answerBlock(
-                 title: "studyFlashcardYourAnswer",
-                 text: userAnswer ?? "",
-                 systemImage: "pencil",
-                 color: palette.dimmed
-             )
-             .frame(maxWidth: .infinity, alignment: .leading)
-             officialVariants(success: true)
-         }
-     }
+        VStack(alignment: .leading, spacing: 12) {
+            answerBlock(
+                title: "studyFlashcardYourAnswer",
+                text: userAnswer ?? "",
+                systemImage: "pencil",
+                color: palette.dimmed
+            )
+            .frame(maxWidth: .infinity, alignment: .leading)
+            officialVariants(success: true)
+        }
+    }
 
-   private var comparisonColumn: some View {
+    private var comparisonColumn: some View {
         HStack(alignment: .top, spacing: 12) {
             answerBlock(
                 title: "studyFlashcardYourAnswer",
@@ -302,14 +325,28 @@ struct QuestionCard: View {
     private func officialVariants(success: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                 Image(systemName: "checkmark.seal.fill")
-                     .font(CivicText.labelSM.font)
-                     .foregroundStyle(palette.primary)
-                     .accessibilityHidden(true)
-                 Text("studyFlashcardOfficialAnswer")
-                     .font(CivicText.labelSM.font.weight(.semibold))
-                     .foregroundStyle(palette.ink)
-             }
+                Image(systemName: "checkmark.seal.fill")
+                    .font(CivicText.labelSM.font)
+                    .foregroundStyle(palette.primary)
+                    .accessibilityHidden(true)
+                Text("studyFlashcardOfficialAnswer")
+                    .font(CivicText.labelSM.font.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+
+                // Edit affordance near the official-answer reveal (spec T3/S2).
+                if let onEditAnswer {
+                    Spacer()
+                    Button(action: onEditAnswer) {
+                        Image(systemName: "pencil")
+                            .font(CivicText.labelSM.font)
+                            .foregroundStyle(palette.dimmed)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel(String(localized: "officialAnswersEditTitle"))
+                }
+            }
 
             ForEach(Array(question.acceptedAnswerVariants.enumerated()), id: \.offset) { variant in
                 HStack(alignment: .top, spacing: 8) {
@@ -328,7 +365,9 @@ struct QuestionCard: View {
         }
     }
 
-    private func answerBlock(title: String, text: String, systemImage: String, color: Color) -> some View {
+    private func answerBlock(title: String, text: String, systemImage: String, color: Color)
+        -> some View
+    {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Image(systemName: systemImage)
@@ -357,7 +396,8 @@ struct QuestionCard: View {
         if let explanation = question.explanation, !explanation.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Image(systemName: "book.closed")     // distinct study-aid icon; avoid translate/globe/checkmark/sparkles
+                    // Distinct study-aid icon; avoid translate/globe/checkmark/sparkles.
+                    Image(systemName: "book.closed")
                         .font(CivicText.labelSM.font)
                         .foregroundStyle(palette.dimmed)
                         .accessibilityHidden(true)
@@ -365,7 +405,9 @@ struct QuestionCard: View {
                         .font(CivicText.labelSM.font.weight(.semibold))
                         .foregroundStyle(palette.dimmed)
                     Spacer()
-                    SpeakerButton(textToSpeak: explanation, idleLabelKey: "studyFlashcardSpeakExplanation", speechManager: speechManager)
+                    SpeakerButton(
+                        textToSpeak: explanation, idleLabelKey: "studyFlashcardSpeakExplanation",
+                        speechManager: speechManager)
                 }
                 Text(explanation)
                     .font(.footnote)
@@ -385,9 +427,9 @@ struct SourceBadge: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-         Text("studyFlashcardSource")
-                 .font(.caption2.weight(.semibold))
-                 .foregroundStyle(.tertiary)
+            Text("studyFlashcardSource")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.tertiary)
             if let host = question.sourceURL?.host {
                 Text(host)
                     .font(.caption2)
@@ -396,7 +438,9 @@ struct SourceBadge: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityLabel("\(String(localized: "studyFlashcardSourcePrefix"))\(question.sourceURL?.host ?? "unknown")")
+        .accessibilityLabel(
+            "\(String(localized: "studyFlashcardSourcePrefix"))\(question.sourceURL?.host ?? "unknown")"
+        )
     }
 }
 
@@ -450,7 +494,8 @@ struct SelfAssessmentControl: View {
         }
         .buttonStyle(.bordered)
         .tint(palette.tint(for: assessment))
-        .accessibilityLabel("\(String(localized: "studyFlashcardIAnsweredPrefix"))\(gradeLabel(assessment))")
+        .accessibilityLabel(
+            "\(String(localized: "studyFlashcardIAnsweredPrefix"))\(gradeLabel(assessment))")
     }
 }
 
@@ -465,8 +510,11 @@ struct FlashcardSessionView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(ThemeManager.self) private var themeManager
     @Environment(SessionActivityCoordinator.self) private var sessionCoordinator
+    @Environment(OfficialAnswersService.self) private var officialAnswers
     private var palette: AppPalette { themeManager.palette }
     @Query private var bookmarks: [Bookmark]
+    @Query private var answerOverrides: [ManualAnswerOverride]
+    @State private var editingQuestion: QuestionContent? = nil
 
     @State private var state: FlashcardState
     @State private var session: StudySession?
@@ -487,13 +535,14 @@ struct FlashcardSessionView: View {
         self.resumeSession = resumeSession
         self.userAnswers = userAnswers
 
-       if let resumeSession,
+        if let resumeSession,
             let resumed = resumeFlashcardState(
                 deckStableIDs: resumeSession.deckStableIDs,
                 currentIndex: resumeSession.currentIndex,
                 attempts: resumeSession.attempts.compactMap { $0.flashcardAttemptRecord },
                 deckQuestions: questions ?? []
-            ) {
+            )
+        {
             self.initialQuestions = resumed.questions
             _state = State(initialValue: resumed)
         } else {
@@ -508,22 +557,24 @@ struct FlashcardSessionView: View {
             if initialQuestions.isEmpty {
                 ScrollView {
                     EmptyStateView(
-                         systemImage: "rectangle.stack",
-                         title: "studyFlashcardNothingToReview",
-                         message: "studyFlashcardNothingToReviewMessage"
-                     )
+                        systemImage: "rectangle.stack",
+                        title: "studyFlashcardNothingToReview",
+                        message: "studyFlashcardNothingToReviewMessage"
+                    )
                     .padding(24)
                 }
             } else if state.isComplete {
                 // Honest post-session summary: map each attempt's stableID -> question.topic and
                 // aggregate weak cards per topic, then offer one next action (the low-accuracy queue).
-                let weakTopics = SessionWeakTopics.compute(attempts: state.attempts, questions: state.questions)
+                let weakTopics = SessionWeakTopics.compute(
+                    attempts: state.attempts, questions: state.questions)
                 SessionSummaryView(
                     answeredCount: state.answeredCount,
                     assessments: state.attempts.map(\.assessment),
                     weakTopics: weakTopics,
                     configuration: configuration,
-                    weakStableIDs: SessionWeakTopics.weakStableIDs(attempts: state.attempts, questions: state.questions),
+                    weakStableIDs: SessionWeakTopics.weakStableIDs(
+                        attempts: state.attempts, questions: state.questions),
                     onFinish: finishSession
                 )
             } else {
@@ -540,24 +591,33 @@ struct FlashcardSessionView: View {
 
                     ScrollView {
                         VStack(spacing: 16) {
-                                 if let question = state.currentQuestion {
-                                  QuestionCard(question: question, speechManager: speechManager)
+                            if let question = state.currentQuestion {
+                                QuestionCard(question: question, speechManager: speechManager)
 
-                                 if !state.isRevealed {
-                                     answerInput
-                                 }
+                                if !state.isRevealed {
+                                    answerInput
+                                }
 
-                                 if state.isRevealed {
-                                     let answerForQuestion = userAnswers[question.stableID] ?? state.currentAnswer
-                                     AnswerCard(
-                                          question: question,
-                                          notice: nil,
-                                          userAnswer: answerForQuestion,
-                                          grading: userAnswers[question.stableID] != nil,
-                                          speechManager: speechManager
-                                      )
-                                 }
-                             }
+                                if state.isRevealed {
+                                    let answerForQuestion =
+                                        userAnswers[question.stableID] ?? state.currentAnswer
+                                    // Display and grading use the effective question: resolved
+                                    // official answer (downloaded data or manual override) when
+                                    // available, otherwise the original bank content (spec T2).
+                                    let effective = effectiveQuestion(for: question)
+                                    AnswerCard(
+                                        question: effective,
+                                        notice: nil,
+                                        userAnswer: answerForQuestion,
+                                        grading: userAnswers[question.stableID] != nil,
+                                        speechManager: speechManager,
+                                        onEditAnswer: OfficialAnswerResolver.canOverrideAnswer(
+                                            question)
+                                            ? { editingQuestion = effective }
+                                            : nil
+                                    )
+                                }
+                            }
                         }
                         .padding(20)
                     }
@@ -566,7 +626,7 @@ struct FlashcardSessionView: View {
                 }
             }
         }
-       .navigationBarBackButtonHidden(true)
+        .navigationBarBackButtonHidden(true)
         .navigationTitle(mode.displayName)
         .navigationBarTitleDisplayMode(.inline)
         .background(palette.canvas.ignoresSafeArea())
@@ -588,16 +648,71 @@ struct FlashcardSessionView: View {
             sessionCoordinator.setActive(false)
         }
         .alert(
-              "studyFlashcardEndSessionConfirm",
-              isPresented: $confirmsExit,
-              actions: {
-                  Button("studyFlashcardEndSession", role: .destructive) {
-                      endSession()
-                      dismiss()
-                  }
-                  Button("studyFlashcardKeepStudying", role: .cancel) {}
-              }
-          )
+            "studyFlashcardEndSessionConfirm",
+            isPresented: $confirmsExit,
+            actions: {
+                Button("studyFlashcardEndSession", role: .destructive) {
+                    endSession()
+                    dismiss()
+                }
+                Button("studyFlashcardKeepStudying", role: .cancel) {}
+            }
+        )
+        // Manual official-answer edit (spec T3/S2), offered next to the official-answer reveal.
+        .sheet(item: $editingQuestion) { question in
+            OfficialAnswerEditSheet(question: question) { text in
+                saveAnswerOverride(for: question, text: text)
+            }
+        }
+        .alert("officialAnswersSaveFailed", isPresented: $overrideSaveFailed) {
+            Button("officialAnswersSaveFailedOk", role: .cancel) {}
+        }
+    }
+
+    /// Stored manual overrides in the resolver's key format. Deterministic ordering shared
+    /// with the store (JD-B-002) so legacy duplicate rows cannot change what is displayed.
+    private var overrideSnapshots: [String: String] {
+        ManualAnswerOverrideStore.map(from: answerOverrides)
+    }
+
+    /// The question as it should be displayed and graded (spec T2): resolved official answer
+    /// when jurisdiction + data (or an override) exist, otherwise the original bank content.
+    private func effectiveQuestion(for question: QuestionContent) -> QuestionContent {
+        OfficialAnswerResolver.apply(
+            to: [question],
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current,
+            overrides: overrideSnapshots
+        ).first ?? question
+    }
+
+    @State private var overrideSaveFailed = false
+
+    private func saveAnswerOverride(for question: QuestionContent, text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        let downloaded = OfficialAnswerResolver.downloadedVariants(
+            for: question.stableID,
+            testVersion: question.testVersion,
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current
+        )?.joined(separator: ", ")
+        do {
+            try ManualAnswerOverrideStore.saveEdit(
+                in: modelContext,
+                stableID: question.stableID,
+                testVersion: question.testVersion,
+                answerText: trimmed,
+                downloadedText: downloaded
+            )
+            try modelContext.save()
+        } catch {
+            // Never insert when the uniqueness fetch failed: a duplicate row would make the
+            // stored answer nondeterministic (JD-B-004). Surface the failure instead of
+            // discarding it silently so the learner knows the answer was not stored
+            // (JD-A-001/B-003).
+            overrideSaveFailed = true
+        }
     }
 
     @ViewBuilder
@@ -605,7 +720,8 @@ struct FlashcardSessionView: View {
         VStack(spacing: 0) {
             Divider()
             if state.isRevealed {
-                SelfAssessmentControl(onSelect: { assessment in record(assessment) }, currentBox: state.currentBox)
+                SelfAssessmentControl(
+                    onSelect: { assessment in record(assessment) }, currentBox: state.currentBox)
             } else {
                 PrimaryActionButton(title: "studyFlashcardRevealAnswer", systemImage: "eye") {
                     state.recordAnswer(draftAnswer)
@@ -642,9 +758,12 @@ struct FlashcardSessionView: View {
     /// Adds or removes the bookmark for the question currently on screen.
     private func toggleCurrentBookmark() {
         guard let version = configuration.selectedTestVersion,
-              let stableID = state.currentQuestion?.stableID else { return }
+            let stableID = state.currentQuestion?.stableID
+        else { return }
         let raw = version.rawValue
-        if let existing = bookmarks.first(where: { $0.questionStableID == stableID && $0.testVersionRawValue == raw }) {
+        if let existing = bookmarks.first(where: {
+            $0.questionStableID == stableID && $0.testVersionRawValue == raw
+        }) {
             modelContext.delete(existing)
         } else {
             modelContext.insert(Bookmark(questionStableID: stableID, testVersion: version))
@@ -653,44 +772,48 @@ struct FlashcardSessionView: View {
     }
 
     private var answerInput: some View {
-         VStack(alignment: .leading, spacing: 8) {
-         Text("studyFlashcardYourAnswer")
-                  .font(.caption.weight(.semibold))
-                  .foregroundStyle(palette.dimmed)
-              TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
-                 .multilineTextAlignment(.leading)
-                 .lineLimit(1...4)
-                 .padding(12)
-                 .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
-                 .overlay(
-                     RoundedRectangle(cornerRadius: 12)
-                         .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
-                 )
-         }
-         .frame(maxWidth: .infinity, alignment: .leading)
-     }
+        VStack(alignment: .leading, spacing: 8) {
+            Text("studyFlashcardYourAnswer")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(palette.dimmed)
+            TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
+                .multilineTextAlignment(.leading)
+                .lineLimit(1...4)
+                .padding(12)
+                .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
+                )
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
 
-   private static func loadedQuestions(for configuration: OnboardingConfiguration) -> [QuestionContent] {
+    private static func loadedQuestions(for configuration: OnboardingConfiguration)
+        -> [QuestionContent]
+    {
         guard let version = configuration.selectedTestVersion else { return [] }
-         guard let testConfiguration = configuration.testConfiguration else { return [] }
-         let loaded = (try? QuestionBankLoader().load(version: version)) ?? []
-         return selectQuestions(
-             from: loaded,
-             maximum: testConfiguration.maximumQuestionsAsked,
-             shuffleEnabled: configuration.shuffleQuestions
-         )
+        guard let testConfiguration = configuration.testConfiguration else { return [] }
+        let loaded = (try? QuestionBankLoader().load(version: version)) ?? []
+        return selectQuestions(
+            from: loaded,
+            maximum: testConfiguration.maximumQuestionsAsked,
+            shuffleEnabled: configuration.shuffleQuestions
+        )
     }
 
     private func beginOrResumeSession() {
         if let existing = resumeSession,
-           existing.mode == mode,
-           existing.isComplete == false,
-           session == nil {
+            existing.mode == mode,
+            existing.isComplete == false,
+            session == nil
+        {
             session = existing
             return
         }
         guard session == nil,
-              let version = configuration.selectedTestVersion else { return }
+            let version = configuration.selectedTestVersion
+        else { return }
         let newSession = StudySession(
             mode: mode,
             testVersion: version,
@@ -701,7 +824,7 @@ struct FlashcardSessionView: View {
     }
 
     private func record(_ assessment: SelfAssessment) {
-       let attempt = state.assess(assessment)
+        let attempt = state.assess(assessment)
         guard let attempt else {
             draftAnswer = ""
             return
@@ -744,15 +867,21 @@ struct FlashcardSessionView: View {
 
 #Preview {
     NavigationStack {
-        FlashcardSessionView(configuration: OnboardingConfiguration(
-            filingDate: Date(),
-            selectedTestVersion: .twoThousandTwentyFive,
-            isSixtyFiveTwentyEligible: false,
-            disclaimerAccepted: true,
-            shuffleQuestions: false
-        ))
+        FlashcardSessionView(
+            configuration: OnboardingConfiguration(
+                filingDate: Date(),
+                selectedTestVersion: .twoThousandTwentyFive,
+                isSixtyFiveTwentyEligible: false,
+                disclaimerAccepted: true,
+                shuffleQuestions: false
+            ))
     }
     .environment(ThemeManager())
     .environment(SessionActivityCoordinator())
-    .modelContainer(for: [SavedOnboardingConfiguration.self, StudySession.self, QuestionAttempt.self, Bookmark.self], inMemory: true)
+    .environment(OfficialAnswersService())
+    .modelContainer(
+        for: [
+            SavedOnboardingConfiguration.self, StudySession.self, QuestionAttempt.self,
+            Bookmark.self, ManualAnswerOverride.self,
+        ], inMemory: true)
 }

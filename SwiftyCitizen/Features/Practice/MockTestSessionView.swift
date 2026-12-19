@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 
 struct MockTestSessionView: View {
@@ -9,9 +9,11 @@ struct MockTestSessionView: View {
 
     @Environment(ThemeManager.self) private var themeManager
     @Environment(SessionActivityCoordinator.self) private var sessionCoordinator
+    @Environment(OfficialAnswersService.self) private var officialAnswers
     private var palette: AppPalette { themeManager.palette }
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Query private var answerOverrides: [ManualAnswerOverride]
 
     @State private var state: MockTestState
     @State private var answer = ""
@@ -20,39 +22,44 @@ struct MockTestSessionView: View {
     @State private var confirmsExit = false
     @State private var review: MockTestAnswer?
     @State private var showOfficialAnswer = false
+    @State private var editingQuestion: QuestionContent? = nil
 
     init(configuration: OnboardingConfiguration, version: USCISTestVersion) {
         self.configuration = configuration
         self.version = version
         self.bank = (try? QuestionBankLoader().load(version: version)) ?? []
         let testConfiguration = TestConfiguration.all.first { $0.version == version }!
-        _state = State(initialValue: MockTestState(
-            questions: selectQuestions(from: bank, maximum: testConfiguration.maximumQuestionsAsked, shuffleEnabled: configuration.shuffleQuestions),
-            maximumQuestionsAsked: testConfiguration.maximumQuestionsAsked,
-            passingScore: testConfiguration.passingScore
-        ))
+        _state = State(
+            initialValue: MockTestState(
+                questions: selectQuestions(
+                    from: bank, maximum: testConfiguration.maximumQuestionsAsked,
+                    shuffleEnabled: configuration.shuffleQuestions),
+                maximumQuestionsAsked: testConfiguration.maximumQuestionsAsked,
+                passingScore: testConfiguration.passingScore
+            ))
     }
 
     var body: some View {
         Group {
             if state.questions.isEmpty {
                 ScrollView {
-                   EmptyStateView(
-                         systemImage: "exclamationmark.triangle",
-                         title: "mocktestSessionContentUnavailable",
-                         message: "\(String(localized: "mocktestSessionContentUnavailableMessagePrefix"))\(version.displayName) \(String(localized: "mocktestSessionContentUnavailableMessageSuffixEmpty"))"
-                     )
+                    EmptyStateView(
+                        systemImage: "exclamationmark.triangle",
+                        title: "mocktestSessionContentUnavailable",
+                        message:
+                            "\(String(localized: "mocktestSessionContentUnavailableMessagePrefix"))\(version.displayName) \(String(localized: "mocktestSessionContentUnavailableMessageSuffixEmpty"))"
+                    )
                     .padding(24)
                 }
             } else if state.isComplete {
-                  MockTestResultView(
-                         configuration: configuration,
-                         state: state,
-                         session: session,
-                         missedQuestions: missedQuestions,
-                         userAnswers: missedAnswers,
-                         onFinish: { finishTest() }
-                     )
+                MockTestResultView(
+                    configuration: configuration,
+                    state: state,
+                    session: session,
+                    missedQuestions: missedQuestions,
+                    userAnswers: missedAnswers,
+                    onFinish: { finishTest() }
+                )
             } else {
                 ProgressView(value: progressFraction)
                     .progressViewStyle(.linear)
@@ -71,10 +78,20 @@ struct MockTestSessionView: View {
                         if let review = review {
                             VStack(alignment: .leading, spacing: 12) {
                                 SessionFeedbackIndicator(answer: review)
-                                if review.needsOfficialAnswerReveal, let question = state.currentQuestion {
+                                if review.needsOfficialAnswerReveal,
+                                    let question = state.currentQuestion
+                                {
                                     revealButton(question: question)
                                     if showOfficialAnswer {
-                                        AcceptedAnswerCard(question: question)
+                                        // Reveal shows the effective official answer (resolved
+                                        // downloaded data or manual override; spec T2/T3).
+                                        let effective = effectiveQuestion(for: question)
+                                        AcceptedAnswerCard(question: effective)
+                                        if OfficialAnswerResolver.canOverrideAnswer(question) {
+                                            editOfficialAnswerButton {
+                                                editingQuestion = effective
+                                            }
+                                        }
                                     }
                                 }
                                 if !review.isCorrect {
@@ -105,16 +122,20 @@ struct MockTestSessionView: View {
                 VStack(spacing: 0) {
                     Divider()
                     if review != nil {
-                    PrimaryActionButton(
-                             title: state.isComplete ? "mocktestSessionSeeResults" : "mocktestSessionNext",
-                             systemImage: state.isComplete ? "flag.checker" : "arrow.forward"
-                         ) {
-                             advance()
-                         }
-                     } else {
-                         PrimaryActionButton(title: "mocktestSessionRecordAnswer", systemImage: "checkmark.circle.fill") {
-                             submit()
-                         }
+                        PrimaryActionButton(
+                            title: state.isComplete
+                                ? "mocktestSessionSeeResults" : "mocktestSessionNext",
+                            systemImage: state.isComplete ? "flag.checker" : "arrow.forward"
+                        ) {
+                            advance()
+                        }
+                    } else {
+                        PrimaryActionButton(
+                            title: "mocktestSessionRecordAnswer",
+                            systemImage: "checkmark.circle.fill"
+                        ) {
+                            submit()
+                        }
                         .disabled(!isSubmitEnabled)
                         .opacity(isSubmitEnabled ? 1 : 0.5)
                     }
@@ -124,7 +145,7 @@ struct MockTestSessionView: View {
             }
         }
         .navigationBarBackButtonHidden(true)
-      .navigationTitle("mocktestSessionTitle")
+        .navigationTitle("mocktestSessionTitle")
         .navigationBarTitleDisplayMode(.inline)
         .background(palette.canvas.ignoresSafeArea())
         .onAppear {
@@ -142,20 +163,105 @@ struct MockTestSessionView: View {
             sessionCoordinator.setActive(false)
         }
         .confirmationDialog(
-             "mocktestSessionEndTestConfirm",
-             isPresented: $confirmsExit,
-             titleVisibility: .visible
-         ) {
-             Button("mocktestSessionEndTest", role: .destructive) {
-                 endMockTest()
-             }
-             Button("mocktestSessionKeepGoing", role: .cancel) {}
-         }
+            "mocktestSessionEndTestConfirm",
+            isPresented: $confirmsExit,
+            titleVisibility: .visible
+        ) {
+            Button("mocktestSessionEndTest", role: .destructive) {
+                endMockTest()
+            }
+            Button("mocktestSessionKeepGoing", role: .cancel) {}
+        }
+        // Manual official-answer edit (spec T3/S2), offered next to the official-answer reveal.
+        .sheet(item: $editingQuestion) { question in
+            OfficialAnswerEditSheet(question: question) { text in
+                saveAnswerOverride(for: question, text: text)
+            }
+        }
+        .alert("officialAnswersSaveFailed", isPresented: $overrideSaveFailed) {
+            Button("officialAnswersSaveFailedOk", role: .cancel) {}
+        }
+    }
+
+    /// Stored manual overrides in the resolver's key format. Deterministic ordering shared
+    /// with the store (JD-B-002) so legacy duplicate rows cannot change what is displayed.
+    private var overrideSnapshots: [String: String] {
+        ManualAnswerOverrideStore.map(from: answerOverrides)
+    }
+
+    /// The bank with effective official answers applied (spec T2). Used for the missed-question
+    /// review and the official-answer reveal; grading receives the same effective content via
+    /// `MockTestState.record(_:evaluating:)`.
+    private var resolvedBank: [QuestionContent] {
+        OfficialAnswerResolver.apply(
+            to: bank,
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current,
+            overrides: overrideSnapshots
+        )
+    }
+
+    private func effectiveQuestion(for question: QuestionContent) -> QuestionContent {
+        OfficialAnswerResolver.apply(
+            to: [question],
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current,
+            overrides: overrideSnapshots
+        ).first ?? question
+    }
+
+    @State private var overrideSaveFailed = false
+
+    private func saveAnswerOverride(for question: QuestionContent, text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        let downloaded = OfficialAnswerResolver.downloadedVariants(
+            for: question.stableID,
+            testVersion: question.testVersion,
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current
+        )?.joined(separator: ", ")
+        do {
+            try ManualAnswerOverrideStore.saveEdit(
+                in: modelContext,
+                stableID: question.stableID,
+                testVersion: question.testVersion,
+                answerText: trimmed,
+                downloadedText: downloaded
+            )
+            try modelContext.save()
+        } catch {
+            // Never insert when the uniqueness fetch failed: a duplicate row would make the
+            // stored answer nondeterministic (JD-B-004). Surface the failure instead of
+            // discarding it silently so the learner knows the answer was not stored
+            // (JD-A-001/B-003).
+            overrideSaveFailed = true
+        }
+    }
+
+    private func editOfficialAnswerButton(action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "pencil")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(palette.ink)
+                Text("officialAnswersEditTitle")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(palette.ink)
+                Spacer()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.bordered)
+        .tint(palette.primary)
+        .accessibilityLabel(String(localized: "officialAnswersEditTitle"))
     }
 
     private var missedQuestions: [QuestionContent] {
-        let bank = (try? QuestionBankLoader().load(version: version)) ?? []
-        let bankByID = Dictionary(uniqueKeysWithValues: bank.map { ($0.stableID, $0) })
+        // Resolved content flows into the targeted-review session too (spec T2).
+        let bankByID = Dictionary(uniqueKeysWithValues: resolvedBank.map { ($0.stableID, $0) })
         return state.answers
             .filter { !$0.isCorrect }
             .compactMap { bankByID[$0.questionStableID] }
@@ -254,7 +360,10 @@ struct MockTestSessionView: View {
     private func submit() {
         let response = answerText
         guard !response.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        guard let recorded = state.record(response) else {
+        // AnswerEvaluator grades against the effective content (resolved official answer);
+        // with no jurisdiction/data/override this is the original bank question unchanged.
+        let effective = state.currentQuestion.map { effectiveQuestion(for: $0) }
+        guard let recorded = state.record(response, evaluating: effective) else {
             selectedOptionIndexes = []
             answer = ""
             return
@@ -311,9 +420,12 @@ struct MockTestSessionView: View {
                 Image(systemName: showOfficialAnswer ? "chevron.down" : "chevron.right")
                     .font(.subheadline.bold())
                     .foregroundStyle(palette.ink)
-                Text(showOfficialAnswer ? "mocktestSessionHideOfficialAnswer" : "mocktestSessionShowOfficialAnswer")
-                     .font(.subheadline.weight(.medium))
-                     .foregroundStyle(palette.ink)
+                Text(
+                    showOfficialAnswer
+                        ? "mocktestSessionHideOfficialAnswer" : "mocktestSessionShowOfficialAnswer"
+                )
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(palette.ink)
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -333,8 +445,8 @@ struct MockTestSessionView: View {
                     .font(.subheadline.bold())
                     .foregroundStyle(palette.ink)
                 Text("mocktestSessionSkipQuestion")
-                     .font(.subheadline.weight(.medium))
-                     .foregroundStyle(palette.ink)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(palette.ink)
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)

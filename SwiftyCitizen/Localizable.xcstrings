@@ -217,6 +217,46 @@
         }
       }
     },
+    "configJurisdictionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State or territory"
+          }
+        }
+      }
+    },
+    "configJurisdictionNotSet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        }
+      }
+    },
+    "configJurisdictionNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used to fill in questions about your state's current officeholders, like your governor and U.S. senators. You can change this any time in Settings."
+          }
+        }
+      }
+    },
+    "configJurisdictionSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jurisdiction"
+          }
+        }
+      }
+    },
     "configMetricAsked" : {
       "localizations" : {
         "en" : {
@@ -3604,6 +3644,126 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speak answers out loud like the real officer interview."
+          }
+        }
+      }
+    },
+    "officialAnswersCancel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "officialAnswersSaveFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answer could not be saved. It will not be available the next time you open this question."
+          }
+        }
+      }
+    },
+    "officialAnswersSaveFailedOk" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "officialAnswersConflictKeepMine" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep mine"
+          }
+        }
+      }
+    },
+    "officialAnswersConflictMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New official answer data is available for \"%1$@\".\nYour saved answer: %2$@\nNew downloaded answer: %3$@\nKeep your saved answer, or overwrite it with the downloaded one?"
+          }
+        }
+      }
+    },
+    "officialAnswersConflictOverwrite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overwrite with downloaded"
+          }
+        }
+      }
+    },
+    "officialAnswersConflictTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update saved answer?"
+          }
+        }
+      }
+    },
+    "officialAnswersEditPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answer"
+          }
+        }
+      }
+    },
+    "officialAnswersEditPrompt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the answer the app should use for this question instead of the official placeholder."
+          }
+        }
+      }
+    },
+    "officialAnswersEditTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit official answer"
+          }
+        }
+      }
+    },
+    "officialAnswersEditVariantsNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepted official answers:"
+          }
+        }
+      }
+    },
+    "officialAnswersSave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
           }
         }
       }

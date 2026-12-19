@@ -69,6 +69,10 @@ Never let a pure domain file (which must stay `import Foundation` only) import S
 
 `App/DemoSeeder.swift` (`DemoSeeder.seedIfNeeded(in:)`) seeds a demo 2008 configuration that bypasses onboarding. It is wired at `SwiftyCitizenApp.swift` behind the `#if FILL_USER_DATA` compile flag, so it is inert in release builds and only activates when that flag is defined — the dev backdoor for reaching post-onboarding screens in UI tests. Do not remove it or change its compile-gating.
 
+### Dynamic official answers data
+
+`data/official-answers.json` is a curated runtime data file at the repo root, deliberately OUTSIDE the Xcode project (not bundled). The app fetches it from raw.githubusercontent.com with a local cache and falls back to the bank placeholder text when unavailable. `scripts/update-official-answers.py` + the weekly `.github/workflows/update-official-answers.yml` refresh it from public sources and open a review PR (never auto-merge). Prefer fixing the updater over hand-editing the JSON; any hand edit must carry a verified `verifiedAt`.
+
 ### Phase Transition Review
 
 - At the end of every phase, review the next planned phase before starting it.
@@ -80,10 +84,10 @@ Never let a pure domain file (which must stay `import Foundation` only) import S
 
 You can build, test, and run the project **without Xcode open** — `xcodebuild` and `simctl` run headlessly from the terminal, and `./run-simulator.sh` opens DeviceHub for you.
 
-Verified commands (Xcode 27, deployment target iOS 27.0, simulator iPhone 17e):
+Verified commands (Xcode 27, deployment target iOS 27.0, simulator iPhone 18 Pro):
 
-- Build: `xcodebuild build -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen -destination 'platform=iOS Simulator,id=9CC72DE8-ED58-4D07-B736-C9B4B6750139'`
-- Tests: `xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen -destination 'platform=iOS Simulator,id=9CC72DE8-ED58-4D07-B736-C9B4B6750139' -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests`
+- Build: `xcodebuild build -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen -destination 'platform=iOS Simulator,id=44F7002B-4EA7-486B-980E-6CCCA354438D'`
+- Tests: `xcodebuild test -project SwiftyCitizen.xcodeproj -scheme SwiftyCitizen -destination 'platform=iOS Simulator,id=44F7002B-4EA7-486B-980E-6CCCA354438D' -parallel-testing-enabled NO -only-testing:SwiftyCitizenTests`
 - Run on simulator: `./run-simulator.sh` — builds, installs and launches on a booted iPhone (else boots iPhone 17e), then opens DeviceHub. Note: Xcode 27 replaced the Simulator app with DeviceHub (`/Applications/Xcode.app/Contents/Applications/DeviceHub.app`); open it with `open -a DeviceHub`. `simctl` still drives the simulator runtime.
 
 The app uses `PBXFileSystemSynchronizedRootGroup`, so new `.swift` files under `SwiftyCitizen/` and `SwiftyCitizenTests/` are picked up automatically; do not edit `project.pbxproj` manually.
