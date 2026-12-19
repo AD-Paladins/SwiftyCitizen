@@ -1,0 +1,118 @@
+import Foundation
+import SwiftData
+import SwiftyCitizenCore
+
+/// A learner's manually edited official answer for one question (spec S2/S5/T3), keyed by
+/// (questionStableID, testVersion). Never part of the shared downloaded JSON.
+///
+/// `keptDownloadedText` records the downloaded value the user chose to keep their own answer
+/// against, so the same downloaded value never prompts twice (spec S6). When the downloaded
+/// value changes again, the conflict prompts once more.
+@Model
+final class ManualAnswerOverride {
+    var questionStableID: String
+    var testVersionRawValue: String
+    var answerText: String
+    var keptDownloadedText: String?
+
+    init(questionStableID: String, testVersion: USCISTestVersion, answerText: String) {
+        self.questionStableID = questionStableID
+        self.testVersionRawValue = testVersion.rawValue
+        self.answerText = answerText
+    }
+}
+
+/// The deterministic conflict rule between a stored manual override and newly downloaded data
+/// (spec S6): prompt only when the downloaded value differs from the stored answer and the
+/// user has not already chosen "keep mine" for that exact value.
+enum ManualAnswerOverridePolicy {
+    enum Choice {
+        case overwrite
+        case keepMine
+    }
+
+    struct Resolution {
+        let answerText: String
+        let keptDownloadedText: String?
+    }
+
+    static func needsPrompt(
+        overrideText: String,
+        keptDownloadedText: String?,
+        downloadedText: String?
+    ) -> Bool {
+        guard let downloaded = downloadedText?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !downloaded.isEmpty else {
+            return false
+        }
+        let mine = overrideText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if mine == downloaded {
+            return false
+        }
+        if keptDownloadedText?.trimmingCharacters(in: .whitespacesAndNewlines) == downloaded {
+            return false
+        }
+        return true
+    }
+
+    /// Applies the user's choice. Overwrite adopts the downloaded value (ending the conflict);
+    /// keep mine preserves the user's text and acknowledges the downloaded value so it does
+    /// not prompt again for the same value.
+    static func resolve(
+        overrideText: String,
+        keptDownloadedText: String?,
+        downloadedText: String?,
+        choice: Choice
+    ) -> Resolution {
+        switch choice {
+        case .overwrite:
+            return Resolution(
+                answerText: downloadedText ?? overrideText,
+                keptDownloadedText: nil
+            )
+        case .keepMine:
+            return Resolution(
+                answerText: overrideText,
+                keptDownloadedText: downloadedText
+            )
+        }
+    }
+}
+
+/// Single writer for the override store: every mutation goes through `upsert`, which keeps the
+/// (stableID, testVersion) key unique instead of duplicating rows.
+enum ManualAnswerOverrideStore {
+    static func upsert(
+        in context: ModelContext,
+        stableID: String,
+        testVersion: USCISTestVersion,
+        answerText: String
+    ) {
+        let rawValue = testVersion.rawValue
+        let descriptor = FetchDescriptor<ManualAnswerOverride>(
+            predicate: #Predicate { $0.questionStableID == stableID && $0.testVersionRawValue == rawValue }
+        )
+        if let existing = try? context.fetch(descriptor), let row = existing.first {
+            row.answerText = answerText
+            return
+        }
+        context.insert(ManualAnswerOverride(
+            questionStableID: stableID,
+            testVersion: testVersion,
+            answerText: answerText
+        ))
+    }
+
+    /// Key → text map in the format `OfficialAnswerResolver.apply(to:…overrides:)` expects.
+    static func snapshots(in context: ModelContext) -> [String: String] {
+        let rows = (try? context.fetch(FetchDescriptor<ManualAnswerOverride>())) ?? []
+        var result: [String: String] = [:]
+        for row in rows {
+            result[OfficialAnswerResolver.overrideKey(
+                stableID: row.questionStableID,
+                testVersionRawValue: row.testVersionRawValue
+            )] = row.answerText
+        }
+        return result
+    }
+}
