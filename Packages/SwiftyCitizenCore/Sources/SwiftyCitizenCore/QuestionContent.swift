@@ -155,6 +155,26 @@ public struct QuestionContentValidator {
 }
 
 extension QuestionContent {
+    /// Returns a copy of this question with `acceptedAnswerVariants` replaced, leaving every
+    /// other field unchanged. Used to build the effective question when dynamic official
+    /// answers (downloaded data or a manual override) resolve a placeholder variant.
+    public func withAcceptedAnswerVariants(_ variants: [String]) -> QuestionContent {
+        QuestionContent(
+            stableID: stableID,
+            testVersion: testVersion,
+            officialQuestion: officialQuestion,
+            acceptedAnswerVariants: variants,
+            answerCardinality: answerCardinality,
+            topic: topic,
+            sourceURL: sourceURL,
+            sourceRevision: sourceRevision,
+            verificationDate: verificationDate,
+            isJurisdictionDependent: isJurisdictionDependent,
+            isSixtyFiveTwentyQuestion: isSixtyFiveTwentyQuestion,
+            explanation: explanation
+        )
+    }
+
     /// Returns a copy of this question with `explanation` replaced, leaving every other
     /// field unchanged. Used to populate explanations from an external dataset after load.
     public func withExplanation(_ explanation: String?) -> QuestionContent {

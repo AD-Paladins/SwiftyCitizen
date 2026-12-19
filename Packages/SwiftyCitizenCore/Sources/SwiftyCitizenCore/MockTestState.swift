@@ -80,14 +80,23 @@ public struct MockTestState {
         return false
     }
 
-    public mutating func record(_ response: String, answeredAt: Date = .now) -> MockTestAnswer? {
+    /// Records a response for the current question. `evaluating` optionally supplies the
+    /// effective `QuestionContent` the answer is graded against (dynamic official answers:
+    /// resolved downloaded/override variants). When nil — the default — grading uses the
+    /// stored question unchanged, preserving the original behavior.
+    public mutating func record(
+        _ response: String,
+        evaluating effective: QuestionContent? = nil,
+        answeredAt: Date = .now
+    ) -> MockTestAnswer? {
         guard let question = currentQuestion, phase == .active else { return nil }
+        let evaluationTarget = effective ?? question
 
-        let matchType = AnswerEvaluator.matchType(response, against: question)
+        let matchType = AnswerEvaluator.matchType(response, against: evaluationTarget)
         let answer = MockTestAnswer(
             questionStableID: question.stableID,
             response: response,
-            isCorrect: AnswerEvaluator.evaluate(response, against: question),
+            isCorrect: AnswerEvaluator.evaluate(response, against: evaluationTarget),
             matchType: matchType,
             answeredAt: answeredAt
         )
