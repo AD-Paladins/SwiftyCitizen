@@ -87,6 +87,11 @@ flowchart TD
 
 `MockTestSessionView` holds `review: MockTestAnswer?`, which drives both the inline indicator and the "Next" button. Because advance is uniform, every verdict shows "Next" once recorded; when passing score is reached mid-session, `state.isComplete` becomes true and the "Next" button relabels to "See results".
 
+## Official answers and manual overrides
+
+- The evaluated bank is resolved before play: `MockTestSessionView` builds `resolvedBank` with `OfficialAnswerResolver.apply(to:jurisdictionCode:data:overrides:)`, so placeholder answers (`"Answers will vary. [...]"`) are replaced by jurisdiction answers from `OfficialAnswersService` (remote JSON → cache → nil; never fabricated) and by any manual override.
+- The learner can edit the official answer from the session via `OfficialAnswerEditSheet`; edits persist as `ManualAnswerOverride` rows through `ManualAnswerOverrideStore.saveEdit` (no override is stored when the typed text equals the downloaded value) and a failed save alerts the learner (`officialAnswersSaveFailed`).
+
 ## Gotchas
 
 - Mock-test attempts set `assessmentRawValue` to empty (`""`); `QuestionAttempt.assessment` decodes nil, so mock results never pollute the self-assessment "Got it" rate.
@@ -112,3 +117,4 @@ flowchart TD
 - [ ] Per-answer feedback indicator shows for all verdicts inline on the question card; every verdict waits for a "Next" tap (uniform manual advance).
 - [x] Wrong answers expose an expandable "Show official answer" disclosure that reveals the accepted variants before advancing.
 - [x] Mock test session shows a single linear progress bar at the top (no toggle); the segmented picker and nav-bar counter were removed, matching the flashcard session.
+- [x] Evaluated answers resolve placeholders by jurisdiction and honor manual overrides; a failed override save alerts the learner.

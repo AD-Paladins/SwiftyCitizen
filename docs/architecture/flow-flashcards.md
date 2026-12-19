@@ -59,6 +59,13 @@ flowchart TD
     D --> E[Home dashboard Today / Due next]
 ```
 
+## Official answers and manual overrides
+
+- Placeholder official answers (`"Answers will vary. [...]"`) are resolved at display time by `OfficialAnswerResolver.apply(to:jurisdictionCode:data:overrides:)`: jurisdiction answers from `OfficialAnswersService` (remote JSON → cache → nil; never fabricated), then the learner's manual override, then the placeholder.
+- The learner can edit the official answer from the reveal UI via `OfficialAnswerEditSheet`. The edit is stored as a `ManualAnswerOverride` keyed by (stableID, testVersion) through `ManualAnswerOverrideStore.saveEdit`; when the typed text equals the current downloaded value no override is stored, so the download shows through again.
+- A failed save surfaces an alert (`officialAnswersSaveFailed`) instead of being silently discarded.
+- When newly downloaded data differs from a previously kept override, `ContentView` presents an overwrite/keep-mine conflict (`officialAnswersConflictMessage` shows the question text and both answers); cancelling defers that conflict until the next launch (`OfficialAnswersConflictDeferral`).
+
 ## Gotchas
 
 - The relationship `StudySession.attempts` is an unordered to-many; resume and metrics never assume attempt order (tests use dictionary/set lookups, not indices).
@@ -82,3 +89,4 @@ flowchart TD
 - [x] Summary shows per-assessment counts, plus a "Weak topics" section and one next action (the low-accuracy queue) only when the session produced weak cards.
 - [ ] Dashboard Today/Due figures change after assessment.
 - [x] Missed-question review renders the learner's own wrong answer next to the official answer, color-coded by verdict.
+- [x] Placeholder official answers resolve by jurisdiction and can be manually overridden; a failed save alerts the learner.
