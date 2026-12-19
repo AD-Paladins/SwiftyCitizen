@@ -5,8 +5,8 @@
 //  Created by andres paladines on 9/10/26.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 
 struct ContentView: View {
@@ -53,7 +53,10 @@ struct ContentView: View {
             Button("officialAnswersCancel", role: .cancel) {}
         } message: {
             if let conflict = pendingConflict {
-                Text(String(format: String(localized: "officialAnswersConflictMessage"), conflict.promptID))
+                Text(
+                    String(
+                        format: String(localized: "officialAnswersConflictMessage"),
+                        conflict.promptID))
             }
         }
     }
@@ -77,12 +80,13 @@ struct ContentView: View {
         let jurisdictionCode = savedConfigurations.first?.jurisdictionCode
         for row in answerOverrides {
             guard let version = USCISTestVersion(rawValue: row.testVersionRawValue),
-                  let variants = OfficialAnswerResolver.downloadedVariants(
-                      for: row.questionStableID,
-                      testVersion: version,
-                      jurisdictionCode: jurisdictionCode,
-                      data: data
-                  ) else { continue }
+                let variants = OfficialAnswerResolver.downloadedVariants(
+                    for: row.questionStableID,
+                    testVersion: version,
+                    jurisdictionCode: jurisdictionCode,
+                    data: data
+                )
+            else { continue }
             let downloadedText = variants.joined(separator: ", ")
             if ManualAnswerOverridePolicy.needsPrompt(
                 overrideText: row.answerText,
@@ -113,7 +117,8 @@ struct ContentView: View {
     ContentView()
         .environment(ThemeManager())
         .environment(OfficialAnswersService())
-        .modelContainer(for: [SavedOnboardingConfiguration.self, ManualAnswerOverride.self], inMemory: true)
+        .modelContainer(
+            for: [SavedOnboardingConfiguration.self, ManualAnswerOverride.self], inMemory: true)
 }
 
 private struct WelcomeView: View {
@@ -134,10 +139,10 @@ private struct WelcomeView: View {
                 Text("welcomeTitle")
                     .font(.largeTitle.bold())
 
-                 Text("welcomeSubtitle")
+                Text("welcomeSubtitle")
                     .font(.title3)
 
-                 Text("welcomeDisclaimer")
+                Text("welcomeDisclaimer")
                     .foregroundStyle(palette.dimmed)
 
                 Spacer(minLength: 0)

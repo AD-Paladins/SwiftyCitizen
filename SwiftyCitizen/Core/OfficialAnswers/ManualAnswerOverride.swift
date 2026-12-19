@@ -42,7 +42,8 @@ enum ManualAnswerOverridePolicy {
         downloadedText: String?
     ) -> Bool {
         guard let downloaded = downloadedText?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !downloaded.isEmpty else {
+            !downloaded.isEmpty
+        else {
             return false
         }
         let mine = overrideText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -90,17 +91,20 @@ enum ManualAnswerOverrideStore {
     ) {
         let rawValue = testVersion.rawValue
         let descriptor = FetchDescriptor<ManualAnswerOverride>(
-            predicate: #Predicate { $0.questionStableID == stableID && $0.testVersionRawValue == rawValue }
+            predicate: #Predicate {
+                $0.questionStableID == stableID && $0.testVersionRawValue == rawValue
+            }
         )
         if let existing = try? context.fetch(descriptor), let row = existing.first {
             row.answerText = answerText
             return
         }
-        context.insert(ManualAnswerOverride(
-            questionStableID: stableID,
-            testVersion: testVersion,
-            answerText: answerText
-        ))
+        context.insert(
+            ManualAnswerOverride(
+                questionStableID: stableID,
+                testVersion: testVersion,
+                answerText: answerText
+            ))
     }
 
     /// Key → text map in the format `OfficialAnswerResolver.apply(to:…overrides:)` expects.
@@ -108,10 +112,11 @@ enum ManualAnswerOverrideStore {
         let rows = (try? context.fetch(FetchDescriptor<ManualAnswerOverride>())) ?? []
         var result: [String: String] = [:]
         for row in rows {
-            result[OfficialAnswerResolver.overrideKey(
-                stableID: row.questionStableID,
-                testVersionRawValue: row.testVersionRawValue
-            )] = row.answerText
+            result[
+                OfficialAnswerResolver.overrideKey(
+                    stableID: row.questionStableID,
+                    testVersionRawValue: row.testVersionRawValue
+                )] = row.answerText
         }
         return result
     }

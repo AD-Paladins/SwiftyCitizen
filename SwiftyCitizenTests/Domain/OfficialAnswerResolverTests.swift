@@ -9,6 +9,7 @@
 import Foundation
 import SwiftyCitizenCore
 import Testing
+
 @testable import SwiftyCitizen
 
 struct OfficialAnswerResolverTests {
@@ -159,15 +160,30 @@ struct OfficialAnswerResolverTests {
             question("2025-062", variants: ["Answers will vary. [Capital placeholder.]"]),
             question("2025-023", variants: ["Answers will vary. [Senator placeholder.]"]),
             question("2025-029", variants: ["Answers will vary. [Delegate placeholder.]"]),
-            question("2025-038", variants: ["Visit uscis.gov/citizenship/testupdates for the President."]),
+            question(
+                "2025-038", variants: ["Visit uscis.gov/citizenship/testupdates for the President."]
+            ),
         ]
         let resolved = resolvedByID(
-            OfficialAnswerResolver.apply(to: bank, jurisdictionCode: "DC", data: OfficialAnswersFixtures.sample())
+            OfficialAnswerResolver.apply(
+                to: bank, jurisdictionCode: "DC", data: OfficialAnswersFixtures.sample())
         )
-        #expect(resolved["2025-061"]?.acceptedAnswerVariants == ["Answers will vary. [Governor placeholder.]"])
-        #expect(resolved["2025-062"]?.acceptedAnswerVariants == ["Answers will vary. [Capital placeholder.]"])
-        #expect(resolved["2025-023"]?.acceptedAnswerVariants == ["Answers will vary. [Senator placeholder.]"])
-        #expect(resolved["2025-029"]?.acceptedAnswerVariants == ["Answers will vary. [Delegate placeholder.]"])
+        #expect(
+            resolved["2025-061"]?.acceptedAnswerVariants == [
+                "Answers will vary. [Governor placeholder.]"
+            ])
+        #expect(
+            resolved["2025-062"]?.acceptedAnswerVariants == [
+                "Answers will vary. [Capital placeholder.]"
+            ])
+        #expect(
+            resolved["2025-023"]?.acceptedAnswerVariants == [
+                "Answers will vary. [Senator placeholder.]"
+            ])
+        #expect(
+            resolved["2025-029"]?.acceptedAnswerVariants == [
+                "Answers will vary. [Delegate placeholder.]"
+            ])
         // National fields resolve for every jurisdiction.
         #expect(resolved["2025-038"]?.acceptedAnswerVariants == ["Jane Citizen"])
     }
@@ -216,7 +232,9 @@ struct OfficialAnswerResolverTests {
             data: nil,
             overrides: ["2025-061|2008": "Wrong Version Override"]
         )
-        #expect(resolved.first?.acceptedAnswerVariants == ["Answers will vary. [Governor placeholder.]"])
+        #expect(
+            resolved.first?.acceptedAnswerVariants == ["Answers will vary. [Governor placeholder.]"]
+        )
     }
 
     @Test func blankOverrideIsIgnored() {
@@ -227,7 +245,9 @@ struct OfficialAnswerResolverTests {
             data: nil,
             overrides: ["2025-061|2025": "   "]
         )
-        #expect(resolved.first?.acceptedAnswerVariants == ["Answers will vary. [Governor placeholder.]"])
+        #expect(
+            resolved.first?.acceptedAnswerVariants == ["Answers will vary. [Governor placeholder.]"]
+        )
     }
 
     // MARK: - Downloaded value lookup (used by the override-conflict prompt)
@@ -309,11 +329,14 @@ struct OfficialAnswerResolverTests {
         // Byte-identical bank: placeholder text, ordering, and every field preserved.
         #expect(resolved == bank)
         for question in resolved {
-            #expect(question.acceptedAnswerVariants.allSatisfy { variant in
-                let lower = variant.lowercased()
-                return lower.contains("answers will vary") || lower.contains("testupdates")
-            })
-            if case .selection = question.answerInputMode { Issue.record("expected text input mode") }
+            #expect(
+                question.acceptedAnswerVariants.allSatisfy { variant in
+                    let lower = variant.lowercased()
+                    return lower.contains("answers will vary") || lower.contains("testupdates")
+                })
+            if case .selection = question.answerInputMode {
+                Issue.record("expected text input mode")
+            }
         }
     }
 }

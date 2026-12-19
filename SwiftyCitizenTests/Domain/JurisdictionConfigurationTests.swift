@@ -10,6 +10,7 @@ import Foundation
 import SwiftData
 import SwiftyCitizenCore
 import Testing
+
 @testable import SwiftyCitizen
 
 struct JurisdictionConfigurationTests {
@@ -71,7 +72,8 @@ struct JurisdictionConfigurationTests {
             disclaimerAccepted: true,
             shuffleQuestions: false
         )
-        let payload = try JSONSerialization.jsonObject(with: JSONEncoder().encode(legacy)) as! [String: Any]
+        let payload =
+            try JSONSerialization.jsonObject(with: JSONEncoder().encode(legacy)) as! [String: Any]
         // Prove the key is genuinely optional: drop it, then re-decode.
         var stripped = payload
         stripped.removeValue(forKey: "jurisdictionCode")
@@ -155,7 +157,8 @@ struct JurisdictionConfigurationTests {
 
         let reopenConfig = ModelConfiguration("JurisdictionMigration", schema: schema, url: url)
         let reopenContainer = try ModelContainer(for: schema, configurations: [reopenConfig])
-        let stored = try ModelContext(reopenContainer).fetch(FetchDescriptor<SavedOnboardingConfiguration>())
+        let stored = try ModelContext(reopenContainer).fetch(
+            FetchDescriptor<SavedOnboardingConfiguration>())
         #expect(stored.count == 1)
         #expect(stored.first?.jurisdictionCode == "GU")
         #expect(stored.first?.configuration?.jurisdictionCode == "GU")

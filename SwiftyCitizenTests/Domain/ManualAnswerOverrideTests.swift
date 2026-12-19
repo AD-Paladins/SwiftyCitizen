@@ -9,6 +9,7 @@ import Foundation
 import SwiftData
 import SwiftyCitizenCore
 import Testing
+
 @testable import SwiftyCitizen
 
 struct ManualAnswerOverrideTests {
@@ -146,7 +147,8 @@ struct ManualAnswerOverrideTests {
 
         let stored = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
         #expect(stored.count == 2)
-        let byVersion = Dictionary(uniqueKeysWithValues: stored.map { ($0.testVersionRawValue, $0.answerText) })
+        let byVersion = Dictionary(
+            uniqueKeysWithValues: stored.map { ($0.testVersionRawValue, $0.answerText) })
         #expect(byVersion["2008"] == "Second")
         #expect(byVersion["65/20"] == "Third")
     }
@@ -156,7 +158,8 @@ struct ManualAnswerOverrideTests {
         let context = ModelContext(container)
 
         ManualAnswerOverrideStore.upsert(
-            in: context, stableID: "2025-061", testVersion: .twoThousandTwentyFive, answerText: "My Own"
+            in: context, stableID: "2025-061", testVersion: .twoThousandTwentyFive,
+            answerText: "My Own"
         )
         try context.save()
 

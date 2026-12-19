@@ -9,7 +9,8 @@ protocol OfficialAnswersTransport {
 struct URLSessionOfficialAnswersTransport: OfficialAnswersTransport {
     /// Curated snapshot at the repo root, outside the Xcode synchronized groups (spec S4).
     static let remoteURL = URL(
-        string: "https://raw.githubusercontent.com/AD-Paladins/SwiftyCitizen/main/data/official-answers.json"
+        string:
+            "https://raw.githubusercontent.com/AD-Paladins/SwiftyCitizen/main/data/official-answers.json"
     )!
 
     let url: URL

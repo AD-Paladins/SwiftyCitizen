@@ -37,7 +37,8 @@ final class SavedOnboardingConfiguration {
     }
 
     var configuration: OnboardingConfiguration? {
-        guard let selectedTestVersion = USCISTestVersion(rawValue: selectedTestVersionRawValue) else {
+        guard let selectedTestVersion = USCISTestVersion(rawValue: selectedTestVersionRawValue)
+        else {
             return nil
         }
 

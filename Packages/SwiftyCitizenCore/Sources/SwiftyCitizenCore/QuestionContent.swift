@@ -72,7 +72,8 @@ public enum QuestionContentValidationError: Equatable {
     case invalidAnswerCardinality(id: String)
     case invalidQuestionCount(expected: Int, actual: Int)
     case missingSourceMetadata(id: String, field: QuestionContentValidationField)
-    case questionAssignedToWrongBank(id: String, expected: USCISTestVersion, actual: USCISTestVersion)
+    case questionAssignedToWrongBank(
+        id: String, expected: USCISTestVersion, actual: USCISTestVersion)
 }
 
 public struct QuestionContentValidationFailure: Error, Equatable {
@@ -88,10 +89,11 @@ public struct QuestionContentValidator {
         var seenIDs = Set<String>()
 
         if questions.count != configuration.questionBankCount {
-            errors.append(.invalidQuestionCount(
-                expected: configuration.questionBankCount,
-                actual: questions.count
-            ))
+            errors.append(
+                .invalidQuestionCount(
+                    expected: configuration.questionBankCount,
+                    actual: questions.count
+                ))
         }
 
         for (index, question) in questions.enumerated() {
@@ -113,14 +115,17 @@ public struct QuestionContentValidator {
                 errors.append(.emptyTopic(id: id))
             }
 
-            if question.acceptedAnswerVariants.isEmpty || question.acceptedAnswerVariants.contains(where: {
-                $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            }) {
+            if question.acceptedAnswerVariants.isEmpty
+                || question.acceptedAnswerVariants.contains(where: {
+                    $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                })
+            {
                 errors.append(.emptyAcceptedAnswers(id: id))
             }
 
             switch question.answerCardinality {
-            case .exactly(let count) where count > 0 && count <= question.acceptedAnswerVariants.count:
+            case .exactly(let count)
+            where count > 0 && count <= question.acceptedAnswerVariants.count:
                 break
             default:
                 errors.append(.invalidAnswerCardinality(id: id))
@@ -139,11 +144,12 @@ public struct QuestionContentValidator {
             }
 
             if question.testVersion != configuration.version {
-                errors.append(.questionAssignedToWrongBank(
-                    id: id,
-                    expected: configuration.version,
-                    actual: question.testVersion
-                ))
+                errors.append(
+                    .questionAssignedToWrongBank(
+                        id: id,
+                        expected: configuration.version,
+                        actual: question.testVersion
+                    ))
             }
         }
 
@@ -218,7 +224,8 @@ extension QuestionContent {
     ) -> [String] {
         let ownVariants = Set(question.acceptedAnswerVariants)
         var candidates: [String] = []
-        for other in bank where other.topic == question.topic && other.stableID != question.stableID {
+        for other in bank where other.topic == question.topic && other.stableID != question.stableID
+        {
             for variant in other.acceptedAnswerVariants {
                 if variant.isEmpty || ownVariants.contains(variant) { continue }
                 let lower = variant.lowercased()
@@ -231,10 +238,10 @@ extension QuestionContent {
     }
 
     public static func shuffleSeed(for stableID: String) -> UInt64 {
-        var hash: UInt64 = 0xcbf29ce484222325
+        var hash: UInt64 = 0xcbf2_9ce4_8422_2325
         for byte in stableID.utf8 {
             hash ^= UInt64(byte)
-            hash = hash &* 0x85ebca6787bcb64c
+            hash = hash &* 0x85eb_ca67_87bc_b64c
         }
         return hash
     }
@@ -244,7 +251,7 @@ public struct SeededShuffle: RandomNumberGenerator {
     public var state: UInt64
 
     public init(seed: UInt64) {
-        self.state = seed == 0 ? 0x9e3779b97f4a7c15 : seed
+        self.state = seed == 0 ? 0x9e37_79b9_7f4a_7c15 : seed
     }
 
     public mutating func next() -> UInt64 {

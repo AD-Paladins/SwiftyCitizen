@@ -49,7 +49,9 @@ final class OfficialAnswersService {
     /// back to the cache (and finally to nil). Returns the snapshot the app should use now.
     @discardableResult
     func refresh() async -> OfficialAnswersData? {
-        if let remote = try? await fetchAndValidate(), remote.schemaVersion == OfficialAnswersData.supportedSchemaVersion {
+        if let remote = try? await fetchAndValidate(),
+            remote.schemaVersion == OfficialAnswersData.supportedSchemaVersion
+        {
             writeCache(remote)
             current = remote
             return remote

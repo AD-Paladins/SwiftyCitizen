@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 
 struct TestConfigurationView: View {
@@ -20,7 +20,8 @@ struct TestConfigurationView: View {
 
     init(configuration: OnboardingConfiguration? = nil) {
         _filingDate = State(initialValue: configuration?.filingDate ?? Date())
-        _isSixtyFiveTwentyEligible = State(initialValue: configuration?.isSixtyFiveTwentyEligible ?? false)
+        _isSixtyFiveTwentyEligible = State(
+            initialValue: configuration?.isSixtyFiveTwentyEligible ?? false)
         _disclaimerAccepted = State(initialValue: configuration?.disclaimerAccepted ?? false)
         _shuffleQuestions = State(initialValue: configuration?.shuffleQuestions ?? false)
         _dailyReviewGoal = State(initialValue: configuration?.dailyReviewGoal ?? 15)
@@ -42,7 +43,8 @@ struct TestConfigurationView: View {
     private var derivedVersion: USCISTestVersion {
         isSixtyFiveTwentyEligible
             ? .sixtyFiveTwenty
-            : (filingDate < OnboardingConfiguration.testVersionChangeDate ? .twoThousandEight : .twoThousandTwentyFive)
+            : (filingDate < OnboardingConfiguration.testVersionChangeDate
+                ? .twoThousandEight : .twoThousandTwentyFive)
     }
 
     /// Preset daily-goal options for the current bank. Linked to the version so the 20-question
@@ -91,7 +93,7 @@ struct TestConfigurationView: View {
                         .font(CivicText.bodyMD.font)
                         .foregroundStyle(palette.dimmed)
                 }
-                
+
                 ConfigCard(topPadding: Space.xs.value) {
                     HStack(alignment: .top, spacing: Space.md.value) {
                         VStack(alignment: .leading, spacing: Space.sm.value) {
@@ -104,12 +106,12 @@ struct TestConfigurationView: View {
                             .tint(palette.primary)
                             .foregroundStyle(palette.primary)
                             .font(CivicText.headlineSM.font)
-                            
+
                             Text("configFilingDateNote")
                                 .font(CivicText.bodySM.font)
                                 .foregroundStyle(palette.dimmed)
                                 .multilineTextAlignment(.leading)
-                            
+
                             Text("configTestVersionNote")
                                 .font(CivicText.bodySM.font)
                                 .foregroundStyle(palette.dimmed)
@@ -159,21 +161,21 @@ struct TestConfigurationView: View {
                     VStack(alignment: .leading, spacing: Space.sm.value) {
                         HStack(alignment: .top, spacing: Space.md.value) {
                             Text("configSixtyTwentyToggle")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .tint(palette.primary)
-                            .foregroundStyle(palette.primary)
-                            .font(CivicText.headlineSM.font)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .tint(palette.primary)
+                                .foregroundStyle(palette.primary)
+                                .font(CivicText.headlineSM.font)
 
                             Toggle("", isOn: $isSixtyFiveTwentyEligible)
                                 .frame(maxWidth: Space.twoXL.value * 2, alignment: .leading)
                                 .tint(palette.primary)
                         }
-                        
+
                         Text("configSixtyTwentyExemption")
                             .font(CivicText.bodySM.font)
                             .foregroundStyle(palette.dimmed)
                             .multilineTextAlignment(.leading)
-                        
+
                     }
                 }
 
@@ -187,10 +189,10 @@ struct TestConfigurationView: View {
                             .foregroundStyle(palette.dimmed)
                     }
                     .padding(.bottom, Space.xs.value)
-                    
+
                     ConfigurationSummaryView(configuration: configuration)
                 }
-                
+
                 ConfigCard {
                     VStack(alignment: .leading, spacing: Space.sm.value) {
                         Text("configDailyGoalTitle")
@@ -210,11 +212,15 @@ struct TestConfigurationView: View {
                                     Text("\(preset)")
                                         .font(CivicText.labelSM.font.weight(.semibold))
                                         .monospacedDigit()
-                                        .foregroundStyle(effectiveDailyGoal == preset ? palette.onSecondary : palette.ink)
+                                        .foregroundStyle(
+                                            effectiveDailyGoal == preset
+                                                ? palette.onSecondary : palette.ink
+                                        )
                                         .frame(maxWidth: .infinity)
                                         .padding(.vertical, 10)
                                         .background(
-                                            effectiveDailyGoal == preset ? palette.primary : palette.surfaceVariant,
+                                            effectiveDailyGoal == preset
+                                                ? palette.primary : palette.surfaceVariant,
                                             in: RoundedRectangle(cornerRadius: 12, style: .circular)
                                         )
                                 }
@@ -237,12 +243,12 @@ struct TestConfigurationView: View {
                                     .foregroundStyle(palette.primary)
                                     .font(CivicText.headlineSM.font)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                
+
                                 Toggle("", isOn: $shuffleQuestions)
                                     .frame(maxWidth: Space.twoXL.value * 2, alignment: .leading)
                                     .tint(palette.primary)
                             }
-                            
+
                             Text("configShuffleQuestionsNote")
                                 .font(CivicText.bodySM.font)
                                 .foregroundStyle(palette.dimmed)
@@ -250,7 +256,7 @@ struct TestConfigurationView: View {
                         }
                     }
                 }
-                
+
                 ConfigCard {
                     Toggle("configDisclaimerToggle", isOn: $disclaimerAccepted)
                         .tint(palette.primary)
@@ -261,8 +267,10 @@ struct TestConfigurationView: View {
                     .foregroundStyle(palette.dimmed)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                
-                SaveSection(isValid: configuration.isValid, validationMessage: validationMessage, save: saveConfiguration)
+
+                SaveSection(
+                    isValid: configuration.isValid, validationMessage: validationMessage,
+                    save: saveConfiguration)
             }
             .padding(Space.lg.value)
         }
@@ -293,9 +301,9 @@ struct ConfigCard<Content: View>: View {
     private var palette: AppPalette { themeManager.palette }
     let topPadding: CGFloat
     let bottomPadding: CGFloat
-    
+
     @ViewBuilder let content: Content
-    
+
     init(
         topPadding: CGFloat = Space.lg.value,
         bottomPadding: CGFloat = Space.lg.value,
@@ -340,13 +348,14 @@ struct SaveSection: View {
 
 #Preview {
     NavigationStack {
-        TestConfigurationView(configuration: OnboardingConfiguration(
-             filingDate: Date(),
-             selectedTestVersion: .twoThousandTwentyFive,
-             isSixtyFiveTwentyEligible: false,
-             disclaimerAccepted: true,
-             shuffleQuestions: false
-         ))
+        TestConfigurationView(
+            configuration: OnboardingConfiguration(
+                filingDate: Date(),
+                selectedTestVersion: .twoThousandTwentyFive,
+                isSixtyFiveTwentyEligible: false,
+                disclaimerAccepted: true,
+                shuffleQuestions: false
+            ))
     }
     .environment(ThemeManager())
 }

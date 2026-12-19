@@ -5,8 +5,8 @@
 //  Created by andres paladines on 9/10/26.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 
 @main
@@ -32,8 +32,8 @@ struct SwiftyCitizenApp: App {
         do {
             let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
             #if FILL_USER_DATA
-            let context = ModelContext(container)
-            try DemoSeeder.seedIfNeeded(in: context)
+                let context = ModelContext(container)
+                try DemoSeeder.seedIfNeeded(in: context)
             #endif
             return container
         } catch {
@@ -43,15 +43,15 @@ struct SwiftyCitizenApp: App {
 
     var body: some Scene {
         WindowGroup {
-           ContentView()
-                  .environment(themeManager)
-                  .environment(pendingNavigation)
-                  .environment(sessionCoordinator)
-                  .environment(officialAnswers)
-                  // Scaling semantic base font so inherited-font Text/Label/Button reflow with Dynamic Type.
-                  // (Was pinned to an absolute 16pt rounded size, which froze Dynamic Type for the whole subtree.)
-                  .environment(\.font, .body)
-                  .tint(themeManager.palette.primary)
+            ContentView()
+                .environment(themeManager)
+                .environment(pendingNavigation)
+                .environment(sessionCoordinator)
+                .environment(officialAnswers)
+                // Scaling semantic base font so inherited-font Text/Label/Button reflow with Dynamic Type.
+                // (Was pinned to an absolute 16pt rounded size, which froze Dynamic Type for the whole subtree.)
+                .environment(\.font, .body)
+                .tint(themeManager.palette.primary)
         }
         .modelContainer(sharedModelContainer)
     }

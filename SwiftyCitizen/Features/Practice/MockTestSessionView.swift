@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 
 struct MockTestSessionView: View {
@@ -29,33 +29,37 @@ struct MockTestSessionView: View {
         self.version = version
         self.bank = (try? QuestionBankLoader().load(version: version)) ?? []
         let testConfiguration = TestConfiguration.all.first { $0.version == version }!
-        _state = State(initialValue: MockTestState(
-            questions: selectQuestions(from: bank, maximum: testConfiguration.maximumQuestionsAsked, shuffleEnabled: configuration.shuffleQuestions),
-            maximumQuestionsAsked: testConfiguration.maximumQuestionsAsked,
-            passingScore: testConfiguration.passingScore
-        ))
+        _state = State(
+            initialValue: MockTestState(
+                questions: selectQuestions(
+                    from: bank, maximum: testConfiguration.maximumQuestionsAsked,
+                    shuffleEnabled: configuration.shuffleQuestions),
+                maximumQuestionsAsked: testConfiguration.maximumQuestionsAsked,
+                passingScore: testConfiguration.passingScore
+            ))
     }
 
     var body: some View {
         Group {
             if state.questions.isEmpty {
                 ScrollView {
-                   EmptyStateView(
-                         systemImage: "exclamationmark.triangle",
-                         title: "mocktestSessionContentUnavailable",
-                         message: "\(String(localized: "mocktestSessionContentUnavailableMessagePrefix"))\(version.displayName) \(String(localized: "mocktestSessionContentUnavailableMessageSuffixEmpty"))"
-                     )
+                    EmptyStateView(
+                        systemImage: "exclamationmark.triangle",
+                        title: "mocktestSessionContentUnavailable",
+                        message:
+                            "\(String(localized: "mocktestSessionContentUnavailableMessagePrefix"))\(version.displayName) \(String(localized: "mocktestSessionContentUnavailableMessageSuffixEmpty"))"
+                    )
                     .padding(24)
                 }
             } else if state.isComplete {
-                  MockTestResultView(
-                         configuration: configuration,
-                         state: state,
-                         session: session,
-                         missedQuestions: missedQuestions,
-                         userAnswers: missedAnswers,
-                         onFinish: { finishTest() }
-                     )
+                MockTestResultView(
+                    configuration: configuration,
+                    state: state,
+                    session: session,
+                    missedQuestions: missedQuestions,
+                    userAnswers: missedAnswers,
+                    onFinish: { finishTest() }
+                )
             } else {
                 ProgressView(value: progressFraction)
                     .progressViewStyle(.linear)
@@ -74,7 +78,9 @@ struct MockTestSessionView: View {
                         if let review = review {
                             VStack(alignment: .leading, spacing: 12) {
                                 SessionFeedbackIndicator(answer: review)
-                                if review.needsOfficialAnswerReveal, let question = state.currentQuestion {
+                                if review.needsOfficialAnswerReveal,
+                                    let question = state.currentQuestion
+                                {
                                     revealButton(question: question)
                                     if showOfficialAnswer {
                                         // Reveal shows the effective official answer (resolved
@@ -116,16 +122,20 @@ struct MockTestSessionView: View {
                 VStack(spacing: 0) {
                     Divider()
                     if review != nil {
-                    PrimaryActionButton(
-                             title: state.isComplete ? "mocktestSessionSeeResults" : "mocktestSessionNext",
-                             systemImage: state.isComplete ? "flag.checker" : "arrow.forward"
-                         ) {
-                             advance()
-                         }
-                     } else {
-                         PrimaryActionButton(title: "mocktestSessionRecordAnswer", systemImage: "checkmark.circle.fill") {
-                             submit()
-                         }
+                        PrimaryActionButton(
+                            title: state.isComplete
+                                ? "mocktestSessionSeeResults" : "mocktestSessionNext",
+                            systemImage: state.isComplete ? "flag.checker" : "arrow.forward"
+                        ) {
+                            advance()
+                        }
+                    } else {
+                        PrimaryActionButton(
+                            title: "mocktestSessionRecordAnswer",
+                            systemImage: "checkmark.circle.fill"
+                        ) {
+                            submit()
+                        }
                         .disabled(!isSubmitEnabled)
                         .opacity(isSubmitEnabled ? 1 : 0.5)
                     }
@@ -135,7 +145,7 @@ struct MockTestSessionView: View {
             }
         }
         .navigationBarBackButtonHidden(true)
-      .navigationTitle("mocktestSessionTitle")
+        .navigationTitle("mocktestSessionTitle")
         .navigationBarTitleDisplayMode(.inline)
         .background(palette.canvas.ignoresSafeArea())
         .onAppear {
@@ -153,15 +163,15 @@ struct MockTestSessionView: View {
             sessionCoordinator.setActive(false)
         }
         .confirmationDialog(
-             "mocktestSessionEndTestConfirm",
-             isPresented: $confirmsExit,
-             titleVisibility: .visible
-         ) {
-             Button("mocktestSessionEndTest", role: .destructive) {
-                 endMockTest()
-             }
-             Button("mocktestSessionKeepGoing", role: .cancel) {}
-         }
+            "mocktestSessionEndTestConfirm",
+            isPresented: $confirmsExit,
+            titleVisibility: .visible
+        ) {
+            Button("mocktestSessionEndTest", role: .destructive) {
+                endMockTest()
+            }
+            Button("mocktestSessionKeepGoing", role: .cancel) {}
+        }
         // Manual official-answer edit (spec T3/S2), offered next to the official-answer reveal.
         .sheet(item: $editingQuestion) { question in
             OfficialAnswerEditSheet(question: question) { text in
@@ -174,10 +184,11 @@ struct MockTestSessionView: View {
     private var overrideSnapshots: [String: String] {
         var result: [String: String] = [:]
         for row in answerOverrides {
-            result[OfficialAnswerResolver.overrideKey(
-                stableID: row.questionStableID,
-                testVersionRawValue: row.testVersionRawValue
-            )] = row.answerText
+            result[
+                OfficialAnswerResolver.overrideKey(
+                    stableID: row.questionStableID,
+                    testVersionRawValue: row.testVersionRawValue
+                )] = row.answerText
         }
         return result
     }
@@ -222,8 +233,8 @@ struct MockTestSessionView: View {
                     .font(.subheadline.bold())
                     .foregroundStyle(palette.ink)
                 Text("officialAnswersEditTitle")
-                     .font(.subheadline.weight(.medium))
-                     .foregroundStyle(palette.ink)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(palette.ink)
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -396,9 +407,12 @@ struct MockTestSessionView: View {
                 Image(systemName: showOfficialAnswer ? "chevron.down" : "chevron.right")
                     .font(.subheadline.bold())
                     .foregroundStyle(palette.ink)
-                Text(showOfficialAnswer ? "mocktestSessionHideOfficialAnswer" : "mocktestSessionShowOfficialAnswer")
-                     .font(.subheadline.weight(.medium))
-                     .foregroundStyle(palette.ink)
+                Text(
+                    showOfficialAnswer
+                        ? "mocktestSessionHideOfficialAnswer" : "mocktestSessionShowOfficialAnswer"
+                )
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(palette.ink)
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -418,8 +432,8 @@ struct MockTestSessionView: View {
                     .font(.subheadline.bold())
                     .foregroundStyle(palette.ink)
                 Text("mocktestSessionSkipQuestion")
-                     .font(.subheadline.weight(.medium))
-                     .foregroundStyle(palette.ink)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(palette.ink)
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)

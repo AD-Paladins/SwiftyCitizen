@@ -76,7 +76,8 @@ enum OfficialAnswerResolver {
         // snapshot knows about, nothing resolves and the bank stays exactly as published
         // (spec T2 fallback; national fields included).
         guard let code = jurisdictionCode,
-              let jurisdiction = data.jurisdictions[code] else { return nil }
+            let jurisdiction = data.jurisdictions[code]
+        else { return nil }
 
         switch field {
         case .president:
@@ -115,17 +116,19 @@ enum OfficialAnswerResolver {
                 testVersionRawValue: question.testVersion.rawValue
             )
             if let text = overrides[key]?.trimmingCharacters(in: .whitespacesAndNewlines),
-               !text.isEmpty {
+                !text.isEmpty
+            {
                 return question.withAcceptedAnswerVariants([text])
             }
 
             guard isPlaceholder(question.acceptedAnswerVariants),
-                  let resolved = downloadedVariants(
-                      for: question.stableID,
-                      testVersion: question.testVersion,
-                      jurisdictionCode: jurisdictionCode,
-                      data: data
-                  ) else {
+                let resolved = downloadedVariants(
+                    for: question.stableID,
+                    testVersion: question.testVersion,
+                    jurisdictionCode: jurisdictionCode,
+                    data: data
+                )
+            else {
                 return question
             }
             return question.withAcceptedAnswerVariants(resolved)
@@ -145,7 +148,8 @@ enum OfficialAnswerResolver {
     }
 
     private static func nonEmptyList(_ values: [String]) -> [String]? {
-        let trimmed = values
+        let trimmed =
+            values
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
         return trimmed.isEmpty ? nil : trimmed

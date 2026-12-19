@@ -7,6 +7,7 @@
 
 import Foundation
 import Testing
+
 @testable import SwiftyCitizen
 
 private struct StubTransportError: Error {}
@@ -27,37 +28,37 @@ private final class StubTransport: OfficialAnswersTransport {
 
 /// Schema-v1 sample payload (S5). Names are synthetic test fixtures, never real officeholders.
 private let sampleJSON = """
-{
-  "schemaVersion": 1,
-  "lastUpdated": "2026-01-15T12:00:00Z",
-  "national": {
-    "president": "Jane Citizen",
-    "vicePresident": "John Doe",
-    "speakerOfTheHouse": "Nancy Speaker",
-    "chiefJustice": "Earl Chief",
-    "presidentParty": "Test Party",
-    "verifiedAt": "2026-01-10T00:00:00Z"
-  },
-  "jurisdictions": {
-    "CA": {
-      "stateName": "California",
-      "capital": "Sacramento",
-      "governor": "Gavin Testson",
-      "senators": ["Alex Test senator", "Kami Test senator"],
-      "houseDelegate": "Adam Delegate",
-      "verifiedAt": "2026-01-10T00:00:00Z"
-    },
-    "DC": {
-      "stateName": "District of Columbia",
-      "capital": "",
-      "governor": "",
-      "senators": [],
-      "houseDelegate": null,
-      "verifiedAt": "2026-01-10T00:00:00Z"
+    {
+      "schemaVersion": 1,
+      "lastUpdated": "2026-01-15T12:00:00Z",
+      "national": {
+        "president": "Jane Citizen",
+        "vicePresident": "John Doe",
+        "speakerOfTheHouse": "Nancy Speaker",
+        "chiefJustice": "Earl Chief",
+        "presidentParty": "Test Party",
+        "verifiedAt": "2026-01-10T00:00:00Z"
+      },
+      "jurisdictions": {
+        "CA": {
+          "stateName": "California",
+          "capital": "Sacramento",
+          "governor": "Gavin Testson",
+          "senators": ["Alex Test senator", "Kami Test senator"],
+          "houseDelegate": "Adam Delegate",
+          "verifiedAt": "2026-01-10T00:00:00Z"
+        },
+        "DC": {
+          "stateName": "District of Columbia",
+          "capital": "",
+          "governor": "",
+          "senators": [],
+          "houseDelegate": null,
+          "verifiedAt": "2026-01-10T00:00:00Z"
+        }
+      }
     }
-  }
-}
-"""
+    """
 
 /// Shared snapshot builder for the resolver/override tests (same test target).
 enum OfficialAnswersFixtures {
@@ -107,7 +108,8 @@ struct OfficialAnswersServiceTests {
 
     private func makeCacheDirectory() -> URL {
         FileManager.default.temporaryDirectory
-            .appendingPathComponent("official-answers-tests-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent(
+                "official-answers-tests-\(UUID().uuidString)", isDirectory: true)
     }
 
     private func seedCache(with json: String = sampleJSON, in directory: URL) throws {
@@ -177,7 +179,8 @@ struct OfficialAnswersServiceTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         try seedCache(in: directory)
 
-        let badSchemaJSON = sampleJSON.replacingOccurrences(of: "\"schemaVersion\": 1", with: "\"schemaVersion\": 2")
+        let badSchemaJSON = sampleJSON.replacingOccurrences(
+            of: "\"schemaVersion\": 1", with: "\"schemaVersion\": 2")
         let transport = StubTransport(result: .success(Data(badSchemaJSON.utf8)))
         let service = OfficialAnswersService(transport: transport, cacheDirectoryURL: directory)
 
@@ -191,7 +194,8 @@ struct OfficialAnswersServiceTests {
     @Test func refreshReturnsNilForUnsupportedSchemaWithoutCache() async throws {
         let directory = makeCacheDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let badSchemaJSON = sampleJSON.replacingOccurrences(of: "\"schemaVersion\": 1", with: "\"schemaVersion\": 2")
+        let badSchemaJSON = sampleJSON.replacingOccurrences(
+            of: "\"schemaVersion\": 1", with: "\"schemaVersion\": 2")
         let transport = StubTransport(result: .success(Data(badSchemaJSON.utf8)))
         let service = OfficialAnswersService(transport: transport, cacheDirectoryURL: directory)
 
