@@ -3693,7 +3693,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New official answer data is available for question %@. Keep your saved answer, or overwrite it with the downloaded one?"
+            "value" : "New official answer data is available for \"%1$@\".\nYour saved answer: %2$@\nNew downloaded answer: %3$@\nKeep your saved answer, or overwrite it with the downloaded one?"
           }
         }
       }

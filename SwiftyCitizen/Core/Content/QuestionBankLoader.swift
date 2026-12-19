@@ -135,6 +135,18 @@ struct QuestionBankLoader {
         }
     }
 
+    /// Synchronous question lookup for the conflict dialog (JD-A-002/B-001): the official
+    /// question text so the UI can show what a manual override applies to instead of the raw
+    /// stableID. Returns nil when the bank cannot be loaded or the question is unknown.
+    static func officialQuestionText(
+        for stableID: String,
+        version: USCISTestVersion
+    ) -> String? {
+        let loader = QuestionBankLoader()
+        guard let questions = try? loader.load(version: version) else { return nil }
+        return questions.first { $0.stableID == stableID }?.officialQuestion
+    }
+
     private func resourceName(for version: USCISTestVersion) -> String {
         switch version {
         case .twoThousandEight: "uscis-2008"

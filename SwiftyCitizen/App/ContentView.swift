@@ -60,7 +60,9 @@ struct ContentView: View {
                 Text(
                     String(
                         format: String(localized: "officialAnswersConflictMessage"),
-                        conflict.promptID))
+                        conflict.questionText,
+                        conflict.row.answerText,
+                        conflict.downloadedText))
             }
         }
     }
@@ -70,6 +72,9 @@ struct ContentView: View {
     private struct OverrideConflict: Identifiable {
         let row: ManualAnswerOverride
         let downloadedText: String
+        /// The official question text (JD-A-002/B-001); falls back to the stableID when the
+        /// bank cannot be loaded.
+        let questionText: String
         var promptID: String { row.questionStableID }
         var id: String {
             OfficialAnswerResolver.overrideKey(
@@ -97,7 +102,14 @@ struct ContentView: View {
                 keptDownloadedText: row.keptDownloadedText,
                 downloadedText: downloadedText
             ) {
-                return OverrideConflict(row: row, downloadedText: downloadedText)
+                return OverrideConflict(
+                    row: row,
+                    downloadedText: downloadedText,
+                    questionText: QuestionBankLoader.officialQuestionText(
+                        for: row.questionStableID,
+                        version: version
+                    ) ?? row.questionStableID
+                )
             }
         }
         return nil
