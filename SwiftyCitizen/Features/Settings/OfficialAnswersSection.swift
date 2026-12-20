@@ -1,4 +1,6 @@
 import SwiftUI
+import SwiftData
+import SwiftyCitizenCore
 import SwiftyCitizenNetworking
 
 /// Settings section surfacing the official-answers sync state (official-answers-visibility,
@@ -6,6 +8,8 @@ import SwiftyCitizenNetworking
 /// refresh. Read-only with respect to the fallback chain — it never changes download
 /// semantics, it only displays them and triggers the same `refresh()` the launch uses.
 struct OfficialAnswersSection: View {
+    let configuration: OnboardingConfiguration
+
     @Environment(OfficialAnswersService.self) private var officialAnswers
     @Environment(ThemeManager.self) private var themeManager
     private var palette: AppPalette { themeManager.palette }
@@ -41,12 +45,20 @@ struct OfficialAnswersSection: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Button(action: refreshNow) {
-                    Text("officialAnswersUpdateNow")
-                        .font(CivicText.labelMD.font)
+                HStack(spacing: Space.md.value) {
+                    Button(action: refreshNow) {
+                        Text("officialAnswersUpdateNow")
+                            .font(CivicText.labelMD.font)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(isRefreshing)
+                    NavigationLink {
+                        ManualOverridesView(configuration: configuration)
+                    } label: {
+                        Text("officialAnswersOverridesTitle")
+                            .font(CivicText.labelMD.font)
+                    }
                 }
-                .buttonStyle(.bordered)
-                .disabled(isRefreshing)
             }
         }
     }
@@ -89,8 +101,19 @@ struct OfficialAnswersSection: View {
 
 #Preview {
     NavigationStack {
-        OfficialAnswersSection()
+        OfficialAnswersSection(
+            configuration: OnboardingConfiguration(
+                filingDate: Date(timeIntervalSince1970: 1_700_000_000),
+                selectedTestVersion: .twoThousandTwentyFive,
+                isSixtyFiveTwentyEligible: false,
+                disclaimerAccepted: true,
+                shuffleQuestions: false
+            )
+        )
     }
     .environment(ThemeManager())
     .environment(OfficialAnswersService())
+    .modelContainer(
+        for: [ManualAnswerOverride.self], inMemory: true
+    )
 }

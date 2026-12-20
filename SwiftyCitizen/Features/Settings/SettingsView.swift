@@ -44,7 +44,7 @@ struct SettingsView: View {
                 }
                 .padding(.bottom, Space.lg.value)
                 SettingsSectionTitle(icon: "newspaper", title: "officialAnswersSectionTitle")
-                OfficialAnswersSection()
+                OfficialAnswersSection(configuration: configuration)
                     .padding(.bottom, Space.lg.value)
                 SettingsSectionTitle(icon: "exclamationmark.triangle", title: "settingsDangerZone")
                 SettingsResetCard(onReset: { showResetConfirmation = true })

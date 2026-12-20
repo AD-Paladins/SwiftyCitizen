@@ -4,6 +4,26 @@
     "" : {
 
     },
+    "officialAnswersDeleteAction" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "officialAnswersEditAction" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
+        }
+      }
+    },
     "officialAnswersLastUpdated" : {
       "localizations" : {
         "en" : {
@@ -14,12 +34,72 @@
         }
       }
     },
+    "officialAnswersOverridesEmpty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No manageable official answers for this test version."
+          }
+        }
+      }
+    },
+    "officialAnswersOverridesIntro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These questions use official placeholder text. Edit one to store your own answer, or delete your edit to go back to the official one."
+          }
+        }
+      }
+    },
+    "officialAnswersOverridesTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your manual answers"
+          }
+        }
+      }
+    },
     "officialAnswersSectionTitle" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Official answers"
+          }
+        }
+      }
+    },
+    "officialAnswersSourceDownloaded" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded"
+          }
+        }
+      }
+    },
+    "officialAnswersSourceOverride" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answer"
+          }
+        }
+      }
+    },
+    "officialAnswersSourcePlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official placeholder"
           }
         }
       }

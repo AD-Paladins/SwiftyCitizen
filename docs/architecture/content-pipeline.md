@@ -69,6 +69,7 @@ Placeholder answers ("Answers will vary…", "Visit uscis.gov/citizenship/testup
 - `OfficialAnswerResolver`: maps the 17 stableIDs to snapshot fields and builds an effective `QuestionContent` via `withAcceptedAnswerVariants(_:)`; banks and `AnswerEvaluator` stay untouched. Resolution is jurisdiction-anchored — national fields also require a configured jurisdiction — so a nil jurisdiction reproduces exactly the current placeholder behavior.
 - `ManualAnswerOverride` (SwiftData, keyed by stableID + test version): manual edits win over downloaded data; on refresh, if a downloaded value differs from an existing override, the app offers overwrite vs keep-mine (spec S6).
 - Updater: `scripts/update-official-answers.py` + `.github/workflows/update-official-answers.yml` (weekly cron + manual dispatch) refresh the JSON from Congress/NGA/Wikipedia/USCIS sources and open a review PR; they never auto-merge.
+- Visibility (official-answers-visibility): the Settings "Official answers" section (`OfficialAnswersSection`) shows the snapshot status (source, `verifiedAt`, cached date) with an "Update now" refresh and links to `ManualOverridesView`, which lists the manageable questions of the configured test version with the effective answer source (override / downloaded / placeholder) computed by the pure `OverrideManagement.rows` model. Editing reuses `OfficialAnswerEditSheet`; deleting uses `ManualAnswerOverrideStore.delete`. Resolution and grading rules are unchanged.
 
 ## Checklist
 

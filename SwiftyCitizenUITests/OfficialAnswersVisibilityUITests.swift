@@ -33,4 +33,35 @@ final class OfficialAnswersVisibilityUITests: XCTestCase {
             "Update now button should be visible in the Official answers section"
         )
     }
+
+    func testManualOverridesScreenIsReachable() throws {
+        let app = XCUIApplication()
+        app.launch()
+        try AccessibilityAuditTests().completeOnboardingIfNeeded(app)
+
+        app.buttons["Settings"].tap()
+
+        // The entry may sit below the fold; scroll once if needed.
+        let entryButtons = app.buttons["Your manual answers"]
+        let entryTexts = app.staticTexts["Your manual answers"]
+        var entry: XCUIElement = entryButtons.exists ? entryButtons : entryTexts.firstMatch
+        if !entry.exists {
+            app.scrollViews.firstMatch.swipeUp()
+            entry = entryButtons.exists ? entryButtons : entryTexts.firstMatch
+        }
+        XCTAssertTrue(entry.exists, "Overrides entry should be visible in Settings")
+        entry.tap()
+
+        let title = app.navigationBars["Your manual answers"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5), "Manual overrides screen should open")
+
+        // The configured bank always yields manageable rows; at least one source label
+        // (override / downloaded / placeholder) must render.
+        let anySource = app.staticTexts.matching(
+            NSPredicate(
+                format: "label == 'Official placeholder' OR label == 'Your answer' OR label == 'Downloaded'"
+            )
+        ).firstMatch
+        XCTAssertTrue(anySource.waitForExistence(timeout: 5), "A source label should render")
+    }
 }
