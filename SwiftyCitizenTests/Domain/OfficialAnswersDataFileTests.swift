@@ -9,6 +9,7 @@
 
 import Foundation
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 import Testing
 
 @testable import SwiftyCitizen

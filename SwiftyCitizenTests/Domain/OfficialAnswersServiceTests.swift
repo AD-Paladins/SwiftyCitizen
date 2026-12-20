@@ -6,6 +6,7 @@
 //  Support, with the fallback chain remote → cache → nil. Transport is injected.
 
 import Foundation
+import SwiftyCitizenNetworking
 import Testing
 
 @testable import SwiftyCitizen
