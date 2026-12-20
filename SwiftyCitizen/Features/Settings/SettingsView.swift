@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
@@ -42,6 +43,9 @@ struct SettingsView: View {
                     }
                 }
                 .padding(.bottom, Space.lg.value)
+                SettingsSectionTitle(icon: "newspaper", title: "officialAnswersSectionTitle")
+                OfficialAnswersSection()
+                    .padding(.bottom, Space.lg.value)
                 SettingsSectionTitle(icon: "exclamationmark.triangle", title: "settingsDangerZone")
                 SettingsResetCard(onReset: { showResetConfirmation = true })
             }
@@ -107,5 +111,6 @@ struct SettingsResetCard: View {
         ))
     }
     .environment(ThemeManager())
+    .environment(OfficialAnswersService())
     .modelContainer(for: [SavedOnboardingConfiguration.self, QuestionAttempt.self], inMemory: true)
 }
