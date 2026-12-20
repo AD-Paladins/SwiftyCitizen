@@ -76,6 +76,11 @@ flowchart LR
     TestConfigurationView --> USJurisdictions
 ```
 
+`OfficialAnswersService`, `OfficialAnswersData`, `OfficialAnswersTransport` and
+`OfficialAnswerResolver` live in the local SPM package `Packages/SwiftyCitizenNetworking`
+(depends on `SwiftyCitizenCore` for `QuestionContent`/`USCISTestVersion`). `ManualAnswerOverride`
+(SwiftData) and `OfficialAnswerEditSheet` (SwiftUI) stay in the app.
+
 ### Pure domain internal
 
 ```mermaid
@@ -114,10 +119,10 @@ flowchart LR
 | `MockTestSetupView.swift` | SwiftUI | `ConfigurationSummaryView`, `MockTestSessionView`, `QuestionBankLoader` |
 | `MockTestState.swift` | Foundation | `QuestionContent`, `AnswerEvaluator` |
 | `USJurisdictions.swift` | Foundation | — |
-| `OfficialAnswersData.swift` | Foundation | — |
-| `OfficialAnswersTransport.swift` | Foundation | — |
-| `OfficialAnswersService.swift` | Foundation | `OfficialAnswersData`, `OfficialAnswersTransport` |
-| `OfficialAnswerResolver.swift` | Foundation | `QuestionContent`, `OfficialAnswersData` |
+| `Packages/SwiftyCitizenNetworking/…/OfficialAnswersData.swift` | Foundation | — |
+| `Packages/SwiftyCitizenNetworking/…/OfficialAnswersTransport.swift` | Foundation | — |
+| `Packages/SwiftyCitizenNetworking/…/OfficialAnswersService.swift` | Foundation, Observation | `OfficialAnswersData`, `OfficialAnswersTransport` |
+| `Packages/SwiftyCitizenNetworking/…/OfficialAnswerResolver.swift` | Foundation, SwiftyCitizenCore | `QuestionContent`, `OfficialAnswersData` |
 | `ManualAnswerOverride.swift` | Foundation, SwiftData | — |
 | `OfficialAnswerEditSheet.swift` | SwiftUI | `ManualAnswerOverride` |
 | `OnboardingConfiguration.swift` | Foundation | `TestConfiguration` |
