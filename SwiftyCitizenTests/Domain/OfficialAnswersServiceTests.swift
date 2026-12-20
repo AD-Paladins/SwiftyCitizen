@@ -163,6 +163,50 @@ struct OfficialAnswersServiceTests {
         #expect(service.current == data)
     }
 
+    @Test func fetchOutcomeIsNeverFetchedBeforeFirstRefresh() async throws {
+        let directory = makeCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let transport = StubTransport(result: .success(Data(sampleJSON.utf8)))
+        let service = OfficialAnswersService(transport: transport, cacheDirectoryURL: directory)
+
+        #expect(service.fetchOutcome == .neverFetched)
+    }
+
+    @Test func refreshSetsFreshOutcomeOnRemoteSuccess() async throws {
+        let directory = makeCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let transport = StubTransport(result: .success(Data(sampleJSON.utf8)))
+        let service = OfficialAnswersService(transport: transport, cacheDirectoryURL: directory)
+
+        _ = await service.refresh()
+
+        #expect(service.fetchOutcome == .fresh)
+    }
+
+    @Test func refreshSetsCacheOnlyOutcomeWhenFetchFailsWithCache() async throws {
+        let directory = makeCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try seedCache(in: directory)
+        let failing = StubTransport(result: .failure(StubTransportError()))
+        let service = OfficialAnswersService(transport: failing, cacheDirectoryURL: directory)
+
+        let data = await service.refresh()
+
+        #expect(service.fetchOutcome == .cacheOnly)
+        #expect(data != nil)
+    }
+
+    @Test func refreshSetsUnavailableOutcomeWhenFetchFailsWithoutCache() async throws {
+        let directory = makeCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let failing = StubTransport(result: .failure(StubTransportError()))
+        let service = OfficialAnswersService(transport: failing, cacheDirectoryURL: directory)
+
+        _ = await service.refresh()
+
+        #expect(service.fetchOutcome == .unavailable)
+    }
+
     @Test func refreshReturnsNilWhenFetchFailsAndNoCacheExists() async throws {
         let directory = makeCacheDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }

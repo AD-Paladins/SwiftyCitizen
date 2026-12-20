@@ -6,9 +6,25 @@ import Observation
 /// Fallback chain: remote → local cache → nil. A nil result means the UI keeps showing the
 /// official bank placeholder text; the service never fabricates answers. The cache lives in
 /// Application Support as raw JSON so it survives relaunches and offline launches.
+/// Result of the most recent `refresh()`, surfaced to the UI so it can show sync status
+/// (official-answers-visibility plan, S4). Additive: never changes the fallback chain.
+public enum OfficialAnswersFetchOutcome: Equatable, Sendable {
+    /// No `refresh()` has completed yet in this app session.
+    case neverFetched
+    /// The remote snapshot downloaded and validated successfully.
+    case fresh
+    /// The remote fetch failed; the cached snapshot is being served.
+    case cacheOnly
+    /// The remote fetch failed and no cache exists; the UI keeps placeholder text.
+    case unavailable
+}
+
 @Observable
 public final class OfficialAnswersService {
     public static let cacheFileName = "official-answers.json"
+
+    /// Result of the latest `refresh()`; `.neverFetched` until the first refresh completes.
+    public private(set) var fetchOutcome: OfficialAnswersFetchOutcome = .neverFetched
 
     /// Latest snapshot in memory: the most recent successful remote download, or the cached
     /// snapshot when the download failed. nil until a cache exists or the first fetch lands.
@@ -54,10 +70,12 @@ public final class OfficialAnswersService {
         {
             writeCache(remote)
             current = remote
+            fetchOutcome = .fresh
             return remote
         }
         let cached = cachedData()
         current = cached
+        fetchOutcome = cached == nil ? .unavailable : .cacheOnly
         return cached
     }
 
