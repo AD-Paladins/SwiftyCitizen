@@ -1,6 +1,7 @@
 import SwiftData
 import SwiftUI
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 
 struct MockTestSessionView: View {
     let configuration: OnboardingConfiguration

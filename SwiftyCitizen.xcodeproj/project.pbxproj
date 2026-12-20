@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		41ABF62F30CE5883005489F9 /* SwiftyCitizenCore in Frameworks */ = {isa = PBXBuildFile; productRef = 41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */; };
+		C0FF10010000000000000001 /* SwiftyCitizenNetworking in Frameworks */ = {isa = PBXBuildFile; productRef = C0FF10010000000000000003 /* SwiftyCitizenNetworking */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,6 +57,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				41ABF62F30CE5883005489F9 /* SwiftyCitizenCore in Frameworks */,
+				C0FF10010000000000000001 /* SwiftyCitizenNetworking in Frameworks */,
 			);
 		};
 		DD3E1E0630530ABB0088F895 /* Frameworks */ = {
@@ -110,6 +112,7 @@
 			name = SwiftyCitizen;
 			packageProductDependencies = (
 				41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */,
+				C0FF10010000000000000003 /* SwiftyCitizenNetworking */,
 			);
 			productName = SwiftyCitizen;
 			productReference = DD3E1DFA30530ABA0088F895 /* SwiftyCitizen.app */;
@@ -192,6 +195,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				41ABF62D30CE5883005489F9 /* XCLocalSwiftPackageReference "Packages/SwiftyCitizenCore" */,
+				C0FF10010000000000000002 /* XCLocalSwiftPackageReference "Packages/SwiftyCitizenNetworking" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DD3E1DFB30530ABA0088F895 /* Products */;
@@ -712,12 +716,20 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/SwiftyCitizenCore;
 		};
+		C0FF10010000000000000002 /* XCLocalSwiftPackageReference "Packages/SwiftyCitizenNetworking" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SwiftyCitizenNetworking;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		41ABF62E30CE5883005489F9 /* SwiftyCitizenCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SwiftyCitizenCore;
+		};
+		C0FF10010000000000000003 /* SwiftyCitizenNetworking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftyCitizenNetworking;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

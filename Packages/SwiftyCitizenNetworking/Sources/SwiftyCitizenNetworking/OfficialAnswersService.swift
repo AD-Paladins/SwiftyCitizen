@@ -7,17 +7,17 @@ import Observation
 /// official bank placeholder text; the service never fabricates answers. The cache lives in
 /// Application Support as raw JSON so it survives relaunches and offline launches.
 @Observable
-final class OfficialAnswersService {
-    static let cacheFileName = "official-answers.json"
+public final class OfficialAnswersService {
+    public static let cacheFileName = "official-answers.json"
 
     /// Latest snapshot in memory: the most recent successful remote download, or the cached
     /// snapshot when the download failed. nil until a cache exists or the first fetch lands.
-    private(set) var current: OfficialAnswersData?
+    public private(set) var current: OfficialAnswersData?
 
     private let transport: any OfficialAnswersTransport
     private let cacheDirectoryURL: URL?
 
-    init(
+    public init(
         transport: any OfficialAnswersTransport = URLSessionOfficialAnswersTransport(),
         cacheDirectoryURL: URL? = nil
     ) {
@@ -26,12 +26,12 @@ final class OfficialAnswersService {
         self.current = cachedData()
     }
 
-    var cacheURL: URL {
+    public var cacheURL: URL {
         (cacheDirectoryURL ?? Self.defaultCacheDirectory())
             .appendingPathComponent(Self.cacheFileName, isDirectory: false)
     }
 
-    static func defaultCacheDirectory() -> URL {
+    public static func defaultCacheDirectory() -> URL {
         // The directory is created on cache write; reading a missing directory just yields nil.
         FileManager.default.urls(
             for: .applicationSupportDirectory,
@@ -40,7 +40,7 @@ final class OfficialAnswersService {
     }
 
     /// Decoded cache snapshot, or nil when the cache is missing or corrupt.
-    func cachedData() -> OfficialAnswersData? {
+    public func cachedData() -> OfficialAnswersData? {
         guard let data = try? Data(contentsOf: cacheURL) else { return nil }
         return try? Self.decodeSnapshot(data)
     }
@@ -48,7 +48,7 @@ final class OfficialAnswersService {
     /// Downloads and validates the snapshot, caching it on success. On any failure it falls
     /// back to the cache (and finally to nil). Returns the snapshot the app should use now.
     @discardableResult
-    func refresh() async -> OfficialAnswersData? {
+    public func refresh() async -> OfficialAnswersData? {
         if let remote = try? await fetchAndValidate(),
             remote.schemaVersion == OfficialAnswersData.supportedSchemaVersion
         {
@@ -69,7 +69,7 @@ final class OfficialAnswersService {
     /// Decodes schema v1; throws `invalidJSON` for malformed payloads and `unsupportedSchema`
     /// for any version other than the one this build understands (the cache is never replaced
     /// by an unsupported payload).
-    static func decodeSnapshot(_ data: Data) throws -> OfficialAnswersData {
+    public static func decodeSnapshot(_ data: Data) throws -> OfficialAnswersData {
         let snapshot: OfficialAnswersData
         do {
             let decoder = JSONDecoder()

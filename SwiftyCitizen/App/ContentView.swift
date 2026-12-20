@@ -8,6 +8,7 @@
 import SwiftData
 import SwiftUI
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
