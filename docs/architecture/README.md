@@ -23,6 +23,13 @@ Library of implementation-oriented documents that explain *how the app works tod
 | `content-pipeline.md` | Bundled JSON banks, loader, validation, derived 65/20 set |
 | `dependencies.md` | File-level dependency map and layer rules |
 
+## Related libraries
+
+- `docs/manual/` — usage manuals (user guides + technical guides). Start with
+  `docs/manual/official-answers.md` for the official-answers feature set:
+  sync status, manual-override management, the `SwiftyCitizenNetworking`
+  package, and the CI package gate.
+
 ## How to keep this library honest
 
 - **Same work unit**: any task that changes behavior in a covered area must update the matching document in the same commit/slice the code lands in.
