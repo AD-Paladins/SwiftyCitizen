@@ -210,6 +210,74 @@ struct ManualAnswerOverrideTests {
         #expect(stored.count == 1)
     }
 
+    @Test func deleteRemovesTheExistingOverride() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        try ManualAnswerOverrideStore.upsert(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight,
+            answerText: "My Answer"
+        )
+        try context.save()
+
+        try ManualAnswerOverrideStore.delete(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight
+        )
+        try context.save()
+
+        let stored = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
+        #expect(stored.isEmpty)
+        #expect(ManualAnswerOverrideStore.snapshots(in: context)["2008-043|2008"] == nil)
+    }
+
+    @Test func deleteMissingKeyIsANoOp() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+
+        try ManualAnswerOverrideStore.delete(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight
+        )
+        try context.save()
+
+        let stored = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
+        #expect(stored.isEmpty)
+    }
+
+    @Test func deleteOnlyRemovesTheMatchingTestVersion() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        try ManualAnswerOverrideStore.upsert(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight,
+            answerText: "2008 Answer"
+        )
+        try ManualAnswerOverrideStore.upsert(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandTwentyFive,
+            answerText: "2025 Answer"
+        )
+        try context.save()
+
+        try ManualAnswerOverrideStore.delete(
+            in: context,
+            stableID: "2008-043",
+            testVersion: .twoThousandEight
+        )
+        try context.save()
+
+        let stored = try context.fetch(FetchDescriptor<ManualAnswerOverride>())
+        #expect(stored.count == 1)
+        #expect(stored.first?.testVersionRawValue == "2025")
+        #expect(stored.first?.answerText == "2025 Answer")
+    }
+
     @Test func overrideRoundTripsThroughTheStore() throws {
         let container = try makeContainer()
         let context = ModelContext(container)
