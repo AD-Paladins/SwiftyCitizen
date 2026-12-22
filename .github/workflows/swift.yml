@@ -105,3 +105,42 @@ jobs:
             -scheme 'SwiftyCitizenTest' \
             -destination "platform=iOS Simulator,id=${SIM_ID}" \
             -only-testing:SwiftyCitizenTests
+
+  package:
+    name: Package independence
+    # The local SPM packages must compile on their own: no Xcode project, no
+    # app target. This gates the package boundary the networking move
+    # established — SwiftyCitizenNetworking (plus its local dependency
+    # SwiftyCitizenCore) stays Foundation/Observation-only, so a regression
+    # that drags app code (SwiftUI/SwiftData/UIKit) into a package fails here
+    # even when the full-app build still succeeds.
+    #
+    # Built via xcodebuild for the packages' declared iOS platform, not
+    # `swift build`: the host (macOS) toolchain would compile for a macOS 12
+    # default target where Observation is unavailable (packages declare
+    # .iOS(.v17) only), so a plain host build is the wrong check. The generic
+    # iOS Simulator destination needs no booted simulator.
+    # Same pinned runner policy as `build`.
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Show Xcode version
+        run: xcode-select -p && xcodebuild -version
+
+      # Core first for clear failure attribution; Networking builds it
+      # transitively anyway, so this is a cheap early signal.
+      - name: Build SwiftyCitizenCore
+        working-directory: Packages/SwiftyCitizenCore
+        run: |
+          xcodebuild build \
+            -scheme 'SwiftyCitizenCore' \
+            -destination 'generic/platform=iOS Simulator'
+
+      - name: Build SwiftyCitizenNetworking
+        working-directory: Packages/SwiftyCitizenNetworking
+        run: |
+          xcodebuild build \
+            -scheme 'SwiftyCitizenNetworking' \
+            -destination 'generic/platform=iOS Simulator'
