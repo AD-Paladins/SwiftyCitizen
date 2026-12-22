@@ -59,7 +59,8 @@ final class OfficialAnswersVisibilityUITests: XCTestCase {
         // (override / downloaded / placeholder) must render.
         let anySource = app.staticTexts.matching(
             NSPredicate(
-                format: "label == 'Official placeholder' OR label == 'Your answer' OR label == 'Downloaded'"
+                format: "label == 'Official placeholder' OR label == 'Your answer'"
+                    + " OR label == 'Downloaded'"
             )
         ).firstMatch
         XCTAssertTrue(anySource.waitForExistence(timeout: 5), "A source label should render")

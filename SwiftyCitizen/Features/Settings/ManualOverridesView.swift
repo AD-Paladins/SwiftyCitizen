@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 import SwiftyCitizenNetworking
 

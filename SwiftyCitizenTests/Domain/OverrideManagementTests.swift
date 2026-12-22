@@ -16,7 +16,7 @@ import Testing
 struct OverrideManagementTests {
 
     private static let placeholderVariants = [
-        "Answers will vary. Visit uscis.gov/citizenship/testupdates for the official answer.",
+        "Answers will vary. Visit uscis.gov/citizenship/testupdates for the official answer."
     ]
 
     private func question(
@@ -43,7 +43,7 @@ struct OverrideManagementTests {
         let bank = [
             question("2025-038", Self.placeholderVariants),  // mapped, placeholder
             question("2025-001", Self.placeholderVariants),  // unmapped
-            question("2025-061", ["Gavin Testson"]),         // mapped, real answer
+            question("2025-061", ["Gavin Testson"]),  // mapped, real answer
         ]
 
         let rows = OverrideManagement.rows(
