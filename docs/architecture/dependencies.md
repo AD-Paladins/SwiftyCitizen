@@ -124,9 +124,12 @@ flowchart LR
 | `Packages/SwiftyCitizenNetworking/…/OfficialAnswersService.swift` | Foundation, Observation | `OfficialAnswersData`, `OfficialAnswersTransport` |
 | `Packages/SwiftyCitizenNetworking/…/OfficialAnswerResolver.swift` | Foundation, SwiftyCitizenCore | `QuestionContent`, `OfficialAnswersData` |
 | `ManualAnswerOverride.swift` | Foundation, SwiftData | — |
+| `ManualOverridesView.swift` | SwiftUI, SwiftData | `ManualAnswerOverride`, `OverrideManagement`, `OfficialAnswerEditSheet`, `OfficialAnswersService`, `QuestionBankLoader` |
 | `OfficialAnswerEditSheet.swift` | SwiftUI | `ManualAnswerOverride` |
+| `OfficialAnswersSection.swift` | SwiftUI | `OfficialAnswersService`, `ManualOverridesView`, `OnboardingConfiguration` |
 | `OnboardingConfiguration.swift` | Foundation | `TestConfiguration` |
 | `OnboardingConfigurationStore.swift` | Foundation, SwiftData | `OnboardingConfiguration` |
+| `OverrideManagement.swift` | Foundation, SwiftyCitizenCore, SwiftyCitizenNetworking | `QuestionContent`, `OfficialAnswersData`, `OfficialAnswerResolver` |
 | `PracticeView.swift` | SwiftUI, SwiftData | `MockTestSetupView`, `StudyEntryPointView` |
 | `ProgressTabView.swift` | SwiftUI | `OnboardingConfiguration`, `AppTab`, `ThemeManager`, `AppPalette`, `PendingNavigation`, `StudySession`, `StudyAttemptSnapshot`, `MockTestResult`, `LatestMockTestHero`, `ProgressAnalytics`, `StudyProgressMetrics`, `QuestionContent`, `QuestionBankLoader`, `EmptyStateView` |
 | `QuestionBankLoader.swift` | Foundation | `QuestionContent`, `QuestionContentValidator`, `TestConfiguration` |
@@ -135,7 +138,7 @@ flowchart LR
 | `SessionSummaryView.swift` | SwiftUI | `SelfAssessment`, `AppPalette` |
 | `SettingsReset.swift` | Foundation, SwiftData | `QuestionAttempt`, `ModelContext` |
 | `SettingsRow.swift` | SwiftUI | `ThemeManager`, `AppPalette`, `CivicText`, `Space` |
-| `SettingsView.swift` | SwiftUI, SwiftData | `OnboardingConfiguration`, `SavedOnboardingConfiguration`, `ThemeManager`, `resetSpacedRepetition`, section subviews (`ConfigPreferencesSection`, `StudySetSummarySection`, `AppearanceSection`), `SettingsSectionTitle`, `SettingsResetCard` |
+| `SettingsView.swift` | SwiftUI, SwiftData | `OnboardingConfiguration`, `SavedOnboardingConfiguration`, `ThemeManager`, `resetSpacedRepetition`, section subviews (`ConfigPreferencesSection`, `StudySetSummarySection`, `AppearanceSection`, `OfficialAnswersSection`), `SettingsSectionTitle`, `SettingsResetCard` |
 | `StudyDomain.swift` | Foundation | `FlashcardState`, `FlashcardAttemptRecord`, `QuestionContent`, `SelfAssessment` |
 | `StudyProgressMetrics.swift` | Foundation | `QuestionAttempt`, `TestConfiguration`, `SelfAssessment` |
 | `StudySession.swift` | Foundation, SwiftData | `StudyMode`, `SelfAssessment`, `FlashcardAttemptRecord` |

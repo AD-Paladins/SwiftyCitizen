@@ -160,6 +160,26 @@ enum ManualAnswerOverrideStore {
             ))
     }
 
+    /// Removes the override for (stableID, testVersion) so the downloaded answer (or the
+    /// official placeholder) shows through again. Deleting a key that does not exist is a
+    /// no-op. Throws only when the uniqueness fetch fails; callers surface the failure.
+    static func delete(
+        in context: ModelContext,
+        stableID: String,
+        testVersion: USCISTestVersion
+    ) throws {
+        let rawValue = testVersion.rawValue
+        let descriptor = FetchDescriptor<ManualAnswerOverride>(
+            predicate: #Predicate {
+                $0.questionStableID == stableID && $0.testVersionRawValue == rawValue
+            }
+        )
+        let existing = try context.fetch(descriptor)
+        for row in existing {
+            context.delete(row)
+        }
+    }
+
     /// Key → text map in the format `OfficialAnswerResolver.apply(to:…overrides:)` expects.
     static func snapshots(in context: ModelContext) -> [String: String] {
         let rows = (try? context.fetch(FetchDescriptor<ManualAnswerOverride>())) ?? []
