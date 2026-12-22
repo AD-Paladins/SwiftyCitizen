@@ -8,6 +8,7 @@
 import Foundation
 import SwiftData
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 import Testing
 
 @testable import SwiftyCitizen

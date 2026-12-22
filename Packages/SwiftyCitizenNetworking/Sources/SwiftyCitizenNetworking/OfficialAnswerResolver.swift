@@ -2,7 +2,7 @@ import Foundation
 import SwiftyCitizenCore
 
 /// A schema-v1 field a placeholder question can resolve from (spec S5/T2).
-enum OfficialAnswerField {
+public enum OfficialAnswerField {
     case president
     case vicePresident
     case speakerOfTheHouse
@@ -26,11 +26,11 @@ enum OfficialAnswerField {
 /// - A manual override for (stableID, testVersion) wins over downloaded data, but only while
 ///   the question still shows a placeholder; real bank content is never overridden.
 /// - With no jurisdiction and no override, the bank is returned unchanged (spec T2 fallback).
-enum OfficialAnswerResolver {
+public enum OfficialAnswerResolver {
     /// The 17 entries enumerated from the banks (spec S3). Note: 2008-039 ("How many justices
     /// are on the Supreme Court?") carries placeholder text but has no schema-v1 field and is
     /// not part of the spec's set, so it intentionally stays a placeholder.
-    static let fieldByStableID: [String: OfficialAnswerField] = [
+    public static let fieldByStableID: [String: OfficialAnswerField] = [
         "2008-020": .senators,
         "2025-023": .senators,
         "2008-023": .houseDelegate,
@@ -51,13 +51,13 @@ enum OfficialAnswerResolver {
     ]
 
     /// Storage key shared by the override store and resolution: "stableID|testVersionRawValue".
-    static func overrideKey(stableID: String, testVersionRawValue: String) -> String {
+    public static func overrideKey(stableID: String, testVersionRawValue: String) -> String {
         "\(stableID)|\(testVersionRawValue)"
     }
 
     /// True when the question still shows the official placeholder answer (same detection the
     /// `answerInputMode` logic uses).
-    static func isPlaceholder(_ variants: [String]) -> Bool {
+    public static func isPlaceholder(_ variants: [String]) -> Bool {
         variants.contains { variant in
             let lower = variant.lowercased()
             return lower.contains("answers will vary") || lower.contains("testupdates")
@@ -66,7 +66,7 @@ enum OfficialAnswerResolver {
 
     /// The variants a downloaded snapshot would contribute for one question, or nil when the
     /// question has no mapping, the snapshot/jurisdiction is missing, or the field is empty.
-    static func downloadedVariants(
+    public static func downloadedVariants(
         for stableID: String,
         testVersion: USCISTestVersion,
         jurisdictionCode: String?,
@@ -105,7 +105,7 @@ enum OfficialAnswerResolver {
 
     /// Builds the effective question list: manual overrides first, then downloaded resolution
     /// for placeholder questions. Returns the input unchanged when neither applies.
-    static func apply(
+    public static func apply(
         to questions: [QuestionContent],
         jurisdictionCode: String?,
         data: OfficialAnswersData?,
@@ -142,7 +142,7 @@ enum OfficialAnswerResolver {
 
     /// True when the UI may offer a manual override for this question: it is one of the 17
     /// mapped entries and still shows the official placeholder.
-    static func canOverrideAnswer(_ question: QuestionContent) -> Bool {
+    public static func canOverrideAnswer(_ question: QuestionContent) -> Bool {
         fieldByStableID[question.stableID] != nil && isPlaceholder(question.acceptedAnswerVariants)
     }
 

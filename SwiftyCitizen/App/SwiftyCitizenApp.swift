@@ -8,6 +8,7 @@
 import SwiftData
 import SwiftUI
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 
 @main
 struct SwiftyCitizenApp: App {

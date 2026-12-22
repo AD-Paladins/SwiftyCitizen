@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 
 /// A learner's manually edited official answer for one question (spec S2/S5/T3), keyed by
 /// (questionStableID, testVersion). Never part of the shared downloaded JSON.
