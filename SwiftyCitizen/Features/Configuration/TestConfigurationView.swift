@@ -268,6 +268,12 @@ struct TestConfigurationView: View {
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
+                Text("configDisclaimerDetails")
+                    .font(CivicText.bodySM.font)
+                    .foregroundStyle(palette.dimmed)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
                 SaveSection(
                     isValid: configuration.isValid, validationMessage: validationMessage,
                     save: saveConfiguration)
