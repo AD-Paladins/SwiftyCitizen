@@ -114,7 +114,8 @@ flowchart LR
 | `HomeDashboardView.swift` | SwiftUI, SwiftData | `StudyProgressMetrics`, `QuestionAttempt`, `ConfigurationSummaryView`, `AppTab` |
 | `LatestMockTestHero.swift` | SwiftUI | `MockTestResult`, `ThemeManager`, `AppPalette`, `CivicText`, `Space` |
 | `MainTabView.swift` | SwiftUI | `AppTab`, `HomeDashboardView`, `StudyView`, `PracticeView`, `ProgressTabView` |
-| `MockTestResultView.swift` | SwiftUI | `MockTestState`, `FlashcardSessionView`, `OnboardingConfiguration` |
+| `MockTestResultView.swift` | SwiftUI | `MockTestState`, `MockTestReviewRow`, `FlashcardSessionView`, `OnboardingConfiguration` |
+| `MockTestReview.swift` | Foundation | `MockTestState`, `QuestionContent` |
 | `MockTestSessionView.swift` | SwiftUI, SwiftData | `MockTestState`, `ExamEngine`, `QuestionBankLoader`, `StudySession`, `QuestionAttempt` |
 | `MockTestSetupView.swift` | SwiftUI | `ConfigurationSummaryView`, `MockTestSessionView`, `QuestionBankLoader` |
 | `MockTestState.swift` | Foundation | `QuestionContent`, `AnswerEvaluator` |

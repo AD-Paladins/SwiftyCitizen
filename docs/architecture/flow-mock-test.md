@@ -7,7 +7,9 @@ Oral-style simulation of the civics test using the selected version's official r
 1. Practice tab → Mock test → setup shows version, bank, max questions, passing score.
 2. Start → questions one at a time; answer (typed or selected) and record it.
 3. Early pass (score reached) or early fail (unreachable) or last question → result.
-4. Result shows score + disclaimer; missed questions link to targeted review.
+4. Result shows score, a question review list (every faced question with its verdict, and the
+correct answer for incorrect ones), the disclaimer; missed/skipped questions link to targeted
+review.
 
 ## Details
 
@@ -87,6 +89,17 @@ flowchart TD
 
 `MockTestSessionView` holds `review: MockTestAnswer?`, which drives both the inline indicator and the "Next" button. Because advance is uniform, every verdict shows "Next" once recorded; when passing score is reached mid-session, `state.isComplete` becomes true and the "Next" button relabels to "See results".
 
+## Question review (result view)
+
+After completion, `MockTestResultView` lists every question the learner **faced** — answered or
+skipped, in deck order; the unreached tail after an early pass/fail is excluded (`odd/tasks/mock-test-review-window-ios.md`, S1–S3).
+
+- **Builder**: `buildMockTestReviewRows(state:resolveCorrectAnswer:)` in `SwiftyCitizenCore` (`MockTestReview.swift`) — pure, Foundation-only, port of the Web semantics (`SwiftCitizen-Web packages/core/src/mock-test-review.ts`). Deck order IS answer order; a question answered AND then skipped keeps its answered row (skip is offered only after an incorrect review); skipped rows carry no user response; `correctAnswer` is present on incorrect rows only.
+- **Verdict source**: the recorded `MockTestAnswer.isCorrect` is authoritative (graded at record time against the effective question). The result view never re-grades via `AnswerEvaluator` (J3).
+- **Resolution**: `MockTestSessionView` builds the rows with `resolvedBank` content per `stableID` (same pattern as `missedQuestions`), falling back to stored variants — so incorrect rows show the resolved official-answer variants grading used (J4).
+- **Rendering**: lightweight `MockTestReviewRowCard` rows (NOT embedded `AnswerCard`, J2) after the skipped section, before the disclaimer: verdict seal for correct, comparison block (your answer vs official variants) for incorrect, `SessionFeedbackIndicator`-style mark. Marks are text labels, never color alone (S5). Selection-mode answers display `MockTestAnswer.response` verbatim (J5).
+- The existing result content is unchanged: badge, score, passing score, missed/skipped targeted-review links, disclaimer, Done (S4).
+
 ## Official answers and manual overrides
 
 - The evaluated bank is resolved before play: `MockTestSessionView` builds `resolvedBank` with `OfficialAnswerResolver.apply(to:jurisdictionCode:data:overrides:)`, so placeholder answers (`"Answers will vary. [...]"`) are replaced by jurisdiction answers from `OfficialAnswersService` (remote JSON → cache → nil; never fabricated) and by any manual override.
@@ -97,7 +110,9 @@ flowchart TD
 - Mock-test attempts set `assessmentRawValue` to empty (`""`); `QuestionAttempt.assessment` decodes nil, so mock results never pollute the self-assessment "Got it" rate.
 - The result view's `NavigationLink` reuses `FlashcardSessionView` in `.targetedReview` mode with the missed deck.
 - Only correct/incorrect counts persist; the typed string is kept in `answerText` for later re-review.
-- The missed-questions review currently passes only the `QuestionContent` deck, so the learner's own wrong answer is not shown next to the official one. Surfacing `answerText` (or the chosen options) alongside the official answer in the review is a planned enhancement.
+- The missed-questions review currently passes only the `QuestionContent` deck, so the learner's own wrong answer is not shown next to the official one. Surfacing `answerText` (or the chosen options) alongside the official answer in the review is a planned enhancement. (The result-view question review section now shows the response vs official variants inline, but the targeted-review flow itself is unchanged.)
+- The result view's skipped-questions *section* still reads the raw bank (`MockTestResultView.skippedQuestions`), while the new question review rows resolve through `resolvedBank`; skipped review rows show no correct answer anyway (S3 parity), so resolution only matters for incorrect rows (J4).
+- The Progress-tab "Mistakes" placeholder is deliberately NOT replaced by this feature — a global review window is a separate future slice (J6, `odd/backlog.md` B1).
 - Answer mode is Manual only (no auto/manual toggle exists). `MockTestSetupView` no longer shows a misleading "Mode: Manual" row; the "How you answer" section explains the typed/speak model directly. The "Start mock test" action renders as a floating primary button in a bottom `.safeAreaInset`, so it reads unambiguously as a button rather than a list row.
 - Answer input mode is content-driven: `QuestionContent.answerInputMode` returns `.selection` when a question has ≥2 fixed official variants (none containing "answers will vary"/"testupdates"), otherwise `.text`. The jurisdiction flag alone does not decide the mode, so a jurisdiction-flagged question with fixed answers (e.g. `2008-036`) still uses tiles.
 - Multi-select distractors are generated at runtime by `QuestionContent.distractorOptions(for:from:)` from other official variants in the same topic (capped at four, filtered to exclude own variants and "answers will vary"/"testupdates"), shuffled deterministically per question via a seeded shuffle. Distractors trace to official content only; scoring is unchanged — a selected distractor scores wrong through `AnswerEvaluator`.
@@ -118,3 +133,6 @@ flowchart TD
 - [x] Wrong answers expose an expandable "Show official answer" disclosure that reveals the accepted variants before advancing.
 - [x] Mock test session shows a single linear progress bar at the top (no toggle); the segmented picker and nav-bar counter were removed, matching the flashcard session.
 - [x] Evaluated answers resolve placeholders by jurisdiction and honor manual overrides; a failed override save alerts the learner.
+- [x] Result lists every faced question (answered or skipped) in deck order; the unreached tail after early pass/fail is excluded.
+- [x] Incorrect review rows show the learner's response and the resolved official-answer variants; correct/skipped rows carry no correct answer.
+- [x] Review verdicts come from the recorded answer, never re-graded at display time; marks render as text, not color alone.
