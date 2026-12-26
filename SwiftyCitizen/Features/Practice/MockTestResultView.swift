@@ -8,6 +8,9 @@ struct MockTestResultView: View {
     let session: StudySession?
     let missedQuestions: [QuestionContent]
     let userAnswers: [String: String]
+    /// Every faced question (answered or skipped) in deck order, built by
+    /// `buildMockTestReviewRows` in `MockTestSessionView`. Unreached tail excluded (S2).
+    let reviewRows: [MockTestReviewRow]
     let onFinish: () -> Void
 
     @Environment(ThemeManager.self) private var themeManager
@@ -85,6 +88,19 @@ struct MockTestResultView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
+                if !reviewRows.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("mocktestResultQuestionReview")
+                            .font(.headline)
+                            .foregroundStyle(palette.ink)
+
+                        ForEach(reviewRows) { row in
+                            MockTestReviewRowCard(row: row)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
               Text("mocktestResultDisclaimer")
                      .font(.footnote)
                      .foregroundStyle(palette.dimmed)
@@ -124,6 +140,136 @@ struct MockTestResultView: View {
     }
 }
 
+/// One row of the post-mock-test question review (odd/tasks/mock-test-review-window-ios.md).
+///
+/// Lightweight by design (J2): no AnswerCard, no SpeechManager, no explanation — the row reuses
+/// AnswerCard's visual language instead: verdict seal for correct, comparison block (your answer
+/// vs official variants) for incorrect, SessionFeedbackIndicator-style mark. Marks render as
+/// text labels, never color alone (S5). The verdict comes from the recorded answer (J3); the
+/// selection-mode response displays verbatim (J5).
+struct MockTestReviewRowCard: View {
+    let row: MockTestReviewRow
+
+    @Environment(ThemeManager.self) private var themeManager
+    private var palette: AppPalette { themeManager.palette }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(row.questionText)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(palette.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            mark
+
+            if case .incorrect = row.outcome {
+                comparisonBlock
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .cardStyle()
+        .accessibilityElement(children: .combine)
+    }
+
+    /// SessionFeedbackIndicator-style mark: icon (hidden from VoiceOver) + text label, so the
+    /// verdict is conveyed as text, not color alone (S5).
+    private var mark: some View {
+        let feedback = Self.feedback(for: row.outcome, palette: palette)
+        return HStack(alignment: .center, spacing: Space.sm.value) {
+            Image(systemName: feedback.image)
+                .font(.headline)
+                .foregroundStyle(feedback.tint)
+                .accessibilityHidden(true)
+            Text(feedback.label)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(palette.ink)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(feedback.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private static func feedback(
+        for outcome: MockTestReviewOutcome,
+        palette: AppPalette
+    ) -> (image: String, label: String, tint: Color) {
+        switch outcome {
+        case .correct:
+            return ("checkmark.seal.fill", String(localized: "mocktestResultCorrectLabel"), palette.success)
+        case .incorrect:
+            return ("xmark.circle.fill", String(localized: "mocktestResultIncorrectLabel"), palette.danger)
+        case .skipped:
+            return ("arrow.counterclockwise", String(localized: "mocktestResultSkippedLabel"), palette.warning)
+        }
+    }
+
+    /// AnswerCard.comparisonColumn pattern: learner response vs official variants, side by side.
+    /// Skipped rows never reach here (no user response, no correct answer — S2/S3).
+    private var comparisonBlock: some View {
+        HStack(alignment: .top, spacing: 12) {
+            answerBlock(
+                title: String(localized: "studyFlashcardYourAnswer"),
+                text: row.userResponse ?? "",
+                systemImage: "xmark.circle.fill",
+                color: palette.danger
+            )
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            officialVariantsBlock
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var officialVariantsBlock: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(CivicText.labelSM.font)
+                    .foregroundStyle(palette.primary)
+                    .accessibilityHidden(true)
+                Text("studyFlashcardOfficialAnswer")
+                    .font(CivicText.labelSM.font.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+            }
+
+            ForEach(row.correctAnswer ?? [], id: \.self) { variant in
+                HStack(alignment: .top, spacing: 8) {
+                    if (row.correctAnswer?.count ?? 0) > 1 {
+                        Image(systemName: "checkmark")
+                            .font(.footnote.bold())
+                            .foregroundStyle(palette.success)
+                            .accessibilityHidden(true)
+                    }
+                    Text(variant)
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(palette.ink)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    private func answerBlock(title: String, text: String, systemImage: String, color: Color)
+        -> some View
+    {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.footnote.bold())
+                    .foregroundStyle(color)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(palette.dimmed)
+            }
+            Text(text)
+                .font(.footnote)
+                .foregroundStyle(palette.ink)
+        }
+    }
+}
+
 #Preview {
     NavigationStack {
         MockTestResultView(
@@ -142,6 +288,29 @@ struct MockTestResultView: View {
              session: nil,
              missedQuestions: [],
              userAnswers: [:],
+             reviewRows: [
+                 MockTestReviewRow(
+                     stableID: "1",
+                     questionText: "What is the supreme law of the land?",
+                     outcome: .correct,
+                     userResponse: "the Constitution",
+                     correctAnswer: nil
+                 ),
+                 MockTestReviewRow(
+                     stableID: "2",
+                     questionText: "Who is the president of the United States?",
+                     outcome: .incorrect,
+                     userResponse: "wrong answer",
+                     correctAnswer: ["Donald Trump"]
+                 ),
+                 MockTestReviewRow(
+                     stableID: "3",
+                     questionText: "What year did World War II end?",
+                     outcome: .skipped,
+                     userResponse: nil,
+                     correctAnswer: nil
+                 ),
+             ],
              onFinish: {}
         )
     }

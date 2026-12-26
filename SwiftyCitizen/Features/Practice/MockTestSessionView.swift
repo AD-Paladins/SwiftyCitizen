@@ -59,6 +59,7 @@ struct MockTestSessionView: View {
                     session: session,
                     missedQuestions: missedQuestions,
                     userAnswers: missedAnswers,
+                    reviewRows: reviewRows,
                     onFinish: { finishTest() }
                 )
             } else {
@@ -274,6 +275,17 @@ struct MockTestSessionView: View {
             .reduce(into: [String: String]()) { acc, answer in
                 acc[answer.questionStableID] = answer.response
             }
+    }
+
+    /// Question review rows for the result view (odd/tasks/mock-test-review-window-ios.md).
+    /// Same resolution pattern as `missedQuestions`: `resolvedBank` content per stableID, with
+    /// the stored question as fallback. The verdict itself comes from the recorded answer —
+    /// the builder never re-grades (J3).
+    private var reviewRows: [MockTestReviewRow] {
+        let bankByID = Dictionary(uniqueKeysWithValues: resolvedBank.map { ($0.stableID, $0) })
+        return buildMockTestReviewRows(state: state) { question in
+            (bankByID[question.stableID] ?? question).acceptedAnswerVariants
+        }
     }
 
     private var currentQuestionMode: QuestionContent.AnswerInputMode {

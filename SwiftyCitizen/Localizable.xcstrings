@@ -1904,6 +1904,16 @@
         }
       }
     },
+    "mocktestResultQuestionReview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question review"
+          }
+        }
+      }
+    },
     "mocktestResultReviewInTargeted" : {
       "localizations" : {
         "en" : {
@@ -1964,6 +1974,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Omitida durante el examen"
+          }
+        }
+      }
+    },
+    "mocktestResultSkippedLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped"
           }
         }
       }
