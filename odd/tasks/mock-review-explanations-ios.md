@@ -19,12 +19,17 @@ explanations inside the post-mock-test review window (competitor-analysis F2).
 ## Tasks
 
 - T1 (S1): core row field + builder + unit test (`explanationSurfacesOnIncorrectRowsOnly`).
-  Commit: pending.
+  Commit: `7796eb6`.
 - T2 (S2): row-card `explanationBlock` + `mocktestReviewWhy` key in `Localizable.xcstrings`
-  (en only; es-419 pending like the voice keys). Commit: pending (same slice as T1).
+  (en only; es-419 pending like the voice keys). Commit: `7796eb6` (same slice as T1).
 
 ## Log
 
 - **L1** (2026-12-26, user): «haz lo que puedas» after the competitor analysis; F2 selected.
   Branch cut from `origin/main` at `18b9165` (post-#41 merge) so the review-window builder
   exists; local `main` untouched (stale + unpushed `891d722` housekeeping noted in backlog).
+- **L2** (2026-12-26): full suite green on `7796eb6`: 385 tests in 37 suites passed
+  (`/tmp/ios-suite-f2.log`); `scripts/lint-changed.sh` exit 0. Swift-compat note: the
+  row card's explanation block uses a single concrete expression (explicit `let` +
+  `return` + opacity/accessibilityHidden) because `if let`-without-else inside a
+  computed `var: some View` fails opaque-type inference in this toolchain.
