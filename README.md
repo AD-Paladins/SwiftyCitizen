@@ -2,14 +2,16 @@
 
 An offline-first iOS study app for the USCIS naturalization civics test, built with SwiftUI and SwiftData.
 
-SwiftyCitizen helps a learner study the official questions, practice answers aloud, and measure progress — without an account, a backend, or generative AI. It is a **study aid only**. It does not determine immigration eligibility, and it never presents generated content as an official USCIS question or answer.
+SwiftyCitizen helps a learner study the official questions, practice answers aloud, and measure progress — without an account, a backend, or generative AI. It is a **study aid only**: it is not affiliated with, endorsed by, or connected to U.S. Citizenship and Immigration Services (USCIS) or any government agency, and the software is provided "as is" with no responsibility accepted for how it is used, misused, or distributed (the in-app Study aid notice carries the full text). It does not determine immigration eligibility, and it never presents generated content as an official USCIS question or answer.
 
 ## Features
 
 - **Three selectable themes** (Civic Navy, Paper & Emerald, Study Calm) with semantic palette tokens and light/dark variants. Changing the theme in Settings re-renders the whole app live.
 - **Flashcards** — reveal the official answer, self-assess (Again / Hard / Got it), advance.
 - **Targeted review** — focus on due, unanswered, or weak questions computed from persisted attempt history; resume an interrupted session.
-- **Mock test** — simulate the official civics test with the selected version's rules: fixed bank size, passing score, and early pass/fail. Answers are typed and evaluated deterministically (speech is a later phase).
+- **Mock test** — simulate the official civics test with the selected version's rules: fixed bank size, passing score, and early pass/fail. Answers are typed or dictated (voice answer input via `SFSpeechRecognizer`), evaluated deterministically.
+- **Post-mock-test review window** — every faced question with the learner's response, the correct answer, and the question's bundled explanation (incorrect rows only).
+- **Study aid notice** — configuration gate with the unofficial-statement, no-USCIS-affiliation, and no-liability clauses (en + es-419).
 - **Progress dashboard** — today's review count, "Got it" rate, and remaining questions, computed from real data.
 - **Local persistence** — configuration, sessions, and attempts are stored on-device via SwiftData; everything survives a relaunch without a network connection.
 
@@ -17,7 +19,7 @@ SwiftyCitizen helps a learner study the official questions, practice answers alo
 
 The app is organized in layers so that scoring, selection, and content logic stay testable without SwiftUI or SwiftData:
 
-```
+```text
 content (bundled JSON)  →  pure domain (Foundation only)  →  persistence (SwiftData)  →  views (SwiftUI)
 ```
 
@@ -49,10 +51,10 @@ xcodebuild build -project SwiftyCitizen.xcodeproj \
   -scheme SwiftyCitizen \
   -destination 'platform=iOS Simulator,id=11E7E98A-D558-4E53-B211-CB4ACD1FBB38'
 
-# Test (46 tests across 4 suites)
+# Test (385 tests across 37 suites)
 xcodebuild test -project SwiftyCitizen.xcodeproj \
   -scheme SwiftyCitizen \
-  -destination 'platform=iOS Simulator,id=11E7E98A-D558-4E53-B211-CB4ACD1FBB38' \
+  -destination 'platform=iOS Simulator,id=44F7002B-4EA7-486B-980E-6CCCA354438D' \
   -parallel-testing-enabled NO \
   -only-testing:SwiftyCitizenTests
 ```
@@ -61,12 +63,15 @@ New `.swift` files under `SwiftyCitizen/` and `SwiftyCitizenTests/` are picked u
 
 ## Project layout
 
-```
-SwiftyCitizen/            App shell, views, theme, and pure domain types
+```text
+SwiftyCitizen/            App shell, views, theme (pure domain lives in the core package)
 SwiftyCitizen/Core/Content/QuestionBanks/   Bundled official question banks
-SwiftyCitizenTests/      Pure-logic unit tests (exam, study, targeted review, content)
+Packages/SwiftyCitizenCore/       Pure domain package (parity with the Web core)
+Packages/SwiftyCitizenNetworking/ Official-answers networking package
+SwiftyCitizenTests/      Domain unit tests (385 tests across 37 suites)
 docs/plan/               Product plan, design spec, screen inventory, USCIS rules
 docs/architecture/       Implementation docs: flows, persistence, content, dependencies
+odd/                     ODD feature documents and backlog
 ```
 
 ## Where to read next
@@ -78,7 +83,13 @@ docs/architecture/       Implementation docs: flows, persistence, content, depen
 
 ## Status
 
-The content foundation, onboarding, dashboard, flashcards, targeted review, mock test, settings, themes, and accessibility pass are implemented. The design spec's remaining items (final high-fidelity direction, formal Dynamic Type / VoiceOver review) are documented as pending. Planned next work includes showing the learner's own answer in missed-question review and supporting single-select / multi-select answers in addition to typed text.
+The content foundation, onboarding, dashboard, flashcards, targeted review, mock test with its post-test
+review window, voice answer dictation, official-answers sync with manual overrides, the study aid notice,
+settings, themes, and the accessibility pass are implemented and merged. The design spec's remaining items
+(formal Dynamic Type / VoiceOver device review) are documented as pending, together with es-419
+translations for the newest keys (`odd/backlog.md`). Market-driven candidates live in `odd/backlog.md`
+(F1 filing-date version advisor, F3 oral interview simulation, F4 languages, F5 answer-update checks,
+F6 per-question SEO pages).
 
 ## License / note
 
