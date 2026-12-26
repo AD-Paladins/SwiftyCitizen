@@ -32,3 +32,20 @@ Original gap (now closed for the mock-test result): the result view used to show
 - JD-A-002 WARNING (`.iso8601` vs date-only snapshot) fixed in T-slice; ledgers: `docs/audit/judgment-day-dynamic-answers-ledger.md`, `docs/audit/judgment-day-pr30-ledger.md`.
 - Accessibility device review (VoiceOver/Dynamic Type on real iPhone) deferred, lowest priority (`docs/plan/current-status.md:28`).
 - Mocked content: Civics Fact (`HomeDashboardView.swift:472`).
+
+## B5. Competitor-analysis follow-ups (SwiftCitizen-Web docs/research/competitor-analysis.md, 2026-12-26)
+
+- F1 version advisor: guide the test-version choice by N-400 filing date (2008 vs 2025,
+  cutoff 2025-10-20); the selector is a plain list today and a wrong pick silently trains
+  the wrong bank.
+- F3 oral interview simulation: voice-first sequential Q&A chaining TTS + dictation +
+  graders (market differentiator: Citizenry, approvedus, US Citizenship Test Coach,
+  Citizen Pro AI).
+- F4 languages: content is EN-only; competitors offer ES and up to 22-33 languages; 65/20
+  allows the test in the language of choice.
+- F5 answer-update check: banks are static JSON; no periodic check against USCIS "check for
+  test updates"; manual overrides only.
+- F6 per-question SEO pages: competitors own the long-tail with 128 per-question pages;
+  ours are app-shell only.
+- F2 parity: explanations in the mock-test review window (web PR #14; this repo's slice in
+  odd/tasks/mock-review-explanations-ios.md).

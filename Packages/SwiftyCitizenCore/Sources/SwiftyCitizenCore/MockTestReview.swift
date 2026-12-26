@@ -11,6 +11,10 @@ import Foundation
 // effective question: downloaded/override variants), otherwise the stored bank
 // variants. The builder is pure: no storage, no wall clock.
 //
+// F2 (odd/tasks/mock-review-explanations-ios.md, S1): incorrect rows also carry the
+// question's bank-attached explanation (question.explanation); correct and skipped
+// rows carry nil. Still pure — the bank loader attaches explanations at load time.
+//
 // Port of the Web semantics (SwiftCitizen-Web
 // packages/core/src/mock-test-review.ts); deck order IS answer order, so
 // filtering the deck to the faced questions preserves the order the learner
@@ -34,19 +38,24 @@ public struct MockTestReviewRow: Equatable, Identifiable {
     public let userResponse: String?
     /// The correct answer (accepted answer variants); nil on correct/skipped rows.
     public let correctAnswer: [String]?
+    /// F2 (S1): the question's bank-attached explanation; incorrect rows only,
+    /// nil when the question carries none.
+    public let explanation: String?
 
     public init(
         stableID: String,
         questionText: String,
         outcome: MockTestReviewOutcome,
         userResponse: String?,
-        correctAnswer: [String]?
+        correctAnswer: [String]?,
+        explanation: String? = nil
     ) {
         self.stableID = stableID
         self.questionText = questionText
         self.outcome = outcome
         self.userResponse = userResponse
         self.correctAnswer = correctAnswer
+        self.explanation = explanation
     }
 
     public var id: String { stableID }
@@ -90,7 +99,8 @@ public func buildMockTestReviewRows(
                     userResponse: answer.response,
                     correctAnswer: answer.isCorrect
                         ? nil
-                        : (resolveCorrectAnswer?(question) ?? question.acceptedAnswerVariants)
+                        : (resolveCorrectAnswer?(question) ?? question.acceptedAnswerVariants),
+                    explanation: answer.isCorrect ? nil : question.explanation
                 ))
         } else if skippedByID.contains(question.stableID) {
             rows.append(
@@ -99,7 +109,8 @@ public func buildMockTestReviewRows(
                     questionText: question.officialQuestion,
                     outcome: .skipped,
                     userResponse: nil,
-                    correctAnswer: nil
+                    correctAnswer: nil,
+                    explanation: nil
                 ))
         }
     }
