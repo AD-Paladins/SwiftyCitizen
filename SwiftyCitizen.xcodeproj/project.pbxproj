@@ -391,6 +391,7 @@
 				ENABLE_PREVIEWS = YES;
 				FILL_USER_DATA = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SwiftyCitizen uses the microphone only so you can dictate your practice answers instead of typing them. Audio is used for speech recognition and is never stored.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -424,6 +425,7 @@
 				ENABLE_PREVIEWS = YES;
 				FILL_USER_DATA = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SwiftyCitizen uses the microphone only so you can dictate your practice answers instead of typing them. Audio is used for speech recognition and is never stored.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -605,6 +607,7 @@
 				ENABLE_PREVIEWS = YES;
 				FILL_USER_DATA = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SwiftyCitizen uses the microphone only so you can dictate your practice answers instead of typing them. Audio is used for speech recognition and is never stored.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

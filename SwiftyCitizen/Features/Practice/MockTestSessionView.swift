@@ -24,6 +24,8 @@ struct MockTestSessionView: View {
     @State private var review: MockTestAnswer?
     @State private var showOfficialAnswer = false
     @State private var editingQuestion: QuestionContent? = nil
+    /// Voice answer dictation (odd/tasks/voice-answer-recognition-ios.md T1).
+    @StateObject private var dictation = SpeechRecognitionManager()
 
     init(configuration: OnboardingConfiguration, version: USCISTestVersion) {
         self.configuration = configuration
@@ -100,11 +102,8 @@ struct MockTestSessionView: View {
                                 }
                             }
                         } else if currentQuestionMode == .text {
-                            TextField("mocktestSessionTypeAnswer", text: $answer, axis: .vertical)
-                                .textFieldStyle(.roundedBorder)
-                                .lineLimit(3...6)
-                                .padding(20)
-                                .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+                            // S1/S2: text mode only — the selection (tile) branch has no mic.
+                            textAnswerInput
                         } else {
                             let options = currentTileOptions
                             VStack(spacing: 12) {
@@ -152,12 +151,19 @@ struct MockTestSessionView: View {
         .onAppear {
             beginSession()
             sessionCoordinator.setActive(true)
+            // S1: the final transcript appends to the answer; the field stays editable.
+            dictation.onFinalTranscript = { text in
+                answer = SpeechRecognitionManager.appendTranscript(
+                    current: answer, transcript: text)
+            }
         }
         // F4: when the tab-switch guard ends this session, dismiss it here.
         .onChange(of: sessionCoordinator.isActive) { _, active in
             if !active { endMockTest() }
         }
         .onDisappear {
+            // S3: never leave a dictation session running behind the view.
+            dictation.stop()
             if let session, session.endedAt == nil {
                 endMockTest()
             }
@@ -237,6 +243,48 @@ struct MockTestSessionView: View {
             // discarding it silently so the learner knows the answer was not stored
             // (JD-A-001/B-003).
             overrideSaveFailed = true
+        }
+    }
+
+    /// Text-mode answer field with the dictation mic, the live interim transcript
+    /// and the non-blocking failure note (S1, S2, S3).
+    @ViewBuilder
+    private var textAnswerInput: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if dictation.isAvailable {
+                HStack {
+                    Spacer()
+                    MicButton(isActive: dictation.isDictating) { dictation.toggle() }
+                }
+            }
+            TextField("mocktestSessionTypeAnswer", text: $answer, axis: .vertical)
+                .textFieldStyle(.roundedBorder)
+                .lineLimit(3...6)
+                .padding(20)
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+            dictationStatus
+        }
+    }
+
+    /// Live interim transcript prefixed for VoiceOver (S1).
+    private var dictationListeningText: String {
+        String(localized: "voiceDictationListeningPrefix") + dictation.interimTranscript
+    }
+
+    /// Live interim transcript plus the last non-blocking dictation note (S1, S3).
+    @ViewBuilder
+    private var dictationStatus: some View {
+        if !dictation.interimTranscript.isEmpty {
+            Text(dictationListeningText)
+                .font(.footnote)
+                .foregroundStyle(palette.dimmed)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        if let notice = dictation.notice {
+            Text(notice.message)
+                .font(.footnote)
+                .foregroundStyle(palette.warning)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -359,6 +407,8 @@ struct MockTestSessionView: View {
     }
 
     private func submit() {
+        // S3: the answer field (and its mic) is replaced by the review card.
+        dictation.stop()
         let response = answerText
         guard !response.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         // AnswerEvaluator grades against the effective content (resolved official answer);
@@ -392,6 +442,8 @@ struct MockTestSessionView: View {
     }
 
     private func advance() {
+        // S3: the next question starts with a clean field and no live session.
+        dictation.stop()
         review = nil
         state.advance()
         session?.currentIndex = state.currentIndex
@@ -400,6 +452,7 @@ struct MockTestSessionView: View {
     }
 
     private func skipQuestion() {
+        dictation.stop()
         let skipped = state.skip()
         // Mirror the skip into the persisted session so "defer to review" survives relaunch.
         if skipped, let question = state.currentQuestion, let session {

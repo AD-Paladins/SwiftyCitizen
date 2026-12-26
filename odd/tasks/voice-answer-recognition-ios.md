@@ -1,0 +1,43 @@
+# Voice answer recognition — iOS (dictation)
+
+iOS counterpart of the Web voice dictation feature (SwiftCitizen-Web odd/tasks/voice-answer-recognition-web.md). Same scope decisions D1-D7 apply; iOS-specific decisions below. Backlog: odd/backlog.md B2.
+
+## Scope (parity with Web D1-D7)
+
+Answer dictation only: study/flashcard draft answer + mock test text-mode answer. Oral Sim / Listening stay placeholders. Selection mode (tiles) excluded. Append-with-space insertion rule. Non-fatal errors. en-US default.
+
+## iOS decisions (parent, 2026-12-26)
+
+I1. Recognition engine: `SFSpeechRecognizer` (Speech framework) with on-device recognition when available (`supportsOnDeviceRecognition`), locale en-US; fall back to server-backed recognition when on-device is unsupported, per platform behavior.
+I2. New `SpeechRecognitionManager` (Features/Study, sibling of SpeechManager.swift) — separate class, NOT folded into SpeechManager (TTS stays untouched; audio-session categories differ). Testable via a small `SpeechRecognizing` protocol so unit tests use a fake, never the real recognizer.
+I3. Audio session: while dictating, switch AVAudioSession to `.playAndRecord` (mode `.default`, options `[.defaultToSpeaker, .allowBluetooth]`); restore `.playback/.spokenAudio/.duckOthers` (SpeechManager's category) when dictation ends. Non-fatal on failure.
+I4. Permission: request microphone permission on first dictation tap (`AVAudioApplication.requestRecordPermission` on iOS 17+, else `AVAudioSession.requestRecordPermission`); denied → non-blocking note, no crash.
+I5. Info.plist: project uses GENERATE_INFOPLIST_FILE=YES with INFOPLIST_KEY_* build settings (project.pbxproj:393+). Add `INFOPLIST_KEY_NSMicrophoneUsageDescription` (en copy: why the app needs the mic) to the app-target build settings. Editing project.pbxproj is authorized for THIS key only.
+I6. UI: MicButton-style control next to both text-answer TextFields: MockTestSessionView.swift:104 (mock test text mode) and FlashcardSessionView.swift:780 (draft answer). Accessible label switches idle/active; hidden/disabled when `SFSpeechRecognizer.isAvailable` is false.
+I7. Tests: Swift Testing unit tests for the manager with a fake recognizer (start/stop, interim vs final, append rule, error mapping, availability gating). UI tests stay out of CI (repo convention). Suite command per CI: xcodebuild test -scheme SwiftyCitizenTest -only-testing:SwiftyCitizenTests with -parallel-testing-enabled NO.
+
+## Specs
+
+S1: Mic button in both text-answer surfaces starts/stops dictation; final transcript appends to the field (space-separated when non-empty); field stays editable; interim text shows live.
+
+S2: When recognition is unavailable (SFSpeechRecognizer.isAvailable false), no mic button; existing flows and TTS unaffected.
+
+S3: en-US default; one session at a time; denied permission, no-speech, and engine errors surface a non-blocking note and never crash or block answering.
+
+S4: Microphone usage description present (I5); docs state on-device vs server recognition behavior and that nothing is stored.
+
+S5: Unit tests (RED first) with fake recognizer cover lifecycle, interim/final, append rule, error mapping, availability gating; full suite green; typecheck/build clean.
+
+## Tasks
+
+- T1 (S1,S2,S3,S4,I1-I6): SpeechRecognitionManager + SpeechRecognizing protocol + MicButton UI in both surfaces + Info.plist key. Route: worker (my4mzsng-7-e9d1). DONE. Commit: pending.
+- T2 (S5): unit tests (RED first) + full-suite verification. DONE — 17 tests (RED observed: cannot find types in scope), full suite 373/373 TEST SUCCEEDED, swift-format lint 0 warnings on touched lines, NSMicrophoneUsageDescription verified in the built Info.plist. Commit: pending.
+- T3 (S4): docs — docs/architecture/flow-voice-dictation.md (iOS section) written; dependencies.md rows for the new files; odd/backlog.md B2 reconciles at merge time (backlog lives on the review-window branch). Commit: pending.
+
+## Log
+
+L1 (user verbatim): "Una vez termines, continua con la parte de reconocimiento de voz web y luego en ios. El RDD solo puedes ejecutarlo tu mismo, no hay mas modelos disponibles."
+
+L3 (2026-12-26): Worker completed T1+T2 with 6 reported deviations, all accepted: .allowBluetoothHFP (spec's .allowBluetooth deprecated since iOS 8); no legacy permission branch (deployment target iOS 27.0); interim as preview line under the field instead of inside the binding (would fight editable @State); one documented installTap deprecation warning (iOS 27, no importable replacement, verified by probe compile); NSURLErrorDomain used in tests (NSURLError enum not visible under MemberImportVisibility); T3 docs left to parent. Parent verified independently: full suite green (see job log).
+
+L2 (2026-12-26): Exploration: SpeechManager.swift is TTS-only (AVSpeechSynthesizer, .playback/.spokenAudio/.duckOthers session); answer TextFields at MockTestSessionView.swift:104 and FlashcardSessionView.swift:780; Info.plist generated from INFOPLIST_KEY_* settings (no plist file, no mic key yet); tests Swift Testing in SwiftyCitizenTests; UI tests excluded from CI. Web decisions D1-D7 govern scope parity.
