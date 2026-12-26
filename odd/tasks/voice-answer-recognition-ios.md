@@ -43,3 +43,15 @@ L3 (2026-12-26): Worker completed T1+T2 with 6 reported deviations, all accepted
 L4 (2026-12-26): PR #41 review findings dispositioned: (1) SFSpeechDictationSession.stop() doc corrected — it cancels, it does not flush; flushing deliberately rejected because a late final transcript leaking into the next question is the exact defect the Web fix (a984773) removed. (2) T3's dependencies.md claim corrected (rows not applicable; table tracks core/networking files). (3) Follow-ups recorded, not fixed: stop() during a pending permission prompt is a no-op (dictation still starts when the grant returns — minor race, no data loss); interim Text lacks .accessibilityLiveRegion(.polite) for VoiceOver (spec requires visual-only live interim); isAvailable constructs an SFSpeechRecognizer per body evaluation (nit). Manual real-mic verification remains human-pending (simulator only).
 
 L2 (2026-12-26): Exploration: SpeechManager.swift is TTS-only (AVSpeechSynthesizer, .playback/.spokenAudio/.duckOthers session); answer TextFields at MockTestSessionView.swift:104 and FlashcardSessionView.swift:780; Info.plist generated from INFOPLIST_KEY_* settings (no plist file, no mic key yet); tests Swift Testing in SwiftyCitizenTests; UI tests excluded from CI. Web decisions D1-D7 govern scope parity.
+L5 (2026-12-26): es-419 translations added for the 8 en-only keys (7 voiceDictation* +
+mocktestReviewWhy), state "translated". Manual real-mic verification remains human-pending:
+no physical device is connected to the dev Mac (devicectl lists only the simulated iPhone 18
+Pro). Protocol for the human run: (1) happy path — practice → mock session → "Dictate answer"
+→ grant mic → interim line under the field with "Escuchando: " prefix → speak → final
+transcript lands in the field; stop mid-dictation and confirm no transcript leaks into the
+next question (stop() cancels, it does not flush). (2) Permission denied — mic off in
+Settings → tap dictate → non-blocking voiceDictationPermissionDenied note, no crash.
+(3) No speech — silence → voiceDictationNoSpeech, field unchanged. (4) Error paths —
+airplane mode mid-dictation → voiceDictationErrorNetwork. (5) Device language es-419 → all
+8 strings render in Spanish. (6) VoiceOver pass: interim line is visual-only by spec; note
+observed behavior (known follow-up: no .accessibilityLiveRegion on interim).

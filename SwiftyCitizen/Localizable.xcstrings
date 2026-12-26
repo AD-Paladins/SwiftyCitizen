@@ -4295,6 +4295,12 @@
             "state" : "translated",
             "value" : "Why"
           }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por qué"
+          }
         }
       }
     },
@@ -4304,6 +4310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dictation failed — please try again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dictado falló — inténtalo de nuevo."
           }
         }
       }
@@ -4315,6 +4327,12 @@
             "state" : "translated",
             "value" : "Network problem during dictation — check your connection."
           }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problema de red durante el dictado — revisa tu conexión."
+          }
         }
       }
     },
@@ -4324,6 +4342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listening: "
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchando: "
           }
         }
       }
@@ -4335,6 +4359,12 @@
             "state" : "translated",
             "value" : "Didn’t catch that — try speaking again."
           }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No te escuché bien — intenta hablar de nuevo."
+          }
         }
       }
     },
@@ -4344,6 +4374,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Microphone access is off. Allow microphone access in Settings to dictate your answer."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El acceso al micrófono está desactivado. Permite el acceso al micrófono en Ajustes para dictar tu respuesta."
           }
         }
       }
@@ -4355,6 +4391,12 @@
             "state" : "translated",
             "value" : "Dictate answer"
           }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictar respuesta"
+          }
         }
       }
     },
@@ -4364,6 +4406,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop dictation"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener dictado"
           }
         }
       }
