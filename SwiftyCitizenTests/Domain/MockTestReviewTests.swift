@@ -16,7 +16,8 @@ struct MockTestReviewTests {
 
     private func makeQuestion(
         id: String,
-        variants: [String] = ["the Constitution"]
+        variants: [String] = ["the Constitution"],
+        explanation: String? = nil
     ) -> QuestionContent {
         QuestionContent(
             stableID: id,
@@ -29,8 +30,30 @@ struct MockTestReviewTests {
             sourceRevision: "2025-09-10",
             verificationDate: Date(timeIntervalSince1970: 0),
             isJurisdictionDependent: false,
-            isSixtyFiveTwentyQuestion: false
+            isSixtyFiveTwentyQuestion: false,
+            explanation: explanation
         )
+    }
+
+    @Test
+    func explanationSurfacesOnIncorrectRowsOnly() {
+        var state = makeState(questions: [
+            makeQuestion(id: "q1", explanation: "The supreme law of the land is the Constitution."),
+            makeQuestion(id: "q2"),
+            makeQuestion(id: "q3"),
+        ])
+        state.record("wrong answer")
+        state.advance()
+        state.record("the Constitution")
+        state.advance()
+        _ = state.skip()
+
+        let rows = buildMockTestReviewRows(state: state)
+
+        #expect(rows.count == 3)
+        #expect(rows[0].explanation == "The supreme law of the land is the Constitution.")
+        #expect(rows[1].explanation == nil)
+        #expect(rows[2].explanation == nil)
     }
 
     private func makeState(

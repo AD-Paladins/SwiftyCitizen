@@ -176,6 +176,7 @@ struct MockTestReviewRowCard: View {
 
             if case .incorrect = row.outcome {
                 comparisonBlock
+                explanationBlock
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -269,6 +270,30 @@ struct MockTestReviewRowCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+    }
+
+    /// F2 (odd/tasks/mock-review-explanations-ios.md, S2): the question's bank-attached
+    /// explanation under the official variants, on incorrect rows only; plain text,
+    /// never color alone; hidden entirely when the question carries none.
+    private var explanationBlock: some View {
+        let hasExplanation = row.explanation?.isEmpty == false
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Image(systemName: "book.closed")
+                    .font(CivicText.labelSM.font)
+                    .foregroundStyle(palette.dimmed)
+                    .accessibilityHidden(true)
+                Text(String(localized: "mocktestReviewWhy"))
+                    .font(CivicText.labelSM.font.weight(.semibold))
+                    .foregroundStyle(palette.dimmed)
+            }
+            Text(row.explanation ?? "")
+                .font(.footnote)
+                .foregroundStyle(palette.ink)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .opacity(hasExplanation ? 1 : 0)
+        .accessibilityHidden(!hasExplanation)
     }
 
     private func answerBlock(title: String, text: String, systemImage: String, color: Color)
