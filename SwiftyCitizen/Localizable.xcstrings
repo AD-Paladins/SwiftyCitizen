@@ -538,13 +538,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SwiftyCitizen is an independent study aid: it is not affiliated with, endorsed by, or connected to U.S. Citizenship and Immigration Services (USCIS) or any government agency. The software is provided \"as is\", without warranties of any kind, and the authors accept no responsibility for how it is used, misused, or distributed. Nothing in this app is legal or immigration advice, and no practice score promises that you will pass the real test."
+            "value" : "SwiftyCitizen is an independent study aid: it is not affiliated with, endorsed by, or connected to U.S. Citizenship and Immigration Services (USCIS) or any government agency. The software is provided \"as is\", without warranties of any kind, and the authors accept no responsibility for how it is used, misused, or distributed. Nothing in this app is legal or immigration advice, and no practice score promises that you will pass the real test. The question banks are compiled from official USCIS materials, which remain the property of the U.S. government; questions and answers may change or become outdated, so verify against USCIS for the official test content."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SwiftyCitizen es un material de estudio independiente: no está afiliado, endosado ni conectado con U.S. Citizenship and Immigration Services (USCIS) ni con ninguna agencia gubernamental. El software se entrega \"tal cual\", sin garantías de ningún tipo, y los autores no aceptan responsabilidad sobre el uso, mal uso o distribución que se haga de él. Nada en esta app es asesoría legal ni migratoria, y ningún puntaje de práctica promete aprobar la prueba real."
+            "value" : "SwiftyCitizen es un material de estudio independiente: no está afiliado, endosado ni conectado con U.S. Citizenship and Immigration Services (USCIS) ni con ninguna agencia gubernamental. El software se entrega \"tal cual\", sin garantías de ningún tipo, y los autores no aceptan responsabilidad sobre el uso, mal uso o distribución que se haga de él. Nada en esta app es asesoría legal ni migratoria, y ningún puntaje de práctica promete aprobar la prueba real. Los bancos de preguntas están compilados a partir de materiales oficiales de USCIS, que siguen siendo propiedad del gobierno de los Estados Unidos; las preguntas y respuestas pueden cambiar o quedar desactualizadas, así que verifícalas contra USCIS para el contenido oficial de la prueba."
           }
         }
       }
