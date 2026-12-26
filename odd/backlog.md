@@ -2,7 +2,7 @@
 
 Recorded 2026-12-26 from a read-only inventory. Feature docs in `odd/tasks/` are done/closed except the leftovers listed here; this file tracks what remains and what is next.
 
-## B1. Mock test result review window (Web DONE 6186c04; iOS T1+T2 DONE — pending commit)
+## B1. Mock test result review window (Web DONE 6186c04; iOS T1+T2 DONE — commits 1aaffb5 + review fix)
 
 Web ODD tracking: SwiftCitizen-Web `odd/tasks/mock-test-review-window.md`, branch `feat/mock-test-review-window` (landed, 6186c04). iOS ODD: `odd/tasks/mock-test-review-window-ios.md` (branch `feat/mock-test-review-window-ios`) — judged plan, not a blind port: pure builder `buildMockTestReviewRows` in `SwiftyCitizenCore/MockTestReview.swift` (web parity semantics) + lightweight review rows in `MockTestResultView` (no embedded `AnswerCard`; recorded verdict authoritative, resolved official-answer variants on incorrect rows).
 

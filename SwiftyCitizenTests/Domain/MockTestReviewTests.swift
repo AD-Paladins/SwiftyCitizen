@@ -67,7 +67,9 @@ struct MockTestReviewTests {
     @Test
     func incorrectRowCarriesResponseAndResolvedCorrectAnswer() {
         var state = makeState(
-            questions: [makeQuestion(id: "q1", variants: ["Answers will vary. [NY]"])], passingScore: 6)
+            questions: [makeQuestion(id: "q1", variants: ["Answers will vary. [NY]"])],
+            passingScore: 6
+        )
         state.submit("my typed answer")
 
         // The resolver supplies the effective variants the session graded against
@@ -85,7 +87,9 @@ struct MockTestReviewTests {
     @Test
     func incorrectRowFallsBackToStoredVariantsWithoutResolver() {
         var state = makeState(
-            questions: [makeQuestion(id: "q1", variants: ["the Senate", "the House"])], passingScore: 6)
+            questions: [makeQuestion(id: "q1", variants: ["the Senate", "the House"])],
+            passingScore: 6
+        )
         state.submit("the Supreme Court")
 
         let rows = buildMockTestReviewRows(state: state)
@@ -109,7 +113,9 @@ struct MockTestReviewTests {
         var consulted: [String] = []
         let rows = buildMockTestReviewRows(state: state) { question in
             consulted.append(question.stableID)
-            return question.stableID == "q2" ? ["George Washington"] : ["resolved-\(question.stableID)"]
+            return question.stableID == "q2"
+                ? ["George Washington"]
+                : ["resolved-\(question.stableID)"]
         }
 
         #expect(consulted == ["q2"])  // only the incorrect row consults the resolver

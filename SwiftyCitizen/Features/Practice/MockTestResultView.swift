@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 import SwiftyCitizenCore
 
 struct MockTestResultView: View {
@@ -22,33 +22,40 @@ struct MockTestResultView: View {
                 outcomeBadge
 
                 VStack(spacing: 8) {
-                     Text("\(state.correctCount) \(String(localized: "commonOf")) \(state.maximumQuestionsAsked) \(String(localized: "mocktestResultCorrectAdjective"))")
-                         .font(.title.bold())
-                         .foregroundStyle(palette.ink)
-                     Text("\(String(localized: "mocktestResultPassingScoreLabel"))\(state.passingScore)")
-                         .font(.subheadline)
-                         .foregroundStyle(palette.dimmed)
-                 }
+                    Text(
+                        "\(state.correctCount) \(String(localized: "commonOf")) \(state.maximumQuestionsAsked) \(String(localized: "mocktestResultCorrectAdjective"))"
+                    )
+                    .font(.title.bold())
+                    .foregroundStyle(palette.ink)
+                    Text(
+                        "\(String(localized: "mocktestResultPassingScoreLabel"))\(state.passingScore)"
+                    )
+                    .font(.subheadline)
+                    .foregroundStyle(palette.dimmed)
+                }
 
                 if !missedQuestions.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                     Text("mocktestResultReviewMissed")
-                         .font(.headline)
-                         .foregroundStyle(palette.ink)
-                     let unit = missedQuestions.count == 1 ? String(localized: "mocktestResultIncorrectSingular") : String(localized: "mocktestResultIncorrectPlural")
-                     Text("\(missedQuestions.count) \(unit)")
-                         .font(.footnote)
-                         .foregroundStyle(palette.dimmed)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("mocktestResultReviewMissed")
+                            .font(.headline)
+                            .foregroundStyle(palette.ink)
+                        let unit =
+                            missedQuestions.count == 1
+                            ? String(localized: "mocktestResultIncorrectSingular")
+                            : String(localized: "mocktestResultIncorrectPlural")
+                        Text("\(missedQuestions.count) \(unit)")
+                            .font(.footnote)
+                            .foregroundStyle(palette.dimmed)
 
-                         NavigationLink {
-                             FlashcardSessionView(
-                                 configuration: configuration,
-                                 mode: .targetedReview,
-                                 questions: missedQuestions,
-                                 userAnswers: userAnswers
-                             )
-                         } label: {
-                             Label("mocktestResultReviewInTargeted", systemImage: "target")
+                        NavigationLink {
+                            FlashcardSessionView(
+                                configuration: configuration,
+                                mode: .targetedReview,
+                                questions: missedQuestions,
+                                userAnswers: userAnswers
+                            )
+                        } label: {
+                            Label("mocktestResultReviewInTargeted", systemImage: "target")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
@@ -60,24 +67,29 @@ struct MockTestResultView: View {
                 }
 
                 if !skippedQuestions.isEmpty {
-               VStack(alignment: .leading, spacing: 8) {
-                     Text("mocktestResultSkippedDuringTest")
-                         .font(.headline)
-                         .foregroundStyle(palette.ink)
-                     let unit = skippedQuestions.count == 1 ? String(localized: "mocktestResultDeferredSingular") : String(localized: "mocktestResultDeferredPlural")
-                     Text("\(String(localized: "mocktestResultDeferredPrefix"))\(skippedQuestions.count) \(unit)")
-                         .font(.footnote)
-                         .foregroundStyle(palette.dimmed)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("mocktestResultSkippedDuringTest")
+                            .font(.headline)
+                            .foregroundStyle(palette.ink)
+                        let unit =
+                            skippedQuestions.count == 1
+                            ? String(localized: "mocktestResultDeferredSingular")
+                            : String(localized: "mocktestResultDeferredPlural")
+                        Text(
+                            "\(String(localized: "mocktestResultDeferredPrefix"))\(skippedQuestions.count) \(unit)"
+                        )
+                        .font(.footnote)
+                        .foregroundStyle(palette.dimmed)
 
-                         NavigationLink {
-                             FlashcardSessionView(
-                                 configuration: configuration,
-                                 mode: .targetedReview,
-                                 questions: skippedQuestions,
-                                 userAnswers: userAnswers
-                             )
-                         } label: {
-                             Label("mocktestResultReviewSkipped", systemImage: "target")
+                        NavigationLink {
+                            FlashcardSessionView(
+                                configuration: configuration,
+                                mode: .targetedReview,
+                                questions: skippedQuestions,
+                                userAnswers: userAnswers
+                            )
+                        } label: {
+                            Label("mocktestResultReviewSkipped", systemImage: "target")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
@@ -101,14 +113,14 @@ struct MockTestResultView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-              Text("mocktestResultDisclaimer")
-                     .font(.footnote)
-                     .foregroundStyle(palette.dimmed)
-                     .multilineTextAlignment(.center)
+                Text("mocktestResultDisclaimer")
+                    .font(.footnote)
+                    .foregroundStyle(palette.dimmed)
+                    .multilineTextAlignment(.center)
 
-                 PrimaryActionButton(title: "mocktestResultDone", systemImage: "checkmark") {
-                     onFinish()
-                 }
+                PrimaryActionButton(title: "mocktestResultDone", systemImage: "checkmark") {
+                    onFinish()
+                }
             }
             .padding(20)
         }
@@ -126,14 +138,14 @@ struct MockTestResultView: View {
     @ViewBuilder
     private var outcomeBadge: some View {
         switch state.phase {
-       case .complete(let outcome) where outcome == .passed:
-             Label("mocktestResultPassed", systemImage: "checkmark.seal.fill")
-                 .font(.headline)
-                 .foregroundStyle(palette.success)
-         case .complete(let outcome) where outcome == .failed:
-             Label("mocktestResultNotPassed", systemImage: "xmark.circle.fill")
-                 .font(.headline)
-                 .foregroundStyle(palette.danger)
+        case .complete(let outcome) where outcome == .passed:
+            Label("mocktestResultPassed", systemImage: "checkmark.seal.fill")
+                .font(.headline)
+                .foregroundStyle(palette.success)
+        case .complete(let outcome) where outcome == .failed:
+            Label("mocktestResultNotPassed", systemImage: "xmark.circle.fill")
+                .font(.headline)
+                .foregroundStyle(palette.danger)
         default:
             Text("—")
         }
@@ -196,11 +208,20 @@ struct MockTestReviewRowCard: View {
     ) -> (image: String, label: String, tint: Color) {
         switch outcome {
         case .correct:
-            return ("checkmark.seal.fill", String(localized: "mocktestResultCorrectLabel"), palette.success)
+            return (
+                "checkmark.seal.fill", String(localized: "mocktestResultCorrectLabel"),
+                palette.success
+            )
         case .incorrect:
-            return ("xmark.circle.fill", String(localized: "mocktestResultIncorrectLabel"), palette.danger)
+            return (
+                "xmark.circle.fill", String(localized: "mocktestResultIncorrectLabel"),
+                palette.danger
+            )
         case .skipped:
-            return ("arrow.counterclockwise", String(localized: "mocktestResultSkippedLabel"), palette.warning)
+            return (
+                "arrow.counterclockwise", String(localized: "mocktestResultSkippedLabel"),
+                palette.warning
+            )
         }
     }
 
@@ -281,39 +302,41 @@ struct MockTestReviewRowCard: View {
                 shuffleQuestions: false
             ),
             state: .init(
-                 questions: [],
-                 maximumQuestionsAsked: 10,
-                 passingScore: 6
-             ),
-             session: nil,
-             missedQuestions: [],
-             userAnswers: [:],
-             reviewRows: [
-                 MockTestReviewRow(
-                     stableID: "1",
-                     questionText: "What is the supreme law of the land?",
-                     outcome: .correct,
-                     userResponse: "the Constitution",
-                     correctAnswer: nil
-                 ),
-                 MockTestReviewRow(
-                     stableID: "2",
-                     questionText: "Who is the president of the United States?",
-                     outcome: .incorrect,
-                     userResponse: "wrong answer",
-                     correctAnswer: ["Donald Trump"]
-                 ),
-                 MockTestReviewRow(
-                     stableID: "3",
-                     questionText: "What year did World War II end?",
-                     outcome: .skipped,
-                     userResponse: nil,
-                     correctAnswer: nil
-                 ),
-             ],
-             onFinish: {}
+                questions: [],
+                maximumQuestionsAsked: 10,
+                passingScore: 6
+            ),
+            session: nil,
+            missedQuestions: [],
+            userAnswers: [:],
+            reviewRows: [
+                MockTestReviewRow(
+                    stableID: "1",
+                    questionText: "What is the supreme law of the land?",
+                    outcome: .correct,
+                    userResponse: "the Constitution",
+                    correctAnswer: nil
+                ),
+                MockTestReviewRow(
+                    stableID: "2",
+                    questionText: "Who is the president of the United States?",
+                    outcome: .incorrect,
+                    userResponse: "wrong answer",
+                    correctAnswer: ["Donald Trump"]
+                ),
+                MockTestReviewRow(
+                    stableID: "3",
+                    questionText: "What year did World War II end?",
+                    outcome: .skipped,
+                    userResponse: nil,
+                    correctAnswer: nil
+                ),
+            ],
+            onFinish: {}
         )
     }
     .environment(ThemeManager())
-    .modelContainer(for: [SavedOnboardingConfiguration.self, StudySession.self, QuestionAttempt.self], inMemory: true)
+    .modelContainer(
+        for: [SavedOnboardingConfiguration.self, StudySession.self, QuestionAttempt.self],
+        inMemory: true)
 }

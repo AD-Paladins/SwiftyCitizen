@@ -64,7 +64,9 @@ struct MockTestResultTests {
     // consumes: recorded verdicts are authoritative (J3), every faced question appears in deck
     // order, and building the rows leaves the existing result inputs untouched (S4).
 
-    private func makeQuestion(id: String, variants: [String] = ["the Constitution"]) -> QuestionContent {
+    private func makeQuestion(
+        id: String, variants: [String] = ["the Constitution"]
+    ) -> QuestionContent {
         QuestionContent(
             stableID: id,
             testVersion: .twoThousandTwentyFive,
