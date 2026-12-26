@@ -339,9 +339,12 @@ final class SFSpeechDictationSession: SpeechRecognizing {
         }
     }
 
-    /// Stops capture. Recognition already finished for the utterances the engine
-    /// delivered; `finish()` flushes the tail instead of discarding it (the
-    /// manager may already have moved on, in which case the result is dropped).
+    /// Stops capture immediately: the engine's in-flight final result is
+    /// discarded because `isRunning` is already false when it arrives, so an
+    /// explicit Stop behaves as CANCEL, not flush. This is deliberate — a late
+    /// final transcript must never append into the NEXT question's field (the
+    /// same invariant as the web dictation fix, AD-Paladins/SwiftyCitizen-Web#10).
+    /// All call sites (submit/advance/skip/onDisappear) are teardown paths.
     func stop() {
         guard isRunning else { return }
         task?.finish()
