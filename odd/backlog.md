@@ -32,6 +32,11 @@ Original gap (now closed for the mock-test result): the result view used to show
 - JD-A-002 WARNING (`.iso8601` vs date-only snapshot) fixed in T-slice; ledgers: `docs/audit/judgment-day-dynamic-answers-ledger.md`, `docs/audit/judgment-day-pr30-ledger.md`.
 - Accessibility device review (VoiceOver/Dynamic Type on real iPhone) deferred, lowest priority (`docs/plan/current-status.md:28`).
 - Mocked content: Civics Fact (`HomeDashboardView.swift:472`).
+- es-419 translations pending for the new keys: voice-dictation keys and
+  `mocktestReviewWhy` (en only today); manual real-mic verification remains
+  human-pending (voice doc L4, simulator-only coverage).
+- Optional infra: move `Docs lint` off `macos-26` (e.g. `ubuntu-latest`) to dodge
+  the arm64 pool cancel defect that cancelled Lint/Docs lint with no logs on #41.
 
 ## B5. Competitor-analysis follow-ups (SwiftCitizen-Web docs/research/competitor-analysis.md, 2026-12-26)
 
