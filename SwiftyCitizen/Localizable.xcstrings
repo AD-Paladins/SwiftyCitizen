@@ -533,6 +533,22 @@
         }
       }
     },
+    "configDisclaimerDetails" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SwiftyCitizen is an independent study aid: it is not affiliated with, endorsed by, or connected to U.S. Citizenship and Immigration Services (USCIS) or any government agency. The software is provided \"as is\", without warranties of any kind, and the authors accept no responsibility for how it is used, misused, or distributed. Nothing in this app is legal or immigration advice, and no practice score promises that you will pass the real test."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SwiftyCitizen es un material de estudio independiente: no está afiliado, endosado ni conectado con U.S. Citizenship and Immigration Services (USCIS) ni con ninguna agencia gubernamental. El software se entrega \"tal cual\", sin garantías de ningún tipo, y los autores no aceptan responsabilidad sobre el uso, mal uso o distribución que se haga de él. Nada en esta app es asesoría legal ni migratoria, y ningún puntaje de práctica promete aprobar la prueba real."
+          }
+        }
+      }
+    },
     "configDisclaimerNotAccepted" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -555,13 +571,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I understand this is a study aid, not legal advice"
+            "value" : "I understand this is an unofficial study aid, not legal or immigration advice"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entiendo que esto es un material de estudio, no asesoría legal"
+            "value" : "Entiendo que esto es un material de estudio no oficial, no asesoría legal ni migratoria"
           }
         }
       }
