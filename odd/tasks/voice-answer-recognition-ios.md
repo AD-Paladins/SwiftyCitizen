@@ -30,9 +30,9 @@ S5: Unit tests (RED first) with fake recognizer cover lifecycle, interim/final, 
 
 ## Tasks
 
-- T1 (S1,S2,S3,S4,I1-I6): SpeechRecognitionManager + SpeechRecognizing protocol + MicButton UI in both surfaces + Info.plist key. Route: worker (my4mzsng-7-e9d1). DONE. Commit: pending.
-- T2 (S5): unit tests (RED first) + full-suite verification. DONE — 17 tests (RED observed: cannot find types in scope), full suite 373/373 TEST SUCCEEDED, swift-format lint 0 warnings on touched lines, NSMicrophoneUsageDescription verified in the built Info.plist. Commit: pending.
-- T3 (S4): docs — docs/architecture/flow-voice-dictation.md (iOS section) written; dependencies.md rows for the new files; odd/backlog.md B2 reconciles at merge time (backlog lives on the review-window branch). Commit: pending.
+- T1 (S1,S2,S3,S4,I1-I6): SpeechRecognitionManager + SpeechRecognizing protocol + MicButton UI in both surfaces + Info.plist key. Route: worker (my4mzsng-7-e9d1). DONE. Commit: ac285bb.
+- T2 (S5): unit tests (RED first) + full-suite verification. DONE — 17 tests (RED observed: cannot find types in scope), full suite 373/373 TEST SUCCEEDED, swift-format lint 0 warnings on touched lines, NSMicrophoneUsageDescription verified in the built Info.plist. Commit: ac285bb.
+- T3 (S4): docs — docs/architecture/flow-voice-dictation.md (iOS section) written; dependencies.md rows for the new files; odd/backlog.md B2 reconciles at merge time (backlog lives on the review-window branch). Commit: ac285bb.
 
 ## Log
 
