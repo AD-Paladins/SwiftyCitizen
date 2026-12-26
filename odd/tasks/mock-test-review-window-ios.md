@@ -32,9 +32,9 @@ J7. Tests: Swift Testing (import Testing) — builder unit tests in SwiftyCitize
 
 ## Tasks
 
-- T1 (S1,S2,S3,J1,J4,J5): MockTestReview.swift in SwiftyCitizenCore + export; wire rows into MockTestSessionView → MockTestResultView via resolvedBank. Commit: pending.
-- T2 (S5,J2,J3,J7): Question review section in MockTestResultView (accessible rows, text marks); unit tests (RED first) + result-side tests. Commit: pending.
-- T3: Docs — odd/backlog.md B1 status, docs/architecture/flow-mock-test.md result section. Commit: pending.
+- T1 (S1,S2,S3,J1,J4,J5): MockTestReview.swift in SwiftyCitizenCore + export; wire rows into MockTestSessionView → MockTestResultView via resolvedBank. Commit: 1aaffb5.
+- T2 (S5,J2,J3,J7): Question review section in MockTestResultView (accessible rows, text marks); unit tests (RED first) + result-side tests. Commit: 1aaffb5.
+- T3: Docs — odd/backlog.md B1 status, docs/architecture/flow-mock-test.md result section. Commit: 1aaffb5.
 
 ## Log
 
