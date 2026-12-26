@@ -4271,6 +4271,76 @@
           }
         }
       }
+    },
+    "voiceDictationErrorGeneric" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictation failed — please try again."
+          }
+        }
+      }
+    },
+    "voiceDictationErrorNetwork" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network problem during dictation — check your connection."
+          }
+        }
+      }
+    },
+    "voiceDictationListeningPrefix" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening: "
+          }
+        }
+      }
+    },
+    "voiceDictationNoSpeech" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Didn’t catch that — try speaking again."
+          }
+        }
+      }
+    },
+    "voiceDictationPermissionDenied" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microphone access is off. Allow microphone access in Settings to dictate your answer."
+          }
+        }
+      }
+    },
+    "voiceDictationStart" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictate answer"
+          }
+        }
+      }
+    },
+    "voiceDictationStop" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop dictation"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -523,6 +523,8 @@ struct FlashcardSessionView: View {
     @State private var draftAnswer: String = ""
 
     @StateObject private var speechManager = SpeechManager()
+    /// Voice answer dictation (odd/tasks/voice-answer-recognition-ios.md T1).
+    @StateObject private var dictation = SpeechRecognitionManager()
 
     init(
         configuration: OnboardingConfiguration,
@@ -634,6 +636,11 @@ struct FlashcardSessionView: View {
         .onAppear {
             beginOrResumeSession()
             sessionCoordinator.setActive(true)
+            // S1: the final transcript appends to the draft; the field stays editable.
+            dictation.onFinalTranscript = { text in
+                draftAnswer = SpeechRecognitionManager.appendTranscript(
+                    current: draftAnswer, transcript: text)
+            }
         }
         // F4: when the tab-switch guard ends this session, dismiss it here.
         .onChange(of: sessionCoordinator.isActive) { _, active in
@@ -643,6 +650,8 @@ struct FlashcardSessionView: View {
             }
         }
         .onDisappear {
+            // S3: never leave a dictation session running behind the view.
+            dictation.stop()
             if let session, session.endedAt == nil {
                 endSession()
             }
@@ -725,6 +734,8 @@ struct FlashcardSessionView: View {
                     onSelect: { assessment in record(assessment) }, currentBox: state.currentBox)
             } else {
                 PrimaryActionButton(title: "studyFlashcardRevealAnswer", systemImage: "eye") {
+                    // S3: the answer field (and its mic) goes away on reveal.
+                    dictation.stop()
                     state.recordAnswer(draftAnswer)
                     state.reveal()
                 }
@@ -774,9 +785,16 @@ struct FlashcardSessionView: View {
 
     private var answerInput: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("studyFlashcardYourAnswer")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(palette.dimmed)
+            HStack(alignment: .center, spacing: 8) {
+                Text("studyFlashcardYourAnswer")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(palette.dimmed)
+                Spacer()
+                // S1/S2: the mic renders only when the platform can dictate.
+                if dictation.isAvailable {
+                    MicButton(isActive: dictation.isDictating) { dictation.toggle() }
+                }
+            }
             TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
                 .multilineTextAlignment(.leading)
                 .lineLimit(1...4)
@@ -786,8 +804,32 @@ struct FlashcardSessionView: View {
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
                 )
+            // S1: live interim transcript; S3: non-blocking failure note.
+            dictationStatus
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Live interim transcript prefixed for VoiceOver (S1).
+    private var dictationListeningText: String {
+        String(localized: "voiceDictationListeningPrefix") + dictation.interimTranscript
+    }
+
+    /// Live interim transcript plus the last non-blocking dictation note (S1, S3).
+    @ViewBuilder
+    private var dictationStatus: some View {
+        if !dictation.interimTranscript.isEmpty {
+            Text(dictationListeningText)
+                .font(.footnote)
+                .foregroundStyle(palette.dimmed)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        if let notice = dictation.notice {
+            Text(notice.message)
+                .font(.footnote)
+                .foregroundStyle(palette.warning)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     private static func loadedQuestions(for configuration: OnboardingConfiguration)
