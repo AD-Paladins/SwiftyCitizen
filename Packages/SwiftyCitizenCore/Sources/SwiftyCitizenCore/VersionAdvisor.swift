@@ -30,4 +30,14 @@ public enum VersionAdvisor {
     ) -> USCISTestVersion? {
         newRecommendation ?? currentSelection
     }
+
+    /// Non-optional convenience for views whose picker state is never nil: the
+    /// recommendation wins, otherwise the current selection is kept (judgment day #48
+    /// JD-A-001: keeps the call sites free of a type-only `??` fallback).
+    public static func selectionAfterInputsChange(
+        currentSelection: USCISTestVersion,
+        newRecommendation: USCISTestVersion?
+    ) -> USCISTestVersion {
+        newRecommendation ?? currentSelection
+    }
 }

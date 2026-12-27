@@ -15,6 +15,22 @@ struct VersionAdvisorTests {
     // MARK: - Recommendation (S1)
 
     @Test
+    func recommendationSplitsExactlyAtTheChangeDateBoundary() {
+        // Judgment day #48 JD-A-002: pin the exact cutoff with the same calendar the
+        // production constant uses, so an off-by-one or timezone shift fails CI.
+        let boundary = DateComponents(
+            calendar: Calendar(identifier: .gregorian), year: 2025, month: 10, day: 20
+        ).date!
+        let before = boundary.addingTimeInterval(-1)
+        #expect(
+            VersionAdvisor.recommendation(filingDate: before, isSixtyFiveTwentyEligible: false)
+                == .twoThousandEight)
+        #expect(
+            VersionAdvisor.recommendation(filingDate: boundary, isSixtyFiveTwentyEligible: false)
+                == .twoThousandTwentyFive)
+    }
+
+    @Test
     func recommendationIsTwentyTwentyFiveForRecentFiling() {
         let recommendation = VersionAdvisor.recommendation(
             filingDate: recentFiling, isSixtyFiveTwentyEligible: false)

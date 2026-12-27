@@ -301,7 +301,6 @@ struct TestConfigurationView: View {
                     currentSelection: selectedTestVersion,
                     newRecommendation: VersionAdvisor.recommendation(
                         filingDate: newValue, isSixtyFiveTwentyEligible: isSixtyFiveTwentyEligible))
-                ?? selectedTestVersion
         }
         .onChange(of: isSixtyFiveTwentyEligible) { _, newValue in
             selectedTestVersion =
@@ -309,7 +308,6 @@ struct TestConfigurationView: View {
                     currentSelection: selectedTestVersion,
                     newRecommendation: VersionAdvisor.recommendation(
                         filingDate: filingDate, isSixtyFiveTwentyEligible: newValue))
-                ?? selectedTestVersion
         }
         .onChange(of: selectedTestVersion.rawValue) { _, _ in
             dailyReviewGoal = effectiveDailyGoal
