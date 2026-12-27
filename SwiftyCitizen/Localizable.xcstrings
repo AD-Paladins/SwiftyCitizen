@@ -4,6 +4,38 @@
     "" : {
 
     },
+    "interviewEarlyStopBanner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Early stop: the outcome was decided before the last question."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parada anticipada: el resultado se decidió antes de la última pregunta."
+          }
+        }
+      }
+    },
+    "interviewEntryAction" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start interview"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar entrevista"
+          }
+        }
+      }
+    },
     "officialAnswersDeleteAction" : {
       "localizations" : {
         "en" : {

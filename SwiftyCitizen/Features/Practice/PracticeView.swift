@@ -4,6 +4,7 @@ import SwiftyCitizenCore
 
 enum PracticeRoute: Hashable {
     case mockTest
+    case interview
 }
 
 struct PracticeView: View {
@@ -29,6 +30,19 @@ struct PracticeView: View {
                         actionTint: palette.primary,
                         value: PracticeRoute.mockTest
                     )
+
+                    // F3 (odd/tasks/f3-oral-interview-ios.md, S1): voice-first
+                    // oral interview — TTS officer voice + dictation + graders.
+                    StudyEntryCard(
+                        title: "oralSimTitle",
+                        subtitle: "oralSimSubtitle",
+                        systemImage: "mic.fill",
+                        actionLabel: "interviewEntryAction",
+                        iconBackground: palette.secondary.opacity(0.12),
+                        iconForeground: palette.secondary,
+                        actionTint: palette.secondary,
+                        value: PracticeRoute.interview
+                    )
                 }
                 .padding(Space.lg.value)
             }
@@ -39,6 +53,8 @@ struct PracticeView: View {
                 switch route {
                 case .mockTest:
                     MockTestSetupView(configuration: configuration)
+                case .interview:
+                    InterviewSessionView(configuration: configuration)
                 }
             }
         }
