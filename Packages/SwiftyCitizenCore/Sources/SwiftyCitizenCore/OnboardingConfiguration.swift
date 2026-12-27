@@ -42,13 +42,11 @@ public struct OnboardingConfiguration: Codable, Hashable {
         self.jurisdictionCode = jurisdictionCode
     }
 
+    /// Delegates to `VersionAdvisor.recommendation` so the advisor recommendation and the
+    /// validation mismatch check can never drift apart (single source of truth).
     public var derivedTestVersion: USCISTestVersion? {
-        if isSixtyFiveTwentyEligible {
-            return .sixtyFiveTwenty
-        }
-
-        guard let filingDate else { return nil }
-        return filingDate < Self.testVersionChangeDate ? .twoThousandEight : .twoThousandTwentyFive
+        VersionAdvisor.recommendation(
+            filingDate: filingDate, isSixtyFiveTwentyEligible: isSixtyFiveTwentyEligible)
     }
 
     public var testConfiguration: TestConfiguration? {

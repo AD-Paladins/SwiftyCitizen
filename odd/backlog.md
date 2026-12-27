@@ -40,9 +40,11 @@ Original gap (now closed for the mock-test result): the result view used to show
 
 ## B5. Competitor-analysis follow-ups (SwiftCitizen-Web docs/research/competitor-analysis.md, 2026-12-26)
 
-- F1 version advisor: guide the test-version choice by N-400 filing date (2008 vs 2025,
-  cutoff 2025-10-20); the selector is a plain list today and a wrong pick silently trains
-  the wrong bank.
+- F1 version advisor: DONE (iOS) — advisor now: picker defaults to the filing-date
+  recommendation (65/20 still takes precedence) and a live mismatch warning blocks saving
+  until the selection is aligned. Was: guide the test-version choice by N-400 filing date
+  (2008 vs 2025, cutoff 2025-10-20); the selector was a plain list and a wrong pick
+  silently trained the wrong bank.
 - F3 oral interview simulation: voice-first sequential Q&A chaining TTS + dictation +
   graders (market differentiator: Citizenry, approvedus, US Citizenship Test Coach,
   Citizen Pro AI).
