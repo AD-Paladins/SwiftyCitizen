@@ -166,10 +166,11 @@ struct InterviewSessionView: View {
             if !dictation.interimTranscript.isEmpty {
                 Text(
                     String(localized: "voiceDictationListeningPrefix")
-                        + dictation.interimTranscript)
-                    .font(.footnote)
-                    .foregroundStyle(palette.dimmed)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                        + dictation.interimTranscript
+                )
+                .font(.footnote)
+                .foregroundStyle(palette.dimmed)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             if let notice = dictation.notice {
                 Text(notice.message)
