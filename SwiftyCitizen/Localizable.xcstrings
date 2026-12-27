@@ -941,6 +941,22 @@
         }
       }
     },
+    "configTestVersionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test version"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión de la prueba"
+          }
+        }
+      }
+    },
     "configTestVersionNote" : {
       "localizations" : {
         "en" : {

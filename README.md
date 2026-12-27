@@ -85,11 +85,11 @@ odd/                     ODD feature documents and backlog
 
 The content foundation, onboarding, dashboard, flashcards, targeted review, mock test with its post-test
 review window, voice answer dictation, official-answers sync with manual overrides, the study aid notice,
-settings, themes, and the accessibility pass are implemented and merged. The design spec's remaining items
-(formal Dynamic Type / VoiceOver device review) are documented as pending, together with es-419
-translations for the newest keys (`odd/backlog.md`). Market-driven candidates live in `odd/backlog.md`
-(F1 filing-date version advisor, F3 oral interview simulation, F4 languages, F5 answer-update checks,
-F6 per-question SEO pages).
+settings, themes, the filing-date version advisor, and the accessibility pass are implemented and merged.
+The design spec's remaining items (formal Dynamic Type / VoiceOver device review) are documented as
+pending, together with es-419 translations for the newest keys (`odd/backlog.md`). Market-driven
+candidates live in `odd/backlog.md` (F3 oral interview simulation, F4 languages, F5 answer-update
+checks, F6 per-question SEO pages; F1 filing-date version advisor is done — see B5).
 
 ## License / note
 
