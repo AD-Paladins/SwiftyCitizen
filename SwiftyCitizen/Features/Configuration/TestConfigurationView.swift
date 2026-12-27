@@ -11,6 +11,9 @@ struct TestConfigurationView: View {
 
     @State private var filingDate: Date
     @State private var isSixtyFiveTwentyEligible: Bool
+    /// Manual picker selection (F1): defaults to the advisor recommendation; an override holds
+    /// until any input changes, at which point it resets to the new recommendation.
+    @State private var selectedTestVersion: USCISTestVersion
     @State private var disclaimerAccepted: Bool
     @State private var shuffleQuestions: Bool
     @State private var dailyReviewGoal: Int
@@ -22,6 +25,12 @@ struct TestConfigurationView: View {
         _filingDate = State(initialValue: configuration?.filingDate ?? Date())
         _isSixtyFiveTwentyEligible = State(
             initialValue: configuration?.isSixtyFiveTwentyEligible ?? false)
+        _selectedTestVersion = State(
+            initialValue: configuration?.selectedTestVersion
+                ?? VersionAdvisor.recommendation(
+                    filingDate: configuration?.filingDate,
+                    isSixtyFiveTwentyEligible: configuration?.isSixtyFiveTwentyEligible ?? false
+                ) ?? .twoThousandTwentyFive)
         _disclaimerAccepted = State(initialValue: configuration?.disclaimerAccepted ?? false)
         _shuffleQuestions = State(initialValue: configuration?.shuffleQuestions ?? false)
         _dailyReviewGoal = State(initialValue: configuration?.dailyReviewGoal ?? 15)
@@ -31,7 +40,7 @@ struct TestConfigurationView: View {
     private var configuration: OnboardingConfiguration {
         OnboardingConfiguration(
             filingDate: filingDate,
-            selectedTestVersion: derivedVersion,
+            selectedTestVersion: selectedTestVersion,
             isSixtyFiveTwentyEligible: isSixtyFiveTwentyEligible,
             disclaimerAccepted: disclaimerAccepted,
             shuffleQuestions: shuffleQuestions,
@@ -40,17 +49,10 @@ struct TestConfigurationView: View {
         )
     }
 
-    private var derivedVersion: USCISTestVersion {
-        isSixtyFiveTwentyEligible
-            ? .sixtyFiveTwenty
-            : (filingDate < OnboardingConfiguration.testVersionChangeDate
-                ? .twoThousandEight : .twoThousandTwentyFive)
-    }
-
-    /// Preset daily-goal options for the current bank. Linked to the version so the 20-question
+    /// Preset daily-goal options for the selected bank. Linked to the version so the 20-question
     /// 65/20 set caps at 20 while the larger banks keep the standard set.
     private var currentPresets: [Int] {
-        TestConfiguration.dailyGoalPresets(for: derivedVersion)
+        TestConfiguration.dailyGoalPresets(for: selectedTestVersion)
     }
 
     /// The stored goal may not belong to the current bank's preset set (e.g. 45 on the 20-question
@@ -105,6 +107,15 @@ struct TestConfigurationView: View {
                             )
                             .tint(palette.primary)
                             .foregroundStyle(palette.primary)
+                            .font(CivicText.headlineSM.font)
+
+                            Picker("configTestVersionLabel", selection: $selectedTestVersion) {
+                                ForEach(USCISTestVersion.allCases, id: \.self) { version in
+                                    Text(version.displayName).tag(version)
+                                }
+                            }
+                            .pickerStyle(.menu)
+                            .tint(palette.primary)
                             .font(CivicText.headlineSM.font)
 
                             Text("configFilingDateNote")
@@ -284,7 +295,23 @@ struct TestConfigurationView: View {
         .background(palette.canvas.ignoresSafeArea())
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: derivedVersion.rawValue) { _, _ in
+        .onChange(of: filingDate) { _, newValue in
+            selectedTestVersion =
+                VersionAdvisor.selectionAfterInputsChange(
+                    currentSelection: selectedTestVersion,
+                    newRecommendation: VersionAdvisor.recommendation(
+                        filingDate: newValue, isSixtyFiveTwentyEligible: isSixtyFiveTwentyEligible))
+                ?? selectedTestVersion
+        }
+        .onChange(of: isSixtyFiveTwentyEligible) { _, newValue in
+            selectedTestVersion =
+                VersionAdvisor.selectionAfterInputsChange(
+                    currentSelection: selectedTestVersion,
+                    newRecommendation: VersionAdvisor.recommendation(
+                        filingDate: filingDate, isSixtyFiveTwentyEligible: newValue))
+                ?? selectedTestVersion
+        }
+        .onChange(of: selectedTestVersion.rawValue) { _, _ in
             dailyReviewGoal = effectiveDailyGoal
         }
     }
