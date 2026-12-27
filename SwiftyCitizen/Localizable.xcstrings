@@ -1007,6 +1007,23 @@
         }
       }
     },
+    "configSixtyFiveTwentyHint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "65/20 requires the special-consideration toggle; turn it on or pick the recommended version."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "65/20 requiere el interruptor de consideración especial; actívalo o elige la versión recomendada."
+          }
+        }
+      }
+    },
     "configVersionMismatchEnd" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1048,23 +1065,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : ") no coincide con la versión recomendada para tu fecha de presentación y elegibilidad ("
-          }
-        }
-      }
-    },
-    "configSixtyFiveTwentyHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "65/20 requires the special-consideration toggle; turn it on or pick the recommended version."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "65/20 requiere el interruptor de consideración especial; actívalo o elige la versión recomendada."
           }
         }
       }

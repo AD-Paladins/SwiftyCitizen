@@ -22,3 +22,12 @@ L2 (evidence, 2026-12-27): T1-T2 implemented (configSixtyFiveTwentyHint key en+e
 conditional warning above SaveSection; mismatch suffix synced to the Web copy).
 Verification: Localizable.xcstrings JSON valid; VersionAdvisorTests 11/11 TEST SUCCEEDED
 (app target compiles with the new view code).
+
+## Judgment day (PR #50, 2026-12-27, parent-judged inline)
+
+Ledger (self-judged, frozen at PR head): JD-P-001 SUGGESTION — configSixtyFiveTwentyHint
+was inserted after the configVersionMismatch* blocks, breaking the file's alphabetical key
+order (Xcode would reorder on next save and churn the diff); fixed by moving the block
+before configVersionMismatchEnd. No severe rows: the hint condition, both locales of the
+synced mismatch copy and the view wiring verified against the diff. Verification:
+Localizable.xcstrings JSON valid after the move.
