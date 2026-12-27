@@ -39,3 +39,17 @@ L1 (user, verbatim): "Dale con todos los F que tenemos pendientes, genera varios
 L2 (user decisions, verbatim): S1 and S2 above (ask_user_question 2026-12-26).
 L3 (explorer my55ckxh-a-emkf, 2026-12-27): SwiftyCitizen/Features/Configuration/TestConfigurationView.swift:43-49 derives the version (65/20 toggle wins, else filingDate vs OnboardingConfiguration.testVersionChangeDate); selectedTestVersion injected read-only at :34; mismatch copy keys configVersionMismatchPrefix/Suffix/End in Localizable.xcstrings:962-990; SwiftData persistence via OnboardingConfigurationStore.
 L4 (follow-up, NOT in scope here): iOS cutoff compares device-local calendar components vs web UTC-pinned string compare (SwiftCitizen-Web docs/planning/f1-phase-audit.md V6/G5) — recorded as backlog follow-up, not a task of this feature.
+## Judgment day (PR #48, 2026-12-27, parent-judged)
+
+Per owner instruction the parent runs the judges directly; jd-judge-a delivered 3
+suggestion rows and jd-judge-b timed out without a report (declared unavailable).
+
+Fixed: JD-A-001 — the two `?? selectedTestVersion` fallbacks were type-required but
+semantically dead; replaced with a non-optional `selectionAfterInputsChange` overload so
+the call sites carry no fallback. JD-A-002 — new boundary test pins the exact
+2025-10-20 change date with the same calendar the production constant uses (before →
+2008, on/after → 2025).
+
+Follow-up (recorded, not fixed): JD-A-003 — the picker lists 65/20 even when the
+eligibility toggle is off, and saving then always fails validation with no hint toward
+the toggle; copy change deferred to avoid Localizable.xcstrings churn in this slice.
