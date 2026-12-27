@@ -1,0 +1,20 @@
+# F1 advisor follow-ups (iOS)
+
+Header: the two follow-ups recorded from the PR #48 judgment day: the 65/20 picker row has
+no hint toward the eligibility toggle when saving fails validation, and the mismatch copy
+still names the filing date instead of the recommended version (Web parity, PR #16 fix).
+
+## Specs
+- S1: selecting 65/20 in the picker without the eligibility toggle shows a hint pointing
+  to the toggle alongside the mismatch warning (en + es-419).
+- S2: the mismatch warning copy names the recommended version, matching Web copy:
+  "The selected version (…) doesn't match the version recommended for your filing date and
+  eligibility (…)." (en + es-419).
+
+## Tasks
+- T1 (S1): conditional hint key + view wiring.
+- T2 (S2): mismatch copy sync in Localizable.xcstrings (en + es-419).
+- T3: verification (VersionAdvisorTests + config view compile; xcstrings JSON valid).
+
+## Log
+L1 (user, verbatim): "Dale, haz los merges como admin. Luego crea branch o branches por el/los follow ups"
