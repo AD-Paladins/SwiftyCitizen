@@ -285,6 +285,16 @@ struct TestConfigurationView: View {
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
+                if selectedTestVersion == .sixtyFiveTwenty && !isSixtyFiveTwentyEligible {
+                    // Judgment day #48 JD-A-003: the picker row can never save validly
+                    // without the eligibility toggle; point at it instead of a bare
+                    // mismatch warning.
+                    Text("configSixtyFiveTwentyHint")
+                        .font(.footnote)
+                        .foregroundStyle(palette.warning)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
                 SaveSection(
                     isValid: configuration.isValid, validationMessage: validationMessage,
                     save: saveConfiguration)

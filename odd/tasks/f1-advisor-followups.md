@@ -18,3 +18,7 @@ still names the filing date instead of the recommended version (Web parity, PR #
 
 ## Log
 L1 (user, verbatim): "Dale, haz los merges como admin. Luego crea branch o branches por el/los follow ups"
+L2 (evidence, 2026-12-27): T1-T2 implemented (configSixtyFiveTwentyHint key en+es-419 and
+conditional warning above SaveSection; mismatch suffix synced to the Web copy).
+Verification: Localizable.xcstrings JSON valid; VersionAdvisorTests 11/11 TEST SUCCEEDED
+(app target compiles with the new view code).
