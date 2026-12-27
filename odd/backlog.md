@@ -43,9 +43,14 @@ Original gap (now closed for the mock-test result): the result view used to show
 - F1 version advisor: guide the test-version choice by N-400 filing date (2008 vs 2025,
   cutoff 2025-10-20); the selector is a plain list today and a wrong pick silently trains
   the wrong bank.
-- F3 oral interview simulation: voice-first sequential Q&A chaining TTS + dictation +
-  graders (market differentiator: Citizenry, approvedus, US Citizenship Test Coach,
-  Citizen Pro AI).
+- F3 oral interview simulation: iOS DONE on `feat/f3-oral-interview-ios` (commit recorded
+  by parent at merge). Voice-first sequential Q&A chaining TTS + dictation + graders
+  (market differentiator: Citizenry, approvedus, US Citizenship Test Coach, Citizen Pro AI).
+  Scope note: reuses `MockTestState` (no parallel state machine) and the mock-test review
+  builder; grades and reviews against the STORED bank content (jurisdiction/override
+  resolution stays a mock-test-session concern); no StudySession persistence; entered from
+  the Practice tab (the Home "Oral Simulator" card stays a placeholder); new en-only keys
+  `interviewEarlyStopBanner` + `interviewEntryAction`. Flow: docs/architecture/flow-oral-interview.md.
 - F4 languages: content is EN-only; competitors offer ES and up to 22-33 languages; 65/20
   allows the test in the language of choice.
 - F5 answer-update check: banks are static JSON; no periodic check against USCIS "check for
