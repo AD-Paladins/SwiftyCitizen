@@ -39,3 +39,16 @@ left them en-only) via targeted Xcode-format insertion (json.tool valid, +32 lin
 L1 (user, verbatim): "Dale con todos los F que tenemos pendientes, genera varios PRs. Cuando termines todos, Hazles review del judgement tu mismo pero uno por uno, no en paralelo, arregla todos los comments que tu mismo hayas generado y pushealos."
 L2 (design notes, 2026-12-27): parity with the Web slice (SwiftCitizen-Web odd/tasks/f3-oral-interview-web.md): reuse mock-test-state early stops and the mock-test review builder; TTS via AVSpeechSynthesizer if present (verify), otherwise read-aloud is deferred and recorded as a follow-up; dictation via the existing SpeechRecognitionManager.
 L3 (implementation, 2026-12-26/27): T1-T4 implemented on feat/f3-oral-interview-ios. T1 decision: MockTestState suffices — no InterviewSession wrapper added (the Web slice also drives MockTestState directly; a forwarding wrapper would be a parallel state machine in all but name). The interview's only new behavior is the early-stop banner trigger (InterviewSessionView.earlyStopReached), pinned in SwiftyCitizenTests/Practice; the core reuse contract is pinned in SwiftyCitizenTests/Domain/InterviewSessionTests.swift. Scope notes: grades/reviews against the STORED bank content (Web L3); no StudySession persistence; entered from the Practice tab (the Home Oral Simulator card stays a placeholder); new en-only localization keys interviewEarlyStopBanner + interviewEntryAction. Flow note: docs/architecture/flow-oral-interview.md. Commits: parent.
+## Judgment day (PR #49, 2026-12-27, parent-judged)
+
+Per owner instruction the parent runs the judges directly (jd-judge subagents have been
+timing out without reports); no subagent ledger for this PR.
+
+Fixed: JD-P-001 (WARNING) — submitAnswer() called readCurrentQuestion() while the
+body's onChange(of: state.currentIndex) handler fires on the same advance, so the
+officer voice read the next question twice; the explicit call is removed and the
+onChange handler is the single reader (completion path still deactivates the session
+coordinator).
+
+Verified: interview suites (InterviewSessionTests + InterviewSessionViewTests) run by
+the parent after the fix.
