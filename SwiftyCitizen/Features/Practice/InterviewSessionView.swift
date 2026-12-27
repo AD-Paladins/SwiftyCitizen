@@ -295,10 +295,12 @@ struct InterviewSessionView: View {
         // interview grades against the STORED bank content (feature doc L3).
         let phase = state.submit(response, answeredAt: .now)
         answer = ""
-        if case .active = phase {
-            readCurrentQuestion()
-        } else {
+        // The officer voice for the next question is read by the
+        // onChange(of: state.currentIndex) handler in body; reading it here as
+        // well would speak the same question twice (judgment day #49 JD-P-001).
+        guard case .active = phase else {
             sessionCoordinator.setActive(false)
+            return
         }
     }
 
