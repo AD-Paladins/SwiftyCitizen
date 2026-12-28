@@ -39,6 +39,7 @@ L1 (user, verbatim): "Dale con todos los F que tenemos pendientes, genera varios
 L2 (user decisions, verbatim): S1 and S2 above (ask_user_question 2026-12-26).
 L3 (explorer my55ckxh-a-emkf, 2026-12-27): SwiftyCitizen/Features/Configuration/TestConfigurationView.swift:43-49 derives the version (65/20 toggle wins, else filingDate vs OnboardingConfiguration.testVersionChangeDate); selectedTestVersion injected read-only at :34; mismatch copy keys configVersionMismatchPrefix/Suffix/End in Localizable.xcstrings:962-990; SwiftData persistence via OnboardingConfigurationStore.
 L4 (follow-up, NOT in scope here): iOS cutoff compares device-local calendar components vs web UTC-pinned string compare (SwiftCitizen-Web docs/planning/f1-phase-audit.md V6/G5) — recorded as backlog follow-up, not a task of this feature.
+L5 (cross-platform decision, 2026-12-28): resolves L4 — the single cutoff anchor is the user's LOCAL civil day (the filing date is a civil-calendar fact about the applicant). iOS device-local capture already matches that semantics (no change here); web dropped its pre-decision UTC pinning (`todayUtcDay` → `todayLocalDay`, decision in SwiftCitizen-Web odd/tasks/f1-domain-core.md L13, PR #22); Android compares pure LocalDate (VersionAdvisor.kt). Root tasks.md item 10 closed.
 ## Judgment day (PR #48, 2026-12-27, parent-judged)
 
 Per owner instruction the parent runs the judges directly; jd-judge-a delivered 3
