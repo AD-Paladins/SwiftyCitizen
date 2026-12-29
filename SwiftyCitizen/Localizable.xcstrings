@@ -4480,6 +4480,38 @@
           }
         }
       }
+    },
+    "sessionInputModeSwitchToVoice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to voice mode"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasar a modo voz"
+          }
+        }
+      }
+    },
+    "sessionInputModeSwitchToText" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to text mode"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasar a modo texto"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -31,6 +31,8 @@ public struct FlashcardState {
     public private(set) var attempts: [FlashcardAttemptRecord]
     /// Leitner box per question (stableID -> box). New cards start in box 1.
     public private(set) var boxes: [String: Int]
+    /// Per-session voice/text input mode (S1 / D4); defaults to `.text`.
+    public private(set) var inputMode: SessionInputMode = .text
 
     public init(questions: [QuestionContent]) {
         self.questions = questions
@@ -64,6 +66,11 @@ public struct FlashcardState {
 
     public var answeredCount: Int {
         attempts.count
+    }
+
+    /// Flips the per-session input mode (D4 explicit toggle).
+    public mutating func toggleInputMode() {
+        inputMode = (inputMode == .text) ? .voice : .text
     }
 
     public mutating func reveal() {

@@ -154,6 +154,8 @@ struct InterviewSessionView: View {
         VStack(alignment: .leading, spacing: 8) {
             if dictation.isAvailable {
                 HStack {
+                    // S1/D4: explicit per-session voice/text toggle.
+                    InputModeToggleButton(mode: state.inputMode) { state.toggleInputMode() }
                     Spacer()
                     MicButton(isActive: dictation.isDictating) {
                         let expected = state.currentQuestion.map {
@@ -163,11 +165,14 @@ struct InterviewSessionView: View {
                     }
                 }
             }
-            TextField("mocktestSessionTypeAnswer", text: $answer, axis: .vertical)
-                .textFieldStyle(.roundedBorder)
-                .lineLimit(3...6)
-                .padding(20)
-                .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+            // S1/D4: the typed field hides while the session is in voice mode.
+            if state.inputMode == .text {
+                TextField("mocktestSessionTypeAnswer", text: $answer, axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .lineLimit(3...6)
+                    .padding(20)
+                    .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+            }
             if !dictation.interimTranscript.isEmpty {
                 Text(
                     String(localized: "voiceDictationListeningPrefix")

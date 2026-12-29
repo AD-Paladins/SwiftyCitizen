@@ -790,6 +790,8 @@ struct FlashcardSessionView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.dimmed)
                 Spacer()
+                // S1/D4: explicit per-session voice/text toggle.
+                InputModeToggleButton(mode: state.inputMode) { state.toggleInputMode() }
                 // S1/S2: the mic renders only when the platform can dictate.
                 if dictation.isAvailable {
                     MicButton(isActive: dictation.isDictating) {
@@ -800,15 +802,18 @@ struct FlashcardSessionView: View {
                     }
                 }
             }
-            TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
-                .multilineTextAlignment(.leading)
-                .lineLimit(1...4)
-                .padding(12)
-                .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
-                )
+            // S1/D4: the typed field hides while the session is in voice mode.
+            if state.inputMode == .text {
+                TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(1...4)
+                    .padding(12)
+                    .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
+                    )
+            }
             // S1: live interim transcript; S3: non-blocking failure note.
             dictationStatus
         }
