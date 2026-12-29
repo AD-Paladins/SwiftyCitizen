@@ -93,7 +93,7 @@ struct FlashcardSessionHeader: View {
                         // ponytail: outline glyph (bookmark_border) at labelSM (11pt) is too thin to
                         // read on the canvas; headlineSM keeps the unselected state visible while
                         // bookmark.fill stays distinct when saved.
-                        Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark_border")
+                        Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
                             .font(CivicText.headlineSM.font)
                             .foregroundStyle(isBookmarked ? palette.primary : palette.dimmed)
                             .frame(width: 40, height: 40)

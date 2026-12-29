@@ -114,11 +114,11 @@ struct AccuracyBreakdownSection: View {
     private var trendPill: AnyView? {
         switch trend {
         case .rising:
-            return AnyView(trendPillView(systemImage: "trending.up", label: "progressAccuracyTrendRising", background: palette.primaryContainer, foreground: palette.onPrimaryContainer))
+            return AnyView(trendPillView(systemImage: "arrow.up.right", label: "progressAccuracyTrendRising", background: palette.primaryContainer, foreground: palette.onPrimaryContainer))
         case .flat:
             return AnyView(trendPillView(systemImage: "minus", label: "progressAccuracyTrendFlat", background: palette.surfaceVariant, foreground: palette.ink))
         case .falling:
-            return AnyView(trendPillView(systemImage: "trending.down", label: "progressAccuracyTrendFalling", background: palette.errorContainer, foreground: palette.onErrorContainer))
+            return AnyView(trendPillView(systemImage: "arrow.down.right", label: "progressAccuracyTrendFalling", background: palette.errorContainer, foreground: palette.onErrorContainer))
         case .unknown:
             return nil
         }

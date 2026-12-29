@@ -136,7 +136,7 @@ struct HomeDashboardView: View {
 
     private var trackBadge: some View {
         launchPill(background: palette.secondaryContainer, foreground: palette.onSecondary) {
-            Image(systemName: "verified.fill")
+            Image(systemName: "checkmark.seal.fill")
                 .font(.system(size: 13, weight: .bold, design: .rounded))
                 .foregroundStyle(palette.onSecondary)
                 .accessibilityHidden(true)
@@ -146,7 +146,7 @@ struct HomeDashboardView: View {
 
     private var fireStreakPill: some View {
         launchPill(background: palette.surfaceVariant, foreground: palette.ink) {
-            Image(systemName: "fire")
+            Image(systemName: "flame.fill")
                 .font(.system(size: 13, weight: .bold, design: .rounded))
                 .foregroundStyle(palette.warning)
                 .accessibilityHidden(true)
@@ -186,7 +186,7 @@ struct HomeDashboardView: View {
 
     private func estimatedInterviewCard(filingDate: Date, interview: Date) -> some View {
         HStack(alignment: .top, spacing: Space.md.value) {
-            Image(systemName: "calendar_clock")
+            Image(systemName: "calendar.badge.clock")
                 .font(.system(size: 20, weight: .semibold, design: .rounded))
                 .foregroundStyle(palette.primary)
                 .frame(width: 44, height: 44)
@@ -306,7 +306,7 @@ struct HomeDashboardView: View {
             selectedTab = .study
         } label: {
             HStack(spacing: Space.sm.value) {
-                Image(systemName: "play_arrow.fill")
+                Image(systemName: "play.fill")
                     .font(.system(size: 14, weight: .bold, design: .rounded))
                 Text("\(String(localized: "homeHeroStart")) (\(dueCount))")
                     .monospacedDigit()
@@ -426,7 +426,7 @@ struct HomeDashboardView: View {
         let tip = HomeArchivalTips.tip(for: .now)
         return VStack(alignment: .leading, spacing: Space.sm.value) {
             HStack(spacing: Space.sm.value) {
-                Image(systemName: "history_edu")
+                Image(systemName: "graduationcap")
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
                     .foregroundStyle(palette.primary)
                     .frame(width: 32, height: 32)
@@ -459,7 +459,7 @@ struct HomeDashboardView: View {
     private var civicsFactSection: some View {
         VStack(alignment: .leading, spacing: Space.sm.value) {
             HStack {
-                Image(systemName: "local_library")
+                Image(systemName: "books.vertical.fill")
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
                     .foregroundStyle(palette.secondary)
                     .accessibilityHidden(true)
@@ -493,7 +493,7 @@ struct HomeDashboardView: View {
                 } label: {
                     HStack(spacing: Space.xs.value) {
                         Text("civicsReadBrief")
-                        Image(systemName: "east")
+                        Image(systemName: "arrow.right")
                             .font(.system(size: 13, weight: .bold, design: .rounded))
                     }
                     .font(CivicText.labelMD.font.weight(.semibold))
