@@ -26,4 +26,15 @@ struct OfficialAnswerEditSheetTests {
             OfficialAnswerEditSheet.initialPrefill(for: []) == ""
         )
     }
+
+    // User-reported bug (2026-12-29): "Al editar, siempre aparece el placeholder de texto, no
+    // deberia estar asi." The official placeholder text is bank content, not the learner's
+    // answer, and must never be prefilled into the edit field.
+    @Test func placeholderVariantsNeverPrefill() {
+        #expect(
+            OfficialAnswerEditSheet.initialPrefill(
+                for: ["Answers will vary. [Visit uscis.gov/citizenship/testupdates]"]
+            ) == ""
+        )
+    }
 }

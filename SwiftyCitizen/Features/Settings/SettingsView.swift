@@ -78,7 +78,7 @@ struct SettingsResetCard: View {
     var body: some View {
         Button(action: onReset) {
             HStack(alignment: .center, spacing: Space.md.value) {
-                Image(systemName: "restart.alt")
+                Image(systemName: "arrow.counterclockwise")
                     .foregroundStyle(palette.danger)
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
                 VStack(alignment: .leading, spacing: Space.xs.value) {

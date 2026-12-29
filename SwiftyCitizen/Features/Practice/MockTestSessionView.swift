@@ -126,7 +126,7 @@ struct MockTestSessionView: View {
                         PrimaryActionButton(
                             title: state.isComplete
                                 ? "mocktestSessionSeeResults" : "mocktestSessionNext",
-                            systemImage: state.isComplete ? "flag.checker" : "arrow.forward"
+                            systemImage: state.isComplete ? "flag.checkered" : "arrow.forward"
                         ) {
                             advance()
                         }
