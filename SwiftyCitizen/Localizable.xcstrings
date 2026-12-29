@@ -4417,6 +4417,22 @@
         }
       }
     },
+    "voiceDictationTimeLimit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time limit reached for this answer"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alcanzó el límite de tiempo para esta respuesta"
+          }
+        }
+      }
+    },
     "voiceDictationNoSpeech" : {
       "localizations" : {
         "en" : {

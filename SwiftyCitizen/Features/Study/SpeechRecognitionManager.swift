@@ -33,6 +33,9 @@ enum SpeechRecognitionFailure: Equatable {
     /// Any other engine failure; the payload is the framework's own description
     /// and an empty payload falls back to the generic note.
     case engine(String)
+    /// The per-answer recording cap elapsed (S2/D1); the interim transcript was
+    /// committed so the partial answer survives (JD-A-001).
+    case timeLimitReached
 
     /// Maps a recognition error onto a failure kind. The Speech framework
     /// reports "no speech heard" as an audio-read failure, network problems on
@@ -60,6 +63,8 @@ enum SpeechRecognitionFailure: Equatable {
             String(localized: "voiceDictationPermissionDenied")
         case .network:
             String(localized: "voiceDictationErrorNetwork")
+        case .timeLimitReached:
+            String(localized: "voiceDictationTimeLimit")
         case .engine(let detail):
             detail.isEmpty ? String(localized: "voiceDictationErrorGeneric") : detail
         }
@@ -234,7 +239,9 @@ final class SpeechRecognitionManager: ObservableObject {
                 let scheduledGeneration = generation
                 DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(cap)) { [weak self] in
                     guard let self, self.generation == scheduledGeneration else { return }
-                    self.stop()
+                    // In-flow boundary: commit the partial answer and say so
+                    // (JD-A-001); stop() stays CANCEL-by-design for teardown.
+                    self.endForCap()
                 }
             }
         } catch {
@@ -242,6 +249,19 @@ final class SpeechRecognitionManager: ObservableObject {
             notice = SpeechRecognitionFailure.classify(error)
             endSession()
         }
+    }
+
+    /// Ends the session at the recording cap (S2/D1). Unlike `stop()` — CANCEL by
+    /// design for teardown paths — the cap is an in-flow boundary: it commits any
+    /// interim transcript so the learner's partial answer survives, then shows a
+    /// non-blocking note instead of failing silently (JD-A-001).
+    func endForCap() {
+        guard isDictating else { return }
+        if !interimTranscript.isEmpty {
+            onFinalTranscript?(interimTranscript)
+        }
+        notice = .timeLimitReached
+        endSession()
     }
 
     private func endSession() {
