@@ -24,7 +24,7 @@ Owner decisions (2026-12-29, via structured question):
 - **T1** (S1): hide the typed-answer input while voice mode is active, on every session surface that offers both. Route: inline. Commit: `ceda57f` (feat/voice-session-improvements).
 - **T2** (S2): per-answer recording cap algorithm (D1) wired into the dictation lifecycle, with unit tests pinning the clamp and the typical-case bound. Route: inline. Commit: `8be63c1` (feat/voice-session-improvements).
 - **T3** (S3): explicit dictation start/stop feedback (visual + accessibility), verified on simulator. Route: inline. Commit: `bb36e73` (feat/voice-session-improvements). Boundary de slice: 542 líneas autoradas > ~400 → la entrega se publicará como PR encadenado (T1+T2 en uno, T3 en otro) al momento del push.
-- **T4** (S4): two-mode session toggle (continue-button mode preserved as-is and kept as the default; yolo mode is opt-in per D3, skips second chances and advances directly) on flashcards and mock test, with flow tests. Route: inline. Commit: TBD.
+- **T4** (S4): two-mode session toggle (continue-button mode preserved as-is and kept as the default; yolo mode is opt-in per D3, skips second chances and advances directly) on flashcards and mock test, with flow tests. Route: inline. Commit: 5a205cd.
 - **T5**: docs (architecture flow docs + manual) and ODD close with Log evidence. Route: inline. Commit: TBD.
 
 ## Log
