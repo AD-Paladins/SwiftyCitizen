@@ -501,6 +501,8 @@ struct SelfAssessmentControl: View {
 }
 
 struct FlashcardSessionView: View {
+    /// S4/D3: opt-in yolo session flow; default off keeps the continue-button flow.
+    @AppStorage("yoloSessionModeEnabled") private var yoloEnabled = false
     let configuration: OnboardingConfiguration
     let mode: StudyMode
     let initialQuestions: [QuestionContent]
@@ -732,6 +734,16 @@ struct FlashcardSessionView: View {
             if state.isRevealed {
                 SelfAssessmentControl(
                     onSelect: { assessment in record(assessment) }, currentBox: state.currentBox)
+            } else if yoloEnabled {
+                // S4/D2/D3/D5: yolo auto-grades the recorded answer and advances;
+                // no reveal, no self-assessment, no second chance.
+                PrimaryActionButton(
+                    title: "studyFlashcardYoloNext", systemImage: "arrow.forward"
+                ) {
+                    dictation.stop()
+                    state.recordAnswer(draftAnswer)
+                    state.submitYoloAnswer()
+                }
             } else {
                 PrimaryActionButton(title: "studyFlashcardRevealAnswer", systemImage: "eye") {
                     // S3: the answer field (and its mic) goes away on reveal.

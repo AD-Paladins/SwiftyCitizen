@@ -12,6 +12,8 @@ struct SettingsView: View {
     let configuration: OnboardingConfiguration
     
     @State private var showResetConfirmation = false
+    /// S4/D3: opt-in yolo session mode (flashcards + mock test).
+    @AppStorage("yoloSessionModeEnabled") private var yoloEnabled = false
     
     var body: some View {
         ScrollView {
@@ -25,6 +27,22 @@ struct SettingsView: View {
                 SettingsSectionTitle(icon: "paintpalette", title: "settingsAppearance")
                 AppearanceSection()
                     .padding(.bottom, Space.lg.value)
+                SettingsSectionTitle(icon: "waveform", title: "settingsSessionModes")
+                SettingsCard {
+                    // S4/D3: yolo is opt-in; default off keeps the continue-button flow.
+                    Toggle(isOn: $yoloEnabled) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("yoloSessionModeTitle")
+                                .font(CivicText.bodyMD.font)
+                                .foregroundStyle(palette.ink)
+                            Text("yoloSessionModeSubtitle")
+                                .font(CivicText.bodySM.font)
+                                .foregroundStyle(palette.dimmed)
+                        }
+                    }
+                    .tint(palette.primary)
+                }
+                .padding(.bottom, Space.lg.value)
                 SettingsSectionTitle(icon: "info.circle", title: "contentInfoTitle")
                 SettingsCard {
                     NavigationLink {

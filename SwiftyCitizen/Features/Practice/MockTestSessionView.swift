@@ -4,6 +4,8 @@ import SwiftyCitizenCore
 import SwiftyCitizenNetworking
 
 struct MockTestSessionView: View {
+    /// S4/D3: opt-in yolo session flow; default off keeps the continue-button flow.
+    @AppStorage("yoloSessionModeEnabled") private var yoloEnabled = false
     let configuration: OnboardingConfiguration
     let version: USCISTestVersion
     let bank: [QuestionContent]
@@ -464,6 +466,14 @@ struct MockTestSessionView: View {
         // AnswerEvaluator grades against the effective content (resolved official answer);
         // with no jurisdiction/data/override this is the original bank question unchanged.
         let effective = state.currentQuestion.map { effectiveQuestion(for: $0) }
+        if yoloEnabled {
+            // S4/D2/D3: yolo records and advances atomically — no review window.
+            guard state.record(response, evaluating: effective) != nil else { return }
+            selectedOptionIndexes = []
+            answer = ""
+            advance()
+            return
+        }
         guard let recorded = state.record(response, evaluating: effective) else {
             selectedOptionIndexes = []
             answer = ""
