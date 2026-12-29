@@ -142,12 +142,17 @@ public struct FlashcardState {
     /// Yolo mode (S4 with D2/D3/D5): record the current answer, auto-grade it against
     /// the accepted variants and advance regardless of the result — no reveal, no
     /// self-assessment, no second chance. A miss resets the Leitner box to 1.
-    public mutating func submitYoloAnswer() {
-        guard !isComplete, !isRevealed, let question = currentQuestion else { return }
-        let isCorrect = AnswerEvaluator.evaluate(currentAnswer ?? "", against: question)
+    @discardableResult
+    public mutating func submitYoloAnswer(
+        effective: QuestionContent? = nil
+    ) -> FlashcardAttemptRecord? {
+        guard !isComplete, !isRevealed, let question = currentQuestion else { return nil }
+        // Grade against the effective question (resolved official answer or manual
+        // override), matching the mock-test yolo path and the flashcard reveal.
+        let target = effective ?? question
+        let isCorrect = AnswerEvaluator.evaluate(currentAnswer ?? "", against: target)
         if isCorrect {
-            assess(.gotIt)
-            return
+            return assess(.gotIt)
         }
         let attempt = FlashcardAttemptRecord(
             stableID: question.stableID,
@@ -161,5 +166,6 @@ public struct FlashcardState {
         currentIndex += 1
         isRevealed = false
         currentAnswer = nil
+        return attempt
     }
 }

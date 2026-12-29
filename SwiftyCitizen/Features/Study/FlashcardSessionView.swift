@@ -742,7 +742,14 @@ struct FlashcardSessionView: View {
                 ) {
                     dictation.stop()
                     state.recordAnswer(draftAnswer)
-                    state.submitYoloAnswer()
+                    // Persist like the reveal path (JD #56): attempts, progress and
+                    // completion belong to the yolo contract too; grading uses the
+                    // effective question and the draft is cleared per submission.
+                    if let attempt = state.submitYoloAnswer(
+                        effective: state.currentQuestion.map { effectiveQuestion(for: $0) }
+                    ) {
+                        persistAttempt(attempt)
+                    }
                 }
             } else {
                 PrimaryActionButton(title: "studyFlashcardRevealAnswer", systemImage: "eye") {
@@ -923,7 +930,12 @@ struct FlashcardSessionView: View {
             draftAnswer = ""
             return
         }
+        persistAttempt(attempt)
+    }
 
+    /// Shared persistence for reveal and yolo submissions (JD #56): QuestionAttempt
+    /// row, session progress, completion timestamp, draft reset and save.
+    private func persistAttempt(_ attempt: FlashcardAttemptRecord) {
         let record = QuestionAttempt(
             questionStableID: attempt.stableID,
             testVersion: attempt.testVersion,

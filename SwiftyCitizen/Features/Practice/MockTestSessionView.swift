@@ -467,8 +467,10 @@ struct MockTestSessionView: View {
         // with no jurisdiction/data/override this is the original bank question unchanged.
         let effective = state.currentQuestion.map { effectiveQuestion(for: $0) }
         if yoloEnabled {
-            // S4/D2/D3: yolo records and advances atomically — no review window.
-            guard state.record(response, evaluating: effective) != nil else { return }
+            // S4/D2/D3: yolo records and advances atomically — no review window;
+            // persistence mirrors the continue flow (JD #56).
+            guard let recorded = state.record(response, evaluating: effective) else { return }
+            recordAttempt(for: recorded)
             selectedOptionIndexes = []
             answer = ""
             advance()

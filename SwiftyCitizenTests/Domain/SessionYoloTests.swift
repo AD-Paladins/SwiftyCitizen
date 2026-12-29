@@ -52,6 +52,27 @@ struct SessionYoloTests {
         #expect(state.answers.count == 1)
     }
 
+    @Test func yoloGradesAgainstEffectiveQuestionOverride() {
+        var state = FlashcardState(questions: [makeQuestion(id: "a")])
+        let effective = QuestionContent(
+            stableID: "a",
+            testVersion: .twoThousandTwentyFive,
+            officialQuestion: "Question a?",
+            acceptedAnswerVariants: ["a constitutional republic", "republic"],
+            answerCardinality: .exactly(1),
+            topic: "Government",
+            sourceURL: URL(string: "https://www.uscis.gov/citizenship")!,
+            sourceRevision: "2025-09-10",
+            verificationDate: Date(timeIntervalSince1970: 0),
+            isJurisdictionDependent: false,
+            isSixtyFiveTwentyQuestion: false
+        )
+        state.recordAnswer("republic")
+        state.submitYoloAnswer(effective: effective)
+        #expect(state.attempts.first?.assessment == .gotIt)
+        #expect(state.attempts.first?.boxLevel == 2)
+    }
+
     private func makeQuestion(id: String) -> QuestionContent {
         QuestionContent(
             stableID: id,
