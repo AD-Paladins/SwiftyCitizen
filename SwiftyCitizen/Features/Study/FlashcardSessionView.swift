@@ -783,8 +783,30 @@ struct FlashcardSessionView: View {
         try? modelContext.save()
     }
 
+    @State private var stoppedFlash = false
+    @State private var stoppedFlashTask: Task<Void, Never>?
+
+    /// S3: announce each dictation transition and flash the stop cue briefly.
+    private func cueChanged(isNowDictating: Bool) {
+        AccessibilityNotification.Announcement(
+            DictationCue.announcement(isActive: isNowDictating)
+        ).post()
+        stoppedFlashTask?.cancel()
+        if isNowDictating {
+            stoppedFlash = false
+        } else {
+            stoppedFlash = true
+            stoppedFlashTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(2))
+                if !Task.isCancelled { stoppedFlash = false }
+            }
+        }
+    }
+
     private var answerInput: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // S3: dedicated dictation start/stop feedback (cue banner).
+            DictationCueBanner(isActive: dictation.isDictating, showsStoppedFlash: stoppedFlash)
             HStack(alignment: .center, spacing: 8) {
                 Text("studyFlashcardYourAnswer")
                     .font(.caption.weight(.semibold))
@@ -818,6 +840,9 @@ struct FlashcardSessionView: View {
             dictationStatus
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .onChange(of: dictation.isDictating) { _, isNowDictating in
+            cueChanged(isNowDictating: isNowDictating)
+        }
     }
 
     /// Live interim transcript prefixed for VoiceOver (S1).

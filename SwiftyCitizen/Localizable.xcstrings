@@ -4481,6 +4481,38 @@
         }
       }
     },
+    "voiceDictationActiveCue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening: tap Stop when you finish"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchando: toca Detener cuando termines"
+          }
+        }
+      }
+    },
+    "voiceDictationStoppedCue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictation stopped"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictado detenido"
+          }
+        }
+      }
+    },
     "sessionInputModeSwitchToVoice" : {
       "localizations" : {
         "en" : {

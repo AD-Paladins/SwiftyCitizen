@@ -250,8 +250,30 @@ struct MockTestSessionView: View {
     /// Text-mode answer field with the dictation mic, the live interim transcript
     /// and the non-blocking failure note (S1, S2, S3).
     @ViewBuilder
+    @State private var stoppedFlash = false
+    @State private var stoppedFlashTask: Task<Void, Never>?
+
+    /// S3: announce each dictation transition and flash the stop cue briefly.
+    private func cueChanged(isNowDictating: Bool) {
+        AccessibilityNotification.Announcement(
+            DictationCue.announcement(isActive: isNowDictating)
+        ).post()
+        stoppedFlashTask?.cancel()
+        if isNowDictating {
+            stoppedFlash = false
+        } else {
+            stoppedFlash = true
+            stoppedFlashTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(2))
+                if !Task.isCancelled { stoppedFlash = false }
+            }
+        }
+    }
+
     private var textAnswerInput: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // S3: dedicated dictation start/stop feedback (cue banner).
+            DictationCueBanner(isActive: dictation.isDictating, showsStoppedFlash: stoppedFlash)
             if dictation.isAvailable {
                 HStack {
                     // S1/D4: explicit per-session voice/text toggle.
@@ -277,6 +299,9 @@ struct MockTestSessionView: View {
                     .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
             }
             dictationStatus
+        }
+        .onChange(of: dictation.isDictating) { _, isNowDictating in
+            cueChanged(isNowDictating: isNowDictating)
         }
     }
 
