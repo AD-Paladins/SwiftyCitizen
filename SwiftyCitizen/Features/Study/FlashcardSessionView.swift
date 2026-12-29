@@ -791,7 +791,11 @@ struct FlashcardSessionView: View {
                     .foregroundStyle(palette.dimmed)
                 Spacer()
                 // S1/D4: explicit per-session voice/text toggle.
-                InputModeToggleButton(mode: state.inputMode) { state.toggleInputMode() }
+                if dictation.isAvailable {
+                    // Parity with mock test / interview: without a recognizer the
+                    // voice mode would hide the typed field with no mic (JD-A-002).
+                    InputModeToggleButton(mode: state.inputMode) { state.toggleInputMode() }
+                }
                 // S1/S2: the mic renders only when the platform can dictate.
                 if dictation.isAvailable {
                     MicButton(isActive: dictation.isDictating) {

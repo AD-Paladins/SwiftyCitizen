@@ -112,6 +112,18 @@ struct SpeechRecognitionManagerTests {
     }
 
     @Test
+    func recordingCapCommitsInterimAndShowsTimeLimitNote() async throws {
+        let harness = Harness()
+        harness.manager.start(expectedAnswerText: "")
+        harness.session.emitInterim("partial answer")
+        // Cap for an empty expected answer is the 3 s floor.
+        try await Task.sleep(nanoseconds: 3_600_000_000)
+        #expect(harness.deliveredTranscripts == ["partial answer"])
+        #expect(harness.manager.notice == .timeLimitReached)
+        #expect(harness.manager.isDictating == false)
+    }
+
+    @Test
     func stopEndsSessionAndRestoresAudioSession() {
         let harness = Harness()
         harness.manager.start()
