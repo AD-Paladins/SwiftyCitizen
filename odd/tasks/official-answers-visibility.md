@@ -89,4 +89,19 @@ L5. T5 done (this commit): content-pipeline.md gains the visibility bullet under
     entry in the `SettingsView.swift` subview list. Close-out: verified — 356/356 unit tests,
     2/2 visibility UI tests, build-for-testing green, app-level flows unchanged (resolver and
     grading untouched, S6). Failed/pending: none. Next step: push the branch and open the PR
-    based on feat/networking-package (user decision under ordinary repository policy).
+    based on feat/networking-package (user decision under ordinary repository policy).L6. User QA findings (2026-12-29, verbatim): «No muestra la lista completa de
+    preguntas editables, solo pude ver una de todas las que deberian estar» y
+    «Al editar, siempre aparece el placeholder de texto, no deberia estar asi.»
+    Diagnóstico: la lista filtraba por el banco configurado (un banco derivado
+    65/20 mapea un solo stableID; la configuración 2025+toggle 65/20 del usuario
+    mostró 1 fila) y el sheet de edición prellenaba el texto placeholder oficial
+    del banco como si fuera respuesta del aprendiz. Decisión del usuario:
+    «Las 17 mapeadas, sin filtrar por versión». Fix: ManualOverridesView lista los
+    dos bancos publicados (17 filas), el delete usa la versión propia de la
+    pregunta; OfficialAnswerEditSheet nunca prellena variantes placeholder y la
+    pantalla de gestión pasa el override guardado como prefill explícito (el texto
+    descargado une variantes y nunca se prellena, JD-A-005/B-003). Tests RED→GREEN
+    (ManualOverridesListTests + OfficialAnswerEditSheetTests), suite completa verde,
+    Home verificado en simulator. Commit companion (misma rama): 11 SF Symbols
+    inexistentes reemplazados y AppIcon portado del branding F5 de Android
+    (scripts/generate-app-icon.py).

@@ -1,11 +1,12 @@
 import SwiftUI
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 
 /// Edit affordance for a question's official answer (spec T3/S2): the learner types the answer
 /// the app should use instead of the official placeholder. Saved as a `ManualAnswerOverride`
-/// keyed by (stableID, testVersion). The prefill is the single effective variant, or empty when
-/// several are accepted so an unedited save cannot collapse them into one unmatchable string
-/// (JD-A-005/B-003); the full accepted list then renders read-only.
+/// keyed by (stableID, testVersion). The prefill is caller-supplied (the management screen
+/// passes the stored override) or, when nil, the single-variant rule of `initialPrefill(for:)`;
+/// the full accepted list then renders read-only.
 struct OfficialAnswerEditSheet: View {
     let question: QuestionContent
     let onSave: (String) -> Void
@@ -14,17 +15,22 @@ struct OfficialAnswerEditSheet: View {
     @Environment(ThemeManager.self) private var themeManager
     @State private var text: String
 
-    init(question: QuestionContent, onSave: @escaping (String) -> Void) {
+    /// - Parameter prefill: explicit field prefill; when nil the single-variant rule of
+    ///   `initialPrefill(for:)` applies to the question's accepted variants.
+    init(question: QuestionContent, prefill: String? = nil, onSave: @escaping (String) -> Void) {
         self.question = question
         self.onSave = onSave
-        _text = State(initialValue: Self.initialPrefill(for: question.acceptedAnswerVariants))
+        _text = State(initialValue: prefill ?? Self.initialPrefill(for: question.acceptedAnswerVariants))
     }
 
-    /// Prefill rule (JD-A-005/B-003): a single accepted variant prefills the field so an
-    /// unedited save preserves grading; several variants joined with ", " would match nothing,
-    /// so the field starts empty and the official list renders read-only.
+    /// Prefill rule (JD-A-005/B-003 + 2026-12-29 user-reported fix): a single accepted variant
+    /// prefills the field so an unedited save preserves grading; several variants joined with
+    /// ", " would match nothing, so the field starts empty and the official list renders
+    /// read-only. The official placeholder text is bank content, never the learner's answer,
+    /// and is never prefilled into the field.
     static func initialPrefill(for variants: [String]) -> String {
-        variants.count == 1 ? variants[0] : ""
+        guard variants.count == 1, !OfficialAnswerResolver.isPlaceholder(variants) else { return "" }
+        return variants[0]
     }
 
     private var trimmedText: String {
