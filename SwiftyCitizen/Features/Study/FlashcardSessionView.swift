@@ -792,7 +792,12 @@ struct FlashcardSessionView: View {
                 Spacer()
                 // S1/S2: the mic renders only when the platform can dictate.
                 if dictation.isAvailable {
-                    MicButton(isActive: dictation.isDictating) { dictation.toggle() }
+                    MicButton(isActive: dictation.isDictating) {
+                        let expected = state.currentQuestion.map {
+                            AnswerRecordingCap.expectedText(for: $0.acceptedAnswerVariants)
+                        }
+                        dictation.toggle(expectedAnswerText: expected)
+                    }
                 }
             }
             TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)

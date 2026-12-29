@@ -162,18 +162,20 @@ final class SpeechRecognitionManager: ObservableObject {
     }
 
     /// Mic-button action: stop while dictating, otherwise start (S1).
-    func toggle() {
+    /// `expectedAnswerText` enables the per-answer recording cap (S2 / D1);
+    /// without it the session runs until the learner stops it (previous behaviour).
+    func toggle(expectedAnswerText: String? = nil) {
         if isDictating {
             stop()
         } else {
-            start()
+            start(expectedAnswerText: expectedAnswerText)
         }
     }
 
     /// Starts dictation. No-op when recognition is unavailable (S2) or a session
     /// is already running (S3, one at a time). The microphone permission is
     /// requested here — on the first tap that needs it (I4).
-    func start() {
+    func start(expectedAnswerText: String? = nil) {
         guard isRecognitionAvailable(), session == nil else { return }
         let requestGeneration = generation
         requestMicrophonePermission { [weak self] granted in
@@ -185,7 +187,7 @@ final class SpeechRecognitionManager: ObservableObject {
                 self.notice = .permissionDenied
                 return
             }
-            self.begin()
+            self.begin(expectedAnswerText: expectedAnswerText)
         }
     }
 
@@ -195,7 +197,7 @@ final class SpeechRecognitionManager: ObservableObject {
         endSession()
     }
 
-    private func begin() {
+    private func begin(expectedAnswerText: String? = nil) {
         generation += 1
         let sessionGeneration = generation
         // I3: the mic-capable category must be active before audio capture starts.
@@ -225,6 +227,16 @@ final class SpeechRecognitionManager: ObservableObject {
             isDictating = true
             // A note from an earlier failed session is stale once listening resumes (S3).
             notice = nil
+            // S2 / D1: schedule the per-answer recording cap; endSession() bumps the
+            // generation so a stale schedule can never stop a later session.
+            if let expectedAnswerText {
+                let cap = AnswerRecordingCap.seconds(forAnswerText: expectedAnswerText)
+                let scheduledGeneration = generation
+                DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(cap)) { [weak self] in
+                    guard let self, self.generation == scheduledGeneration else { return }
+                    self.stop()
+                }
+            }
         } catch {
             // Non-fatal (S3): the note replaces the mic with plain typing.
             notice = SpeechRecognitionFailure.classify(error)

@@ -155,7 +155,12 @@ struct InterviewSessionView: View {
             if dictation.isAvailable {
                 HStack {
                     Spacer()
-                    MicButton(isActive: dictation.isDictating) { dictation.toggle() }
+                    MicButton(isActive: dictation.isDictating) {
+                        let expected = state.currentQuestion.map {
+                            AnswerRecordingCap.expectedText(for: $0.acceptedAnswerVariants)
+                        }
+                        dictation.toggle(expectedAnswerText: expected)
+                    }
                 }
             }
             TextField("mocktestSessionTypeAnswer", text: $answer, axis: .vertical)
