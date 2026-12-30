@@ -738,7 +738,9 @@ struct FlashcardSessionView: View {
                 // S4/D2/D3/D5: yolo auto-grades the recorded answer and advances;
                 // no reveal, no self-assessment, no second chance.
                 PrimaryActionButton(
-                    title: "studyFlashcardYoloNext", systemImage: "arrow.forward"
+                    title: "studyFlashcardYoloNext", systemImage: "arrow.forward",
+                    enabled: state.canSubmitAnswer(
+                        interimTranscript: dictation.interimTranscript)
                 ) {
                     dictation.stop()
                     state.recordAnswer(draftAnswer)
@@ -752,7 +754,11 @@ struct FlashcardSessionView: View {
                     }
                 }
             } else {
-                PrimaryActionButton(title: "studyFlashcardRevealAnswer", systemImage: "eye") {
+                PrimaryActionButton(
+                    title: "studyFlashcardRevealAnswer", systemImage: "eye",
+                    enabled: state.canSubmitAnswer(
+                        interimTranscript: dictation.interimTranscript)
+                ) {
                     // S3: the answer field (and its mic) goes away on reveal.
                     dictation.stop()
                     state.recordAnswer(draftAnswer)
@@ -848,6 +854,16 @@ struct FlashcardSessionView: View {
                 }
             }
             // S1/D4: the typed field hides while the session is in voice mode.
+            if state.inputMode == .voice && !draftAnswer.isEmpty {
+                // Voice feedback patch: the committed transcript stays visible while the
+                // typed field is hidden, so the learner sees what was heard.
+                Text(draftAnswer)
+                    .font(.subheadline)
+                    .foregroundStyle(palette.ink)
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
+            }
             if state.inputMode == .text {
                 TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
                     .multilineTextAlignment(.leading)
