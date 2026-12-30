@@ -86,6 +86,18 @@ AccessibilityNotification announcements (no live-region API in UIKit/SwiftUI); m
 and interview inherit the shared waveform mic but not the four-state surface (Practice
 outside surfaces).
 
+L8 (2026-12-30): Judgment Day over PR #58 closed. Discovery: JD-A rows A-001 (caret
+laid out at the card's right margin instead of trailing the text), A-002 (announcement
+flood per interim update under VoiceOver), A-003 (commit check leaking into the typed
+flow) all WARNING, A-004 SUGGESTION (cap with zero speech draws the check on the dimmed
+button and the notice claims a committed tail); JD-B row B-001 CRITICAL (cap notice
+survives card advance, stale .capped affordance on fresh cards), B-002/B-003 WARNING
+corroborating A-003/A-002. Fix round 1 of 2: `clearNotice()` wired at `persistAttempt`
+(commit `56abb6f`, 2 focused tests reproducing the frozen scenario). Scoped re-judgment:
+JD-B-001 verified. Final verification: full suite 436 tests / 46 suites TEST SUCCEEDED.
+JUDGMENT: APPROVED. WARNING/SUGGESTION rows stay informational backlog, no fixes
+scheduled.
+
 L7 (2026-12-30): slice boundary recorded — the branch is 637 authored lines in 11
 commits against origin/main, past the ~400-line guideline. The excess is mostly
 already-reviewed content pulled in by the base merges (origin/main sync + patch #57);
