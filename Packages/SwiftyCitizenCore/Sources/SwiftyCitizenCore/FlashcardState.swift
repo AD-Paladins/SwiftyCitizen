@@ -32,6 +32,15 @@ public struct FlashcardState {
     /// Leitner box per question (stableID -> box). New cards start in box 1.
     public private(set) var boxes: [String: Int]
     /// Per-session voice/text input mode (S1 / D4); defaults to `.text`.
+    /// Submit/continue gate (voice feedback patch): voice mode counts the live interim
+    /// transcript because the typed field is hidden; text mode only the field.
+    public func canSubmitAnswer(interimTranscript: String = "") -> Bool {
+        let hasFieldAnswer = !(currentAnswer?.isEmpty ?? true)
+        let hasLiveTranscript =
+            !interimTranscript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return inputMode == .voice ? hasFieldAnswer || hasLiveTranscript : hasFieldAnswer
+    }
+
     public private(set) var inputMode: SessionInputMode = .text
 
     public init(questions: [QuestionContent]) {
