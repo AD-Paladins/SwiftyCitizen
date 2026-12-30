@@ -75,3 +75,13 @@ L5 (2026-12-29, verbatim owner approval and plan request): «Se ve super genial 
 version unified! te amo! hahaha. Aprovado. Hay que hacer el plan para ios, android y web
 (que se esta quedando atras).» Resolved: T2 done with direction 04; implementation split
 per repo into T3 (iOS, this doc), T5 (Android) and T6 (Web), verified together in T4.
+
+L6 (2026-12-30): T3 implemented on `feat/voice-ui-animations` (base fixed first: merge
+`2482eec` origin/main + `0122bcf` patch #57). Commits `cc82718` (VoiceFeedbackState
+precedence listening > cap-notice > committed > idle, 5 tests), `8311314` (waveform mic
+with ring pulse and reduced-motion snapping), `ddc2d9d` (committed card, caret interim
+line, cap notice slide in both modes, opt-in check draw). Focused tests 28/28, build
+green; full suite gate running (job-62). Deviations recorded: interim updates use
+AccessibilityNotification announcements (no live-region API in UIKit/SwiftUI); mock-test
+and interview inherit the shared waveform mic but not the four-state surface (Practice
+outside surfaces).
