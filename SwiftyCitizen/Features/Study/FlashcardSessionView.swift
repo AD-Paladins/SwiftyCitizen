@@ -511,6 +511,7 @@ struct FlashcardSessionView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(ThemeManager.self) private var themeManager
     @Environment(SessionActivityCoordinator.self) private var sessionCoordinator
     @Environment(OfficialAnswersService.self) private var officialAnswers
@@ -740,7 +741,8 @@ struct FlashcardSessionView: View {
                 PrimaryActionButton(
                     title: "studyFlashcardYoloNext", systemImage: "arrow.forward",
                     enabled: state.canSubmitAnswer(
-                        interimTranscript: dictation.interimTranscript)
+                        interimTranscript: dictation.interimTranscript),
+                    showsCommitCheck: showsCommitCheck
                 ) {
                     // JD #57 A-002/B-002: capture the live interim before stop()
                     // cancels the session, so the spoken answer survives submission.
@@ -759,7 +761,8 @@ struct FlashcardSessionView: View {
                 PrimaryActionButton(
                     title: "studyFlashcardRevealAnswer", systemImage: "eye",
                     enabled: state.canSubmitAnswer(
-                        interimTranscript: dictation.interimTranscript)
+                        interimTranscript: dictation.interimTranscript),
+                    showsCommitCheck: showsCommitCheck
                 ) {
                     // S3: the answer field (and its mic) goes away on reveal.
                     // JD #57 A-002/B-002: capture the live interim before stop().
@@ -856,18 +859,17 @@ struct FlashcardSessionView: View {
                     }
                 }
             }
-            // S1/D4: the typed field hides while the session is in voice mode.
-            if state.inputMode == .voice && !draftAnswer.isEmpty {
-                // Voice feedback patch: the committed transcript stays visible while the
-                // typed field is hidden, so the learner sees what was heard.
-                Text(draftAnswer)
-                    .font(.subheadline)
-                    .foregroundStyle(palette.ink)
-                    .padding(12)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
-            }
-            if state.inputMode == .text {
+            // Direction 04 (T3): the voice feedback surface. In voice mode the
+            // committed card, the live caret line and the cap notice animate
+            // between the four states; reduced motion snaps to the composed end
+            // state. S1/D4: the typed field hides while the session is in voice
+            // mode, and the committed transcript stays visible in its place.
+            if state.inputMode == .voice {
+                if !draftAnswer.isEmpty {
+                    CommittedTranscriptCard(text: draftAnswer)
+                }
+                liveInterimLine
+            } else {
                 TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
                     .multilineTextAlignment(.leading)
                     .lineLimit(1...4)
@@ -877,11 +879,21 @@ struct FlashcardSessionView: View {
                         RoundedRectangle(cornerRadius: 12)
                             .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
                     )
+                liveInterimLine
             }
-            // S1: live interim transcript; S3: non-blocking failure note.
+            // Direction 04 (T3): the cap notice slides in when the recording cap
+            // committed the tail — in BOTH input modes, because the cap ends the
+            // session wherever the mic runs.
+            if voiceFeedbackState == .capped {
+                CapNotice()
+            }
+            // S3: non-blocking failure note (the cap notice renders above).
             dictationStatus
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        // Direction 04 (T3): state transitions animate the surface; with
+        // reduced motion the animation is nil and everything snaps.
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: voiceFeedbackState)
         .onChange(of: dictation.isDictating) { _, isNowDictating in
             cueChanged(isNowDictating: isNowDictating)
         }
@@ -901,21 +913,37 @@ struct FlashcardSessionView: View {
         state.recordAnswer(draftAnswer)
     }
 
-    /// Live interim transcript prefixed for VoiceOver (S1).
-    private var dictationListeningText: String {
-        String(localized: "voiceDictationListeningPrefix") + dictation.interimTranscript
+    /// Direction 04 (T3): the feedback state driving the voice surface motion.
+    /// The committed answer is the session's own submit gate (canSubmitAnswer)
+    /// with no live interim folded in.
+    private var voiceFeedbackState: VoiceFeedbackState {
+        VoiceFeedback.state(
+            isDictating: dictation.isDictating,
+            hasCommittedAnswer: state.canSubmitAnswer(interimTranscript: ""),
+            notice: dictation.notice)
     }
 
-    /// Live interim transcript plus the last non-blocking dictation note (S1, S3).
+    /// The submit check draws once the answer is committed (or the cap kept it).
+    private var showsCommitCheck: Bool {
+        voiceFeedbackState == .committed || voiceFeedbackState == .capped
+    }
+
+    /// S1: the live interim transcript line — shown while dictation runs or text
+    /// is pending — with the blinking caret and the polite VoiceOver live region.
+    @ViewBuilder
+    private var liveInterimLine: some View {
+        if dictation.isDictating || !dictation.interimTranscript.isEmpty {
+            InterimTranscriptLine(
+                text: dictation.interimTranscript, showsCaret: dictation.isDictating)
+        }
+    }
+
+    /// The last non-blocking dictation note other than the cap notice (S3). The
+    /// cap notice renders as the sliding CapNotice inside the feedback surface
+    /// (Direction 04, T3), not here.
     @ViewBuilder
     private var dictationStatus: some View {
-        if !dictation.interimTranscript.isEmpty {
-            Text(dictationListeningText)
-                .font(.footnote)
-                .foregroundStyle(palette.dimmed)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        if let notice = dictation.notice {
+        if let notice = dictation.notice, notice != .timeLimitReached {
             Text(notice.message)
                 .font(.footnote)
                 .foregroundStyle(palette.warning)
