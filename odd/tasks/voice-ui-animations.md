@@ -85,3 +85,10 @@ green; full suite gate running (job-62). Deviations recorded: interim updates us
 AccessibilityNotification announcements (no live-region API in UIKit/SwiftUI); mock-test
 and interview inherit the shared waveform mic but not the four-state surface (Practice
 outside surfaces).
+
+L7 (2026-12-30): slice boundary recorded — the branch is 637 authored lines in 11
+commits against origin/main, past the ~400-line guideline. The excess is mostly
+already-reviewed content pulled in by the base merges (origin/main sync + patch #57);
+the delivery shape is decided at publish time: open the PR only after the owner merges
+#33/#57/#34, so the PR diff carries only the new direction-04 code; if it still
+overshoots, split into chained PRs (state machine + mic first, surface wiring second).
