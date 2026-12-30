@@ -31,6 +31,8 @@ public struct MockTestState {
     public private(set) var currentIndex: Int
     public private(set) var answers: [MockTestAnswer]
     public private(set) var skippedIDs: [String]
+    /// Per-session voice/text input mode (S1 / D4); defaults to `.text`.
+    public private(set) var inputMode: SessionInputMode = .text
 
     public init(
         questions: [QuestionContent],
@@ -110,6 +112,11 @@ public struct MockTestState {
         record(response, answeredAt: answeredAt)
         currentIndex += 1
         return phase
+    }
+
+    /// Flips the per-session input mode (D4 explicit toggle).
+    public mutating func toggleInputMode() {
+        inputMode = (inputMode == .text) ? .voice : .text
     }
 
     public mutating func advance() {

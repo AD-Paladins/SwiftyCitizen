@@ -33,6 +33,9 @@ enum SpeechRecognitionFailure: Equatable {
     /// Any other engine failure; the payload is the framework's own description
     /// and an empty payload falls back to the generic note.
     case engine(String)
+    /// The per-answer recording cap elapsed (S2/D1); the interim transcript was
+    /// committed so the partial answer survives (JD-A-001).
+    case timeLimitReached
 
     /// Maps a recognition error onto a failure kind. The Speech framework
     /// reports "no speech heard" as an audio-read failure, network problems on
@@ -60,6 +63,8 @@ enum SpeechRecognitionFailure: Equatable {
             String(localized: "voiceDictationPermissionDenied")
         case .network:
             String(localized: "voiceDictationErrorNetwork")
+        case .timeLimitReached:
+            String(localized: "voiceDictationTimeLimit")
         case .engine(let detail):
             detail.isEmpty ? String(localized: "voiceDictationErrorGeneric") : detail
         }
@@ -162,18 +167,20 @@ final class SpeechRecognitionManager: ObservableObject {
     }
 
     /// Mic-button action: stop while dictating, otherwise start (S1).
-    func toggle() {
+    /// `expectedAnswerText` enables the per-answer recording cap (S2 / D1);
+    /// without it the session runs until the learner stops it (previous behaviour).
+    func toggle(expectedAnswerText: String? = nil) {
         if isDictating {
             stop()
         } else {
-            start()
+            start(expectedAnswerText: expectedAnswerText)
         }
     }
 
     /// Starts dictation. No-op when recognition is unavailable (S2) or a session
     /// is already running (S3, one at a time). The microphone permission is
     /// requested here — on the first tap that needs it (I4).
-    func start() {
+    func start(expectedAnswerText: String? = nil) {
         guard isRecognitionAvailable(), session == nil else { return }
         let requestGeneration = generation
         requestMicrophonePermission { [weak self] granted in
@@ -185,7 +192,7 @@ final class SpeechRecognitionManager: ObservableObject {
                 self.notice = .permissionDenied
                 return
             }
-            self.begin()
+            self.begin(expectedAnswerText: expectedAnswerText)
         }
     }
 
@@ -195,7 +202,7 @@ final class SpeechRecognitionManager: ObservableObject {
         endSession()
     }
 
-    private func begin() {
+    private func begin(expectedAnswerText: String? = nil) {
         generation += 1
         let sessionGeneration = generation
         // I3: the mic-capable category must be active before audio capture starts.
@@ -225,11 +232,36 @@ final class SpeechRecognitionManager: ObservableObject {
             isDictating = true
             // A note from an earlier failed session is stale once listening resumes (S3).
             notice = nil
+            // S2 / D1: schedule the per-answer recording cap; endSession() bumps the
+            // generation so a stale schedule can never stop a later session.
+            if let expectedAnswerText {
+                let cap = AnswerRecordingCap.seconds(forAnswerText: expectedAnswerText)
+                let scheduledGeneration = generation
+                DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(cap)) { [weak self] in
+                    guard let self, self.generation == scheduledGeneration else { return }
+                    // In-flow boundary: commit the partial answer and say so
+                    // (JD-A-001); stop() stays CANCEL-by-design for teardown.
+                    self.endForCap()
+                }
+            }
         } catch {
             // Non-fatal (S3): the note replaces the mic with plain typing.
             notice = SpeechRecognitionFailure.classify(error)
             endSession()
         }
+    }
+
+    /// Ends the session at the recording cap (S2/D1). Unlike `stop()` — CANCEL by
+    /// design for teardown paths — the cap is an in-flow boundary: it commits any
+    /// interim transcript so the learner's partial answer survives, then shows a
+    /// non-blocking note instead of failing silently (JD-A-001).
+    func endForCap() {
+        guard isDictating else { return }
+        if !interimTranscript.isEmpty {
+            onFinalTranscript?(interimTranscript)
+        }
+        notice = .timeLimitReached
+        endSession()
     }
 
     private func endSession() {

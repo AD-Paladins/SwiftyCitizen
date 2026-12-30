@@ -150,19 +150,51 @@ struct InterviewSessionView: View {
 
     /// Dictation mic + typed fallback: the final transcript appends to the field
     /// and the field stays editable (same contract as the mock-test session).
+    @State private var stoppedFlash = false
+    @State private var stoppedFlashTask: Task<Void, Never>?
+
+    /// S3: announce each dictation transition and flash the stop cue briefly.
+    private func cueChanged(isNowDictating: Bool) {
+        AccessibilityNotification.Announcement(
+            DictationCue.announcement(isActive: isNowDictating)
+        ).post()
+        stoppedFlashTask?.cancel()
+        if isNowDictating {
+            stoppedFlash = false
+        } else {
+            stoppedFlash = true
+            stoppedFlashTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(2))
+                if !Task.isCancelled { stoppedFlash = false }
+            }
+        }
+    }
+
     private var answerInput: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // S3: dedicated dictation start/stop feedback (cue banner).
+            DictationCueBanner(isActive: dictation.isDictating, showsStoppedFlash: stoppedFlash)
             if dictation.isAvailable {
                 HStack {
+                    // S1/D4: explicit per-session voice/text toggle.
+                    InputModeToggleButton(mode: state.inputMode) { state.toggleInputMode() }
                     Spacer()
-                    MicButton(isActive: dictation.isDictating) { dictation.toggle() }
+                    MicButton(isActive: dictation.isDictating) {
+                        let expected = state.currentQuestion.map {
+                            AnswerRecordingCap.expectedText(for: $0.acceptedAnswerVariants)
+                        }
+                        dictation.toggle(expectedAnswerText: expected)
+                    }
                 }
             }
-            TextField("mocktestSessionTypeAnswer", text: $answer, axis: .vertical)
-                .textFieldStyle(.roundedBorder)
-                .lineLimit(3...6)
-                .padding(20)
-                .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+            // S1/D4: the typed field hides while the session is in voice mode.
+            if state.inputMode == .text {
+                TextField("mocktestSessionTypeAnswer", text: $answer, axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .lineLimit(3...6)
+                    .padding(20)
+                    .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
+            }
             if !dictation.interimTranscript.isEmpty {
                 Text(
                     String(localized: "voiceDictationListeningPrefix")
@@ -178,6 +210,9 @@ struct InterviewSessionView: View {
                     .foregroundStyle(palette.warning)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
+        }
+        .onChange(of: dictation.isDictating) { _, isNowDictating in
+            cueChanged(isNowDictating: isNowDictating)
         }
     }
 
