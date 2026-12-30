@@ -4,6 +4,8 @@ import SwiftyCitizenCore
 import SwiftyCitizenNetworking
 
 struct MockTestSessionView: View {
+    /// S4/D3: opt-in yolo session flow; default off keeps the continue-button flow.
+    @AppStorage("yoloSessionModeEnabled") private var yoloEnabled = false
     let configuration: OnboardingConfiguration
     let version: USCISTestVersion
     let bank: [QuestionContent]
@@ -250,8 +252,30 @@ struct MockTestSessionView: View {
     /// Text-mode answer field with the dictation mic, the live interim transcript
     /// and the non-blocking failure note (S1, S2, S3).
     @ViewBuilder
+    @State private var stoppedFlash = false
+    @State private var stoppedFlashTask: Task<Void, Never>?
+
+    /// S3: announce each dictation transition and flash the stop cue briefly.
+    private func cueChanged(isNowDictating: Bool) {
+        AccessibilityNotification.Announcement(
+            DictationCue.announcement(isActive: isNowDictating)
+        ).post()
+        stoppedFlashTask?.cancel()
+        if isNowDictating {
+            stoppedFlash = false
+        } else {
+            stoppedFlash = true
+            stoppedFlashTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(2))
+                if !Task.isCancelled { stoppedFlash = false }
+            }
+        }
+    }
+
     private var textAnswerInput: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // S3: dedicated dictation start/stop feedback (cue banner).
+            DictationCueBanner(isActive: dictation.isDictating, showsStoppedFlash: stoppedFlash)
             if dictation.isAvailable {
                 HStack {
                     // S1/D4: explicit per-session voice/text toggle.
@@ -277,6 +301,9 @@ struct MockTestSessionView: View {
                     .background(palette.surface, in: RoundedRectangle(cornerRadius: 12))
             }
             dictationStatus
+        }
+        .onChange(of: dictation.isDictating) { _, isNowDictating in
+            cueChanged(isNowDictating: isNowDictating)
         }
     }
 
@@ -439,6 +466,16 @@ struct MockTestSessionView: View {
         // AnswerEvaluator grades against the effective content (resolved official answer);
         // with no jurisdiction/data/override this is the original bank question unchanged.
         let effective = state.currentQuestion.map { effectiveQuestion(for: $0) }
+        if yoloEnabled {
+            // S4/D2/D3: yolo records and advances atomically — no review window;
+            // persistence mirrors the continue flow (JD #56).
+            guard let recorded = state.record(response, evaluating: effective) else { return }
+            recordAttempt(for: recorded)
+            selectedOptionIndexes = []
+            answer = ""
+            advance()
+            return
+        }
         guard let recorded = state.record(response, evaluating: effective) else {
             selectedOptionIndexes = []
             answer = ""

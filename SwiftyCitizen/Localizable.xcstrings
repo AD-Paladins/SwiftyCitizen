@@ -4497,6 +4497,102 @@
         }
       }
     },
+    "settingsSessionModes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session modes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modos de sesión"
+          }
+        }
+      }
+    },
+    "yoloSessionModeTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yolo mode"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo yolo"
+          }
+        }
+      }
+    },
+    "yoloSessionModeSubtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No second chance: answer and go straight to the next question"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin segunda oportunidad: responde y pasa directo a la siguiente"
+          }
+        }
+      }
+    },
+    "studyFlashcardYoloNext" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next question"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente pregunta"
+          }
+        }
+      }
+    },
+    "voiceDictationActiveCue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening: tap Stop when you finish"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchando: toca Detener cuando termines"
+          }
+        }
+      }
+    },
+    "voiceDictationStoppedCue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictation stopped"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictado detenido"
+          }
+        }
+      }
+    },
     "sessionInputModeSwitchToVoice" : {
       "localizations" : {
         "en" : {
