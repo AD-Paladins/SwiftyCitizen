@@ -57,3 +57,10 @@ files (`Shared/Theme/AppTheme.swift`, `CivicText.swift`, `Space.swift`; the tool
 `design/voice-listening-feedback/01-live-waveform.html`,
 `02-breathing-orb.html`, `03-choreographed-storyboard.html` + `design.json`. T1 done;
 T2 awaits owner choice.
+
+L4 (2026-12-29, verbatim owner decision): «Me encanta el Direction 01 y la forma del
+Direction 03. Descartemos el 02 y demos prioridad a alternativas unificando las
+animaciones del 01 dentro del 03. Que te parece?» Resolved: 02 removed from disk and
+manifest; `04-waveform-storyboard.html` written as the unified direction (01's live
+mechanics inside 03's illustrated keyframe format, synced via one state machine). T2
+awaits owner validation of 04 before T3 implementation.
