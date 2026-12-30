@@ -28,12 +28,18 @@ alternativas.»
 - T1 (S1, S3): explore the voice feedback surface and write three clearly different
   directions under `design/voice-listening-feedback/` plus the design-system sync.
   Route: inline (design). Commit: design manifest lives in the index repo; ODD doc here.
-- T2 (S1): owner picks a direction (or asks for variants). Route: human decision.
-- T3 (S1, S3): implement the chosen direction in iOS and Android with parity, honoring
-  `prefers-reduced-motion` and keeping every state perceivable without motion.
-  Route: worker or inline by size at implementation time.
-- T4 (S1): verify on simulator/emulator/physical device, including reduced motion.
-  Route: inline.
+- T2 (S1): owner picks a direction (or asks for variants). DONE: direction 04 approved
+  (see L5). Route: human decision.
+- T3 (S1, S3): implement direction 04 in iOS: waveform mic with ring pulse, caret live
+  transcript, submit fill + check draw, cap notice slide; `prefers-reduced-motion`
+  snapping and VoiceOver labels. Route: worker or inline by size at implementation time.
+- T5 (S1): implement direction 04 in Android. Tracked in
+  `SwiftyCitizen-android/odd/tasks/voice-ui-animations.md`.
+- T6 (S1): Web voice-mode parity (session toggle, committed-transcript label, submit
+  gating) plus direction 04 motion. Tracked in
+  `SwiftCitizen-Web/odd/tasks/voice-ui-animations.md`.
+- T4 (S1): cross-repo verification on simulator/emulator/browser, including reduced
+  motion and parity screenshots. Route: inline.
 
 ## Log
 
@@ -64,3 +70,8 @@ animaciones del 01 dentro del 03. Que te parece?» Resolved: 02 removed from dis
 manifest; `04-waveform-storyboard.html` written as the unified direction (01's live
 mechanics inside 03's illustrated keyframe format, synced via one state machine). T2
 awaits owner validation of 04 before T3 implementation.
+
+L5 (2026-12-29, verbatim owner approval and plan request): «Se ve super genial la
+version unified! te amo! hahaha. Aprovado. Hay que hacer el plan para ios, android y web
+(que se esta quedando atras).» Resolved: T2 done with direction 04; implementation split
+per repo into T3 (iOS, this doc), T5 (Android) and T6 (Web), verified together in T4.
