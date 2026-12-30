@@ -501,6 +501,8 @@ struct SelfAssessmentControl: View {
 }
 
 struct FlashcardSessionView: View {
+    /// S4/D3: opt-in yolo session flow; default off keeps the continue-button flow.
+    @AppStorage("yoloSessionModeEnabled") private var yoloEnabled = false
     let configuration: OnboardingConfiguration
     let mode: StudyMode
     let initialQuestions: [QuestionContent]
@@ -732,6 +734,23 @@ struct FlashcardSessionView: View {
             if state.isRevealed {
                 SelfAssessmentControl(
                     onSelect: { assessment in record(assessment) }, currentBox: state.currentBox)
+            } else if yoloEnabled {
+                // S4/D2/D3/D5: yolo auto-grades the recorded answer and advances;
+                // no reveal, no self-assessment, no second chance.
+                PrimaryActionButton(
+                    title: "studyFlashcardYoloNext", systemImage: "arrow.forward"
+                ) {
+                    dictation.stop()
+                    state.recordAnswer(draftAnswer)
+                    // Persist like the reveal path (JD #56): attempts, progress and
+                    // completion belong to the yolo contract too; grading uses the
+                    // effective question and the draft is cleared per submission.
+                    if let attempt = state.submitYoloAnswer(
+                        effective: state.currentQuestion.map { effectiveQuestion(for: $0) }
+                    ) {
+                        persistAttempt(attempt)
+                    }
+                }
             } else {
                 PrimaryActionButton(title: "studyFlashcardRevealAnswer", systemImage: "eye") {
                     // S3: the answer field (and its mic) goes away on reveal.
@@ -783,31 +802,70 @@ struct FlashcardSessionView: View {
         try? modelContext.save()
     }
 
+    @State private var stoppedFlash = false
+    @State private var stoppedFlashTask: Task<Void, Never>?
+
+    /// S3: announce each dictation transition and flash the stop cue briefly.
+    private func cueChanged(isNowDictating: Bool) {
+        AccessibilityNotification.Announcement(
+            DictationCue.announcement(isActive: isNowDictating)
+        ).post()
+        stoppedFlashTask?.cancel()
+        if isNowDictating {
+            stoppedFlash = false
+        } else {
+            stoppedFlash = true
+            stoppedFlashTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(2))
+                if !Task.isCancelled { stoppedFlash = false }
+            }
+        }
+    }
+
     private var answerInput: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // S3: dedicated dictation start/stop feedback (cue banner).
+            DictationCueBanner(isActive: dictation.isDictating, showsStoppedFlash: stoppedFlash)
             HStack(alignment: .center, spacing: 8) {
                 Text("studyFlashcardYourAnswer")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.dimmed)
                 Spacer()
+                // S1/D4: explicit per-session voice/text toggle.
+                if dictation.isAvailable {
+                    // Parity with mock test / interview: without a recognizer the
+                    // voice mode would hide the typed field with no mic (JD-A-002).
+                    InputModeToggleButton(mode: state.inputMode) { state.toggleInputMode() }
+                }
                 // S1/S2: the mic renders only when the platform can dictate.
                 if dictation.isAvailable {
-                    MicButton(isActive: dictation.isDictating) { dictation.toggle() }
+                    MicButton(isActive: dictation.isDictating) {
+                        let expected = state.currentQuestion.map {
+                            AnswerRecordingCap.expectedText(for: $0.acceptedAnswerVariants)
+                        }
+                        dictation.toggle(expectedAnswerText: expected)
+                    }
                 }
             }
-            TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
-                .multilineTextAlignment(.leading)
-                .lineLimit(1...4)
-                .padding(12)
-                .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
-                )
+            // S1/D4: the typed field hides while the session is in voice mode.
+            if state.inputMode == .text {
+                TextField("studyFlashcardOptionalPractice", text: $draftAnswer, axis: .vertical)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(1...4)
+                    .padding(12)
+                    .background(palette.canvas, in: RoundedRectangle(cornerRadius: 12))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(palette.dimmed.opacity(0.3), lineWidth: 1)
+                    )
+            }
             // S1: live interim transcript; S3: non-blocking failure note.
             dictationStatus
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .onChange(of: dictation.isDictating) { _, isNowDictating in
+            cueChanged(isNowDictating: isNowDictating)
+        }
     }
 
     /// Live interim transcript prefixed for VoiceOver (S1).
@@ -872,7 +930,12 @@ struct FlashcardSessionView: View {
             draftAnswer = ""
             return
         }
+        persistAttempt(attempt)
+    }
 
+    /// Shared persistence for reveal and yolo submissions (JD #56): QuestionAttempt
+    /// row, session progress, completion timestamp, draft reset and save.
+    private func persistAttempt(_ attempt: FlashcardAttemptRecord) {
         let record = QuestionAttempt(
             questionStableID: attempt.stableID,
             testVersion: attempt.testVersion,
