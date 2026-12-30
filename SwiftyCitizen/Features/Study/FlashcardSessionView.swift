@@ -742,8 +742,10 @@ struct FlashcardSessionView: View {
                     enabled: state.canSubmitAnswer(
                         interimTranscript: dictation.interimTranscript)
                 ) {
+                    // JD #57 A-002/B-002: capture the live interim before stop()
+                    // cancels the session, so the spoken answer survives submission.
+                    commitInterimForSubmit()
                     dictation.stop()
-                    state.recordAnswer(draftAnswer)
                     // Persist like the reveal path (JD #56): attempts, progress and
                     // completion belong to the yolo contract too; grading uses the
                     // effective question and the draft is cleared per submission.
@@ -760,8 +762,9 @@ struct FlashcardSessionView: View {
                         interimTranscript: dictation.interimTranscript)
                 ) {
                     // S3: the answer field (and its mic) goes away on reveal.
+                    // JD #57 A-002/B-002: capture the live interim before stop().
+                    commitInterimForSubmit()
                     dictation.stop()
-                    state.recordAnswer(draftAnswer)
                     state.reveal()
                 }
             }
@@ -882,6 +885,20 @@ struct FlashcardSessionView: View {
         .onChange(of: dictation.isDictating) { _, isNowDictating in
             cueChanged(isNowDictating: isNowDictating)
         }
+        // JD #57 A-001/B-001: keep the session state in sync with the draft so the
+        // submit gate sees typed text and finalized transcripts, not just view state.
+        .onChange(of: draftAnswer) { _, newValue in
+            state.recordAnswer(newValue)
+        }
+    }
+
+    /// JD #57 A-002/B-002: fold the live interim transcript into the draft and the
+    /// session state before `dictation.stop()` cancels the session (stop() discards
+    /// uncommitted interims by design), so submitting mid-dictation keeps the answer.
+    private func commitInterimForSubmit() {
+        draftAnswer = SpeechRecognitionManager.appendTranscript(
+            current: draftAnswer, transcript: dictation.interimTranscript)
+        state.recordAnswer(draftAnswer)
     }
 
     /// Live interim transcript prefixed for VoiceOver (S1).

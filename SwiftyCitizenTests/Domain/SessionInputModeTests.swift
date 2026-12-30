@@ -39,6 +39,7 @@ struct SessionInputModeTests {
         var state = FlashcardState(questions: [makeQuestion()])
         state.toggleInputMode()
         #expect(state.canSubmitAnswer(interimTranscript: "") == false)
+        #expect(state.canSubmitAnswer(interimTranscript: "   ") == false)
         #expect(state.canSubmitAnswer(interimTranscript: "a constitutional") == true)
         state.recordAnswer("a constitutional republic")
         #expect(state.canSubmitAnswer(interimTranscript: "") == true)

@@ -36,9 +36,9 @@ public struct FlashcardState {
     /// transcript because the typed field is hidden; text mode only the field.
     public func canSubmitAnswer(interimTranscript: String = "") -> Bool {
         let hasFieldAnswer = !(currentAnswer?.isEmpty ?? true)
-        return inputMode == .voice
-            ? hasFieldAnswer || !interimTranscript.isEmpty
-            : hasFieldAnswer
+        let hasLiveTranscript =
+            !interimTranscript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return inputMode == .voice ? hasFieldAnswer || hasLiveTranscript : hasFieldAnswer
     }
 
     public private(set) var inputMode: SessionInputMode = .text
