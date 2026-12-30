@@ -274,6 +274,47 @@ struct SpeechRecognitionManagerTests {
         #expect(harness.manager.isDictating)
     }
 
+    // MARK: - Stale note lifecycle across cards (JD-B-001)
+
+    @Test
+    func clearNoticeRemovesStaleCapNoticeSoAFreshCardDoesNotReadCapped() {
+        let harness = Harness()
+        harness.manager.start(expectedAnswerText: "")
+        // The recording cap fired on the previous card (endForCap): the interim
+        // was committed and the note published, exactly as in the study loop.
+        harness.session.emitInterim("partial answer")
+        harness.manager.endForCap()
+        #expect(harness.manager.notice == .timeLimitReached)
+        #expect(harness.deliveredTranscripts == ["partial answer"])
+
+        // With the stale note, a fresh card with no committed answer derives
+        // `capped` — the false "answer committed" affordance next to a disabled
+        // submit button (JD-B-001).
+        let staleState = VoiceFeedback.state(
+            isDictating: harness.manager.isDictating,
+            hasCommittedAnswer: false,
+            notice: harness.manager.notice)
+        #expect(staleState == .capped)
+
+        // The view clears the note when the card advances (persistAttempt).
+        harness.manager.clearNotice()
+
+        #expect(harness.manager.notice == nil)
+        let freshState = VoiceFeedback.state(
+            isDictating: harness.manager.isDictating,
+            hasCommittedAnswer: false,
+            notice: harness.manager.notice)
+        #expect(freshState == .idle)
+    }
+
+    @Test
+    func clearNoticeIsSafeWithoutANote() {
+        let harness = Harness()
+        harness.manager.clearNotice()
+        #expect(harness.manager.notice == nil)
+        #expect(harness.manager.isDictating == false)
+    }
+
     // MARK: - Append rule (S1, D3)
 
     @Test

@@ -1005,6 +1005,11 @@ struct FlashcardSessionView: View {
             boxLevel: attempt.boxLevel
         )
         draftAnswer = ""
+        // JD-B-001: the card advanced and the committed tail is gone — the
+        // dictation note belongs to the previous card. Clear it so a stale cap
+        // notice cannot make the fresh card read `.capped` (false commit check
+        // next to a disabled submit button).
+        dictation.clearNotice()
         session?.attempts.append(record)
         session?.applyProgress(
             answeredIDs: state.questions.map(\.stableID),
