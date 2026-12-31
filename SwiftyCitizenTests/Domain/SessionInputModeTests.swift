@@ -35,6 +35,23 @@ struct SessionInputModeTests {
         #expect(state.inputMode == .voice)
     }
 
+    @Test func submitGateCountsLiveInterimTranscriptInVoiceMode() {
+        var state = FlashcardState(questions: [makeQuestion()])
+        state.toggleInputMode()
+        #expect(state.canSubmitAnswer(interimTranscript: "") == false)
+        #expect(state.canSubmitAnswer(interimTranscript: "   ") == false)
+        #expect(state.canSubmitAnswer(interimTranscript: "a constitutional") == true)
+        state.recordAnswer("a constitutional republic")
+        #expect(state.canSubmitAnswer(interimTranscript: "") == true)
+    }
+
+    @Test func submitGateFollowsTypedFieldAndIgnoresInterimInTextMode() {
+        var state = FlashcardState(questions: [makeQuestion()])
+        #expect(state.canSubmitAnswer(interimTranscript: "stray interim") == false)
+        state.recordAnswer("alpha")
+        #expect(state.canSubmitAnswer(interimTranscript: "") == true)
+    }
+
     private func makeQuestion() -> QuestionContent {
         QuestionContent(
             stableID: "2025-001",

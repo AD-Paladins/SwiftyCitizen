@@ -82,6 +82,7 @@ struct AnswerFeedback {
 struct PrimaryActionButton: View {
     let title: LocalizedStringKey
     let systemImage: String
+    var enabled: Bool = true
     let action: () -> Void
 
     @Environment(ThemeManager.self) private var themeManager
@@ -93,7 +94,10 @@ struct PrimaryActionButton: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity)
         }
-        .pillButton(background: palette.primary)
+        // Voice feedback patch: a disabled submit button reads as disabled (dimmed fill
+        // and no interaction), not as an enabled one.
+        .pillButton(background: enabled ? palette.primary : palette.dimmed)
+        .disabled(!enabled)
     }
 }
 
