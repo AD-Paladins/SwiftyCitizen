@@ -50,10 +50,12 @@ struct VoiceFeedbackStateTests {
             VoiceFeedback.state(isDictating: false, hasCommittedAnswer: false, notice: .network)
                 == .idle)
         #expect(
-            VoiceFeedback.state(isDictating: false, hasCommittedAnswer: false, notice: .engine("boom"))
+            VoiceFeedback.state(
+                isDictating: false, hasCommittedAnswer: false, notice: .engine("boom"))
                 == .idle)
         #expect(
-            VoiceFeedback.state(isDictating: false, hasCommittedAnswer: true, notice: .permissionDenied)
+            VoiceFeedback.state(
+                isDictating: false, hasCommittedAnswer: true, notice: .permissionDenied)
                 == .committed)
     }
 }
