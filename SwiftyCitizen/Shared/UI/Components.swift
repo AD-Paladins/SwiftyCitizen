@@ -83,6 +83,10 @@ struct PrimaryActionButton: View {
     let title: LocalizedStringKey
     let systemImage: String
     var enabled: Bool = true
+    /// Direction 04 (odd/tasks/voice-ui-animations.md T3): once the answer is
+    /// committed, a check draws itself next to the title. Default false keeps
+    /// every other caller's button byte-identical.
+    var showsCommitCheck: Bool = false
     let action: () -> Void
 
     @Environment(ThemeManager.self) private var themeManager
@@ -90,14 +94,66 @@ struct PrimaryActionButton: View {
 
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: systemImage)
+            if showsCommitCheck {
+                HStack(spacing: Space.sm.value) {
+                    Image(systemName: systemImage)
+                    Text(title)
+                    CommitCheckMark()
+                }
                 .font(.headline)
                 .frame(maxWidth: .infinity)
+            } else {
+                Label(title, systemImage: systemImage)
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
         }
         // Voice feedback patch: a disabled submit button reads as disabled (dimmed fill
         // and no interaction), not as an enabled one.
         .pillButton(background: enabled ? palette.primary : palette.dimmed)
         .disabled(!enabled)
+    }
+}
+
+/// Direction 04 (T3): the check that draws itself on commit — a stroked path
+/// trimmed from nothing to full (the design's `stroke-dashoffset` draw).
+/// Reduced motion renders it already drawn (the design's reduced-motion rule).
+private struct CommitCheckMark: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var drawn = false
+
+    var body: some View {
+        CheckPath()
+            .trim(from: 0, to: drawn ? 1 : 0)
+            .stroke(
+                Color.white,
+                style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round)
+            )
+            .frame(width: 16, height: 16)
+            .accessibilityHidden(true)
+            .onAppear {
+                guard !reduceMotion else {
+                    drawn = true
+                    return
+                }
+                withAnimation(.easeOut(duration: 0.25).delay(0.1)) {
+                    drawn = true
+                }
+            }
+    }
+}
+
+/// The check glyph path, scaled from the design's 16x16 viewBox
+/// (`M3 8.5 6.5 12 13 4.5`).
+private struct CheckPath: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let w = rect.width
+        let h = rect.height
+        path.move(to: CGPoint(x: w * 3 / 16, y: h * 8.5 / 16))
+        path.addLine(to: CGPoint(x: w * 6.5 / 16, y: h * 12 / 16))
+        path.addLine(to: CGPoint(x: w * 13 / 16, y: h * 4.5 / 16))
+        return path
     }
 }
 

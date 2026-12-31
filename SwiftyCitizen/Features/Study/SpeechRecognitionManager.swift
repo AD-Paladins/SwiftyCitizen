@@ -251,6 +251,17 @@ final class SpeechRecognitionManager: ObservableObject {
         }
     }
 
+    /// Clears the last non-blocking note (S3). The owning view calls this when a
+    /// card advances, so a note from the previous card cannot leak into the next
+    /// card's feedback surface (JD-B-001): a stale `.timeLimitReached` would
+    /// otherwise make `VoiceFeedback.state` read `.capped` next to a disabled
+    /// submit button with no committed answer — a false "answer committed"
+    /// affordance. Without an explicit clear the note survives until the next
+    /// `begin()` (S3), which is only safe while the same card stays on screen.
+    func clearNotice() {
+        notice = nil
+    }
+
     /// Ends the session at the recording cap (S2/D1). Unlike `stop()` — CANCEL by
     /// design for teardown paths — the cap is an in-flow boundary: it commits any
     /// interim transcript so the learner's partial answer survives, then shows a
