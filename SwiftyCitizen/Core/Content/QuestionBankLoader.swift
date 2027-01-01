@@ -27,6 +27,9 @@ struct QuestionBankResource: Codable, Hashable {
         // No `= nil` default on the stored property: a defaulted `let` in a Codable type is never
         // populated from JSON. Absent keys still decode to nil because the type is optional.
         let explanation: String?
+        // Issue #25/#72 curation: colloquial alias forms per question; optional so
+        // banks without the key decode to nil (grader treats nil as no aliases).
+        let responseAliases: [String]?
 
         func question(for version: USCISTestVersion) -> QuestionContent {
             QuestionContent(
@@ -41,7 +44,8 @@ struct QuestionBankResource: Codable, Hashable {
                 verificationDate: verificationDate,
                 isJurisdictionDependent: isJurisdictionDependent,
                 isSixtyFiveTwentyQuestion: isSixtyFiveTwentyQuestion,
-                explanation: explanation
+                explanation: explanation,
+                responseAliases: responseAliases
             )
         }
     }
@@ -116,7 +120,8 @@ struct QuestionBankLoader {
                     verificationDate: $0.verificationDate,
                     isJurisdictionDependent: $0.isJurisdictionDependent,
                     isSixtyFiveTwentyQuestion: true,
-                    explanation: $0.explanation
+                    explanation: $0.explanation,
+                    responseAliases: $0.responseAliases
                 )
             }
         } else if resource.derivedFromVersion != nil {

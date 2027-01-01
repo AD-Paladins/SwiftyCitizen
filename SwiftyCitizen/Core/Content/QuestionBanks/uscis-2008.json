@@ -18,7 +18,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Democracy",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "us constitution",
+        "constitution of the united states"
+      ]
     },
     {
       "officialQuestion": "What does the Constitution do?",
@@ -132,7 +136,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Democracy",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "declared independence"
+      ]
     },
     {
       "officialQuestion": "What are two rights in the Declaration of Independence?",
@@ -180,7 +187,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Democracy",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "capitalism"
+      ]
     },
     {
       "officialQuestion": "What is the “rule of law”?",
@@ -728,7 +738,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "democrats and republicans"
+      ]
     },
     {
       "officialQuestion": "What is the political party of the President now?",
@@ -776,7 +789,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Rights and Responsibilities",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "eighteen years old",
+        "18 years old"
+      ]
     },
     {
       "officialQuestion": "What is one responsibility that is only for United States citizens?",
@@ -918,7 +935,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Rights and Responsibilities",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "april 15th"
+      ]
     },
     {
       "officialQuestion": "When must all men register for the Selective Service?",
@@ -1033,7 +1053,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Colonial Period and Independence",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "july 4th 1776",
+        "july fourth 1776"
+      ]
     },
     {
       "officialQuestion": "There were 13 original states. Name three.",
@@ -1225,7 +1249,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "1800s",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "states rights"
+      ]
     },
     {
       "officialQuestion": "What was one important thing that Abraham Lincoln did?",
@@ -1299,7 +1326,9 @@
       "responseAliases": [
         "Vietnam",
         "World War 1",
-        "World War 2"
+        "World War 2",
+        "wwii",
+        "world war two"
       ]
     },
     {
@@ -1330,7 +1359,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "fdr"
+      ]
     },
     {
       "officialQuestion": "Who did the United States fight in World War II?",
@@ -1421,7 +1453,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "9/11",
+        "september 11 attacks"
+      ]
     },
     {
       "officialQuestion": "Name one American Indian tribe in the United States. [USCIS Officers will be supplied with a list of federally recognized American Indian tribes.]",
@@ -1473,7 +1509,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Geography",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "mississippi river"
+      ]
     },
     {
       "officialQuestion": "What ocean is on the West Coast of the United States?",
@@ -1582,7 +1621,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Geography",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "washington dc"
+      ]
     },
     {
       "officialQuestion": "Where is the Statue of Liberty?",
@@ -1614,7 +1656,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Symbols",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "thirteen colonies"
+      ]
     },
     {
       "officialQuestion": "Why does the flag have 50 stars?",
@@ -1631,7 +1676,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Symbols",
       "isJurisdictionDependent": true,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "fifty states"
+      ]
     },
     {
       "officialQuestion": "What is the name of the national anthem?",
@@ -1661,7 +1709,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Holidays",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "july fourth",
+        "fourth of july"
+      ]
     },
     {
       "officialQuestion": "Name two national U.S. holidays.",
