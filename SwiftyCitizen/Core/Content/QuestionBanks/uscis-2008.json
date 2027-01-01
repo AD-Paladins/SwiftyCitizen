@@ -174,7 +174,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Democracy",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "you can believe any god or none"
+      ]
     },
     {
       "officialQuestion": "What is the economic system in the United States?",
@@ -583,7 +586,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "gives advice to the president"
+      ]
     },
     {
       "officialQuestion": "What are two Cabinet-level positions?",
@@ -631,7 +637,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "settles disputes"
+      ]
     },
     {
       "officialQuestion": "What is the highest court in the United States?",
