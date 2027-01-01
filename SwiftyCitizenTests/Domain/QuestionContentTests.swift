@@ -264,10 +264,12 @@ struct QuestionContentTests {
             verificationDate: Date(timeIntervalSince1970: 0),
             isJurisdictionDependent: false,
             isSixtyFiveTwentyQuestion: false,
-            explanation: "Congress writes the laws."
+            explanation: "Congress writes the laws.",
+            responseAliases: nil
         )
         let content = record.question(for: .twoThousandTwentyFive)
         #expect(content.explanation == "Congress writes the laws.")
+        #expect(content.responseAliases == nil)
     }
 
     // MARK: AnswerCard explanation decision point
