@@ -39,11 +39,26 @@ struct QuestionReaderExpansion: Equatable {
 struct QuestionReaderView: View {
     let configuration: OnboardingConfiguration
 
+    @Environment(OfficialAnswersService.self) private var officialAnswers
+    @Query private var answerOverrides: [ManualAnswerOverride]
+
     @State private var expansion = QuestionReaderExpansion()
+
+    /// Stored manual overrides in the resolver's key format (same seam as flashcards,
+    /// spec T2): the reader must show EFFECTIVE answers, not raw bank placeholders.
+    private var overrideSnapshots: [String: String] {
+        ManualAnswerOverrideStore.map(from: answerOverrides)
+    }
 
     private var bank: [QuestionContent] {
         let version = configuration.selectedTestVersion ?? .twoThousandEight
-        return (try? QuestionBankLoader().load(version: version)) ?? []
+        let raw = (try? QuestionBankLoader().load(version: version)) ?? []
+        return OfficialAnswerResolver.apply(
+            to: raw,
+            jurisdictionCode: configuration.jurisdictionCode,
+            data: officialAnswers.current,
+            overrides: overrideSnapshots
+        )
     }
 
     private var grouped: [(topic: String, rows: [QuestionContent])] {
