@@ -57,7 +57,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "makes the government"
+      ]
     },
     {
       "officialQuestion": "The U.S. Constitution starts with the words “We the People.” What does “We the People” mean?",
@@ -76,7 +79,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "rule by the people"
+      ]
     },
     {
       "officialQuestion": "How are changes made to the U.S. Constitution?",
@@ -108,7 +114,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "our basic rights"
+      ]
     },
     {
       "officialQuestion": "How many amendments does the U.S. Constitution have?",
@@ -225,7 +234,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "nobody is above the law",
+        "the law applies to everyone"
+      ]
     },
     {
       "officialQuestion": "Many documents influenced the U.S. Constitution. Name one.",
@@ -264,7 +277,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "no one part gets too much power"
+      ]
     },
     {
       "officialQuestion": "Name the three branches of government.",
@@ -327,7 +343,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "upper and lower chambers"
+      ]
     },
     {
       "officialQuestion": "Name one power of the U.S. Congress.",
@@ -434,7 +453,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "to follow the people"
+      ]
     },
     {
       "officialQuestion": "How many senators does each state have?",
@@ -511,7 +533,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": true,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "everyone in the state"
+      ]
     },
     {
       "officialQuestion": "Who elects U.S. senators?",
@@ -526,7 +551,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": true,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "people in their state"
+      ]
     },
     {
       "officialQuestion": "Who does a member of the House of Representatives represent?",
@@ -544,7 +572,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": true,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "people in their district"
+      ]
     },
     {
       "officialQuestion": "Who elects members of the House of Representatives?",
@@ -559,7 +590,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": true,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "people in their district"
+      ]
     },
     {
       "officialQuestion": "Some states have more representatives than other states. Why?",
@@ -762,7 +796,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "gives advice to the president"
+      ]
     },
     {
       "officialQuestion": "What are two Cabinet-level positions?",
@@ -848,7 +885,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "settles disputes"
+      ]
     },
     {
       "officialQuestion": "What is the highest court in the United States?",
@@ -1247,7 +1287,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Colonial Period and Independence",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "indigenous people"
+      ]
     },
     {
       "officialQuestion": "What group of people was taken and sold as slaves?",
@@ -1808,7 +1851,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "fdr"
+      ]
     },
     {
       "officialQuestion": "Why did the United States enter World War II?",
@@ -1972,7 +2018,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "9/11",
+        "september 11 attacks"
+      ]
     },
     {
       "officialQuestion": "Name one U.S. military conflict after the September 11, 2001 attacks.",
@@ -2137,7 +2187,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Symbols",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "star spangled banner"
+      ]
     },
     {
       "officialQuestion": "The Nation’s first motto was “E Pluribus Unum.” What does that mean?",
