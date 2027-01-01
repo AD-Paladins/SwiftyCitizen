@@ -17,9 +17,27 @@ struct ContentView: View {
     @Query private var answerOverrides: [ManualAnswerOverride]
     @State private var dismissedConflictIDs: Set<String> = []
 
+#if DEBUG
+    /// UI-verification hook (PENDING.md §4): on a fresh simulator there is no saved
+    /// configuration, so `-uiOpenReader` supplies a default 2008 configuration that lets the
+    /// shell — and the HomeDashboardView reader hook — render headless.
+    private static let debugFallbackConfiguration: OnboardingConfiguration? = {
+        guard CommandLine.arguments.contains("-uiOpenReader") else { return nil }
+        return OnboardingConfiguration(
+            filingDate: nil,
+            selectedTestVersion: .twoThousandEight,
+            isSixtyFiveTwentyEligible: false,
+            disclaimerAccepted: true,
+            shuffleQuestions: false
+        )
+    }()
+#else
+    private static let debugFallbackConfiguration: OnboardingConfiguration? = nil
+#endif
+
     var body: some View {
         Group {
-            if let configuration = savedConfigurations.first?.configuration {
+            if let configuration = savedConfigurations.first?.configuration ?? Self.debugFallbackConfiguration {
                 MainTabView(configuration: configuration)
             } else {
                 NavigationStack {

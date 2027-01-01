@@ -21,8 +21,10 @@ Shared cross-platform plan and the owner's verbatim request:
 
 ## Tasks
 
-- T1 (S1–S5) — reader screen + entry point + tests. [pending — implementation
-  awaits owner authorization]
+- T1 (S1–S5) — reader screen + entry point + tests. [done — commit `306f69b`,
+  PR #77; `QuestionReaderView` + `QuestionReaderExpansion` + entry from
+  Settings + 4 xcstrings keys (en/es-419) + `QuestionReaderExpansionTests`
+  (3 tests, TEST SUCCEEDED) + `xcodebuild` BUILD SUCCEEDED]
 
 ## Log
 
