@@ -29,7 +29,8 @@ public enum MockTestReviewOutcome: Equatable {
 }
 
 /// One review-list row. `userResponse` is nil for skipped questions;
-/// `correctAnswer` (accepted answer variants) is present on incorrect rows only.
+/// `correctAnswer` (accepted answer variants) is present on correct and incorrect
+/// rows (owner review 2026-10-03, parity with web S1: «es mejor mostrar todo»);
 public struct MockTestReviewRow: Equatable, Identifiable {
     public let stableID: String
     public let questionText: String
@@ -97,9 +98,7 @@ public func buildMockTestReviewRows(
                     questionText: question.officialQuestion,
                     outcome: answer.isCorrect ? .correct : .incorrect,
                     userResponse: answer.response,
-                    correctAnswer: answer.isCorrect
-                        ? nil
-                        : (resolveCorrectAnswer?(question) ?? question.acceptedAnswerVariants),
+                    correctAnswer: resolveCorrectAnswer?(question) ?? question.acceptedAnswerVariants,
                     explanation: answer.isCorrect ? nil : question.explanation
                 ))
         } else if skippedByID.contains(question.stableID) {
