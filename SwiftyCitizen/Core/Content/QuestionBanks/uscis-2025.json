@@ -1038,7 +1038,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "states have the leftover powers"
+      ]
     },
     {
       "officialQuestion": "Who is the governor of your state now?",
@@ -1086,7 +1089,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Rights and Responsibilities",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "18 and older"
+      ]
     },
     {
       "officialQuestion": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?",
@@ -1176,7 +1182,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Rights and Responsibilities",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "born here"
+      ]
     },
     {
       "officialQuestion": "What are two examples of civic participation in the United States?",
