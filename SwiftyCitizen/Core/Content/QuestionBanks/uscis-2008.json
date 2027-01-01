@@ -1439,7 +1439,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "world war two"
+      ]
     },
     {
       "officialQuestion": "During the Cold War, what was the main concern of the United States?",
@@ -1741,7 +1744,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Holidays",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "star spangled banner"
+      ]
     },
     {
       "officialQuestion": "When do we celebrate Independence Day?",
@@ -1784,7 +1790,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Holidays",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "new years day"
+      ]
     }
   ]
 }
