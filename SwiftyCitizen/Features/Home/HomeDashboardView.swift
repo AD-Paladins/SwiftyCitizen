@@ -11,6 +11,13 @@ struct HomeDashboardView: View {
     private var palette: AppPalette { themeManager.palette }
     @Query private var attempts: [QuestionAttempt]
 
+#if DEBUG
+    /// UI-verification hook (PENDING.md §4): launching with `-uiOpenReader` opens the question
+    /// reader directly. Needed because this machine's Xcode install ships no Simulator GUI app,
+    /// so headless simulator screenshots cannot be driven by taps.
+    @State private var debugOpenReader = CommandLine.arguments.contains("-uiOpenReader")
+#endif
+
     /// User-configurable daily review goal (distinct questions reviewed today). Read from the
     /// persisted OnboardingConfiguration; clamped to at least 1 so the ring math never divides by zero.
     private var goal: Int { max(1, configuration.dailyReviewGoal) }
@@ -99,6 +106,15 @@ struct HomeDashboardView: View {
                 .padding(Space.lg.value)
             }
             .navigationTitle("homeTitle")
+#if DEBUG
+            .background {
+                NavigationLink(isActive: $debugOpenReader) {
+                    QuestionReaderView(configuration: configuration)
+                } label: {
+                    EmptyView()
+                }
+            }
+#endif
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {
