@@ -30,4 +30,11 @@ in the shared core and must change in all three repos together.
 
 - L1 — Owner: «Abre odd pero tambien me gustaria que armes los odd de ios y android
   de ser necesario. No quiero que se nos pase absolutamente nada ya que debemos
-  mantener buena paridad entre plataformas.» Findings verbatim in the web doc.
+  mantener buena paridad entre plataformas.» Findings verbatim in the web doc.- L2 — Parity reconnaissance (2026-10-03, inline; explorer unavailable): S3 gap
+  CONFIRMED — `InterviewSessionView.onAppear` calls `beginInterview()` directly, no
+  start/setup screen (same gap the web had; web fixed in `web-interview-fixes.md`
+  L5). S1 PARTIAL — `MockTestResultView` renders `officialVariantsBlock` from
+  `row.correctAnswer`, so the view can show official answers on correct rows;
+  whether the iOS core review builder populates `correctAnswer` on correct rows is
+  UNVERIFIED (exploration budget exhausted; next step). S4 — native voice controls
+  exist (`MicButton`, `InputModeToggleButton`); verification pending.
