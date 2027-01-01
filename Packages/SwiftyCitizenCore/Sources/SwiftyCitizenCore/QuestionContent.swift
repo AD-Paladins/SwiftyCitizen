@@ -25,6 +25,9 @@ public struct QuestionContent: Codable, Hashable, Identifiable {
     // initializer parameter below instead, which keeps existing 11-arg call sites compiling
     // while still decoding present keys.
     public let explanation: String?
+    // Grader-only colloquial answer forms (owner T2 hybrid, parity with the web
+    // core): never displayed. Optional + backward-compatible like `explanation`.
+    public let responseAliases: [String]?
 
     public init(
         stableID: String,
@@ -38,7 +41,8 @@ public struct QuestionContent: Codable, Hashable, Identifiable {
         verificationDate: Date?,
         isJurisdictionDependent: Bool,
         isSixtyFiveTwentyQuestion: Bool,
-        explanation: String? = nil
+        explanation: String? = nil,
+        responseAliases: [String]? = nil
     ) {
         self.stableID = stableID
         self.testVersion = testVersion
@@ -52,6 +56,7 @@ public struct QuestionContent: Codable, Hashable, Identifiable {
         self.isJurisdictionDependent = isJurisdictionDependent
         self.isSixtyFiveTwentyQuestion = isSixtyFiveTwentyQuestion
         self.explanation = explanation
+        self.responseAliases = responseAliases
     }
 
     public var id: String { stableID }
