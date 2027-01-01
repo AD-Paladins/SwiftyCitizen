@@ -1,5 +1,7 @@
+import SwiftData
 import SwiftUI
 import SwiftyCitizenCore
+import SwiftyCitizenNetworking
 
 /// Issue #64 (S1/S2/S5) — session-only expansion state for the question reader.
 /// Pure value type so the toggle/reveal-all logic is unit-testable without a
