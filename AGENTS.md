@@ -10,6 +10,7 @@
 ## Project Skills
 
 - `skills/xcode27-accessibility/SKILL.md` — accessibility testing with Xcode 27 / Device Hub (terminal + simulator). Load before any build/test/simulator/device work, or when the user mentions VoiceOver, Dynamic Type, contrast, `simctl`, `devicectl`, `performAccessibilityAudit`, or "testar accesibilidad por terminal/simulador". Details: `references/commands.md` and `references/gotchas.md`.
+- `skills/odd-plan-audit/SKILL.md` — audit an ODD feature plan (`odd/tasks/<feature>.md`) against the 9 ODD criteria. Always asks first whether the audit runs sequentially or in parallel. Read-only; does not modify the plan.
 
 ## Git hooks (GGA)
 
