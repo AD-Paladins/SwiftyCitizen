@@ -841,7 +841,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Rights and Responsibilities",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "jury duty"
+      ]
     },
     {
       "officialQuestion": "Name one right only for United States citizens.",
@@ -877,7 +880,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Rights and Responsibilities",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "free speech"
+      ]
     },
     {
       "officialQuestion": "What do we show loyalty to when we say the Pledge of Allegiance?",
@@ -952,7 +958,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Rights and Responsibilities",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "volunteer for campaigns"
+      ]
     },
     {
       "officialQuestion": "When is the last day you can send in federal income tax forms?",
@@ -1022,7 +1031,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Colonial Period and Independence",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "indigenous people"
+      ]
     },
     {
       "officialQuestion": "What group of people was taken to America and sold as slaves?",
@@ -1132,7 +1144,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Colonial Period and Independence",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "they wrote the constitution"
+      ]
     },
     {
       "officialQuestion": "When was the Constitution written?",
