@@ -174,7 +174,11 @@ struct MockTestReviewRowCard: View {
 
             mark
 
-            if case .incorrect = row.outcome {
+            if case .correct = row.outcome {
+                // Owner review S1 (parity with web, «es mejor mostrar todo»): correct
+                // rows show the learner's response and the official answers too.
+                comparisonBlock
+            } else if case .incorrect = row.outcome {
                 comparisonBlock
                 explanationBlock
             }
@@ -233,8 +237,9 @@ struct MockTestReviewRowCard: View {
             answerBlock(
                 title: String(localized: "studyFlashcardYourAnswer"),
                 text: row.userResponse ?? "",
-                systemImage: "xmark.circle.fill",
-                color: palette.danger
+                systemImage:
+                    row.outcome == .correct ? "checkmark.circle.fill" : "xmark.circle.fill",
+                color: row.outcome == .correct ? palette.success : palette.danger
             )
             .frame(maxWidth: .infinity, alignment: .leading)
 
