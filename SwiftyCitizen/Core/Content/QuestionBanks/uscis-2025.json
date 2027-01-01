@@ -2018,7 +2018,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "kick iraq out of kuwait"
+      ]
     },
     {
       "officialQuestion": "What major event happened on September 11, 2001 in the United States?",
@@ -2240,7 +2243,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Holidays",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "july fourth"
+      ]
     },
     {
       "officialQuestion": "Name three national U.S. holidays.",
@@ -2265,7 +2271,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Holidays",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "new years day"
+      ]
     },
     {
       "officialQuestion": "What is Memorial Day?",
@@ -2280,7 +2289,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Holidays",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "remember fallen soldiers"
+      ]
     },
     {
       "officialQuestion": "What is Veterans Day?",
@@ -2296,7 +2308,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Holidays",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "thank veterans"
+      ]
     }
   ]
 }
