@@ -32,3 +32,9 @@ Shared cross-platform plan and the owner's verbatim request:
   repo: «Ese mismo modulo debe hacerse en ios y android» (2026-10-03). Doc creado
   por decisión del owner antes de la implementación; este repo bloquea push
   directo a main (GH013), así que llega vía PR.
+## GitHub
+
+- Parent issue: AD-Paladins/SwiftyCitizen#64 (iOS - Reader module).
+- Sub-issues (specs S1–S5): #67–#71.
+- Cross-repo parents: web AD-Paladins/SwiftyCitizen-Web#24 (#32–#36);
+  Android AD-Paladins/SwiftyCitizen-android#37 (#39–#43).

@@ -17,3 +17,8 @@
   candidato, en serie): core candidate pass (shared contract, no test pinned old
   contract, swift build green); UI candidate pass with note (no iOS UI tests for
   these screens — device/manual pass pending owner). Serial verdict: pass with note.
+
+## GitHub
+
+- S1 (core correctAnswer) + S3 (setup screen) landed via PR AD-Paladins/SwiftyCitizen#62.
+- Grader parity (owner T2): PR AD-Paladins/SwiftyCitizen#63.
