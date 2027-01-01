@@ -31,6 +31,9 @@ struct InterviewSessionView: View {
     @State private var state: MockTestState
     @State private var answer = ""
     @State private var confirmsExit = false
+    /// Owner review S3 (parity with web): the interview begins on an explicit
+    /// Start instead of dropping into question 1 on appear.
+    @State private var started = false
     /// Officer voice (TTS). QuestionCard's speaker control observes it too.
     @StateObject private var speech = SpeechManager()
     /// Dictation mic with the typed fallback (same manager/rules as the mock test).
@@ -68,6 +71,8 @@ struct InterviewSessionView: View {
                 }
             } else if state.isComplete {
                 completionView
+            } else if !started {
+                interviewSetupView
             } else {
                 activeSessionView
             }
@@ -76,9 +81,6 @@ struct InterviewSessionView: View {
         .navigationTitle("oralSimTitle")
         .navigationBarTitleDisplayMode(.inline)
         .background(palette.canvas.ignoresSafeArea())
-        .onAppear {
-            beginInterview()
-        }
         // The officer voice reads each question as the interview advances (T2).
         .onChange(of: state.currentIndex) { _, _ in
             readCurrentQuestion()
@@ -303,6 +305,7 @@ struct InterviewSessionView: View {
     }
 
     private func beginInterview() {
+        started = true
         sessionCoordinator.setActive(true)
         // The final transcript appends to the answer; the field stays editable.
         dictation.onFinalTranscript = { text in
@@ -314,6 +317,28 @@ struct InterviewSessionView: View {
 
     /// The officer voice reads the current question (T2); a completed interview
     /// never speaks a question the learner will not be asked.
+    // MARK: - Setup screen (owner review S3)
+
+    private var interviewSetupView: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(String(localized: "interviewSetupTitle"))
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                Text(String(localized: "interviewSetupSummary"))
+                    .font(.body)
+                    .foregroundStyle(palette.ink)
+                Button(String(localized: "interviewSetupStart")) {
+                    beginInterview()
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(palette.primary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(24)
+        }
+    }
+
     private func readCurrentQuestion() {
         guard case .active = state.phase, let question = state.currentQuestion else { return }
         speech.speak(question.officialQuestion)

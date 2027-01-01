@@ -2364,6 +2364,57 @@
         }
       }
     },
+    "interviewSetupStart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start interview"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comenzar entrevista"
+          }
+        }
+      }
+    },
+    "interviewSetupSummary" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This interview asks questions from your selected edition. Answer out loud, then type or dictate your answer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta entrevista pregunta preguntas de tu edición seleccionada. Responde en voz alta y luego escribe o dicta tu respuesta."
+          }
+        }
+      }
+    },
+    "interviewSetupTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before you begin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de comenzar"
+          }
+        }
+      }
+    },
     "mocktestSetupStartMockTest" : {
       "localizations" : {
         "en" : {
