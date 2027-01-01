@@ -70,7 +70,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Democracy",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "update to the constitution"
+      ]
     },
     {
       "officialQuestion": "What do we call the first ten amendments to the Constitution?",
@@ -208,7 +211,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "nobody is above the law",
+        "the law applies to everyone"
+      ]
     },
     {
       "officialQuestion": "Name one branch or part of the government.",
@@ -244,7 +251,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "branches stop each other",
+        "no branch controls everything"
+      ]
     },
     {
       "officialQuestion": "Who is in charge of the executive branch?",
@@ -276,7 +287,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "lawmakers write the laws"
+      ]
     },
     {
       "officialQuestion": "What are the two parts of the U.S. Congress?",
@@ -291,7 +305,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "upper and lower chambers"
+      ]
     },
     {
       "officialQuestion": "How many U.S. Senators are there?",
@@ -396,7 +413,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": true,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "everyone in the state"
+      ]
     },
     {
       "officialQuestion": "Why do some states have more Representatives than other states?",
