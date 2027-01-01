@@ -35,7 +35,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Principles of American Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "us constitution",
+        "constitution of the united states"
+      ]
     },
     {
       "officialQuestion": "Name one thing the U.S. Constitution does.",
@@ -1330,7 +1334,11 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Colonial Period and Independence",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "july 4th 1776",
+        "july fourth 1776"
+      ]
     },
     {
       "officialQuestion": "The American Revolution had many important events. Name one.",
@@ -1715,7 +1723,12 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "wwii",
+        "world war 2",
+        "world war two"
+      ]
     },
     {
       "officialQuestion": "Why did the United States enter World War I?",
@@ -2051,7 +2064,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Symbols",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "washington dc"
+      ]
     },
     {
       "officialQuestion": "Where is the Statue of Liberty?",
@@ -2083,7 +2099,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Symbols",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "thirteen colonies"
+      ]
     },
     {
       "officialQuestion": "Why does the flag have 50 stars?",
@@ -2100,7 +2119,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Symbols",
       "isJurisdictionDependent": true,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "fifty states"
+      ]
     },
     {
       "officialQuestion": "What is the name of the national anthem?",
