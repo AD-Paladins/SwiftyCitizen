@@ -722,7 +722,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "public schools"
+      ]
     },
     {
       "officialQuestion": "Who is the Governor of your state now?",
