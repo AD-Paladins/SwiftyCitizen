@@ -1295,7 +1295,12 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "Vietnam",
+        "World War 1",
+        "World War 2"
+      ]
     },
     {
       "officialQuestion": "Who was President during World War I?",
