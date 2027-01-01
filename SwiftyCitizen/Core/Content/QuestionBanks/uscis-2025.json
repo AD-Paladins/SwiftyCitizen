@@ -1489,7 +1489,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Colonial Period and Independence",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "helped us understand the constitution"
+      ]
     },
     {
       "officialQuestion": "Benjamin Franklin is famous for many things. Name one.",
@@ -1832,7 +1835,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "Recent American History and Other Important Historical Information",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "the economic crisis"
+      ]
     },
     {
       "officialQuestion": "When did the Great Depression start?",
