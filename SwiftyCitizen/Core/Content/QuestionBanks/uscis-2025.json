@@ -851,7 +851,10 @@
       "verificationDate": "2026-09-10T00:00:00Z",
       "topic": "System of Government",
       "isJurisdictionDependent": false,
-      "isSixtyFiveTwentyQuestion": false
+      "isSixtyFiveTwentyQuestion": false,
+      "responseAliases": [
+        "it picks the president"
+      ]
     },
     {
       "officialQuestion": "What is one part of the judicial branch?",
