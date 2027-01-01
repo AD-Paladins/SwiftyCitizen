@@ -1119,6 +1119,70 @@
         }
       }
     },
+    "questionReaderTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question reader"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lector de preguntas"
+          }
+        }
+      }
+    },
+    "questionReaderEntryTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read all questions"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer todas las preguntas"
+          }
+        }
+      }
+    },
+    "questionReaderShowAll" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all answers"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar todas las respuestas"
+          }
+        }
+      }
+    },
+    "questionReaderHideAll" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide all answers"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar todas las respuestas"
+          }
+        }
+      }
+    },
     "contentInfoTitle" : {
       "localizations" : {
         "en" : {

@@ -61,6 +61,24 @@ struct SettingsView: View {
                     }
                 }
                 .padding(.bottom, Space.lg.value)
+                SettingsSectionTitle(icon: "books.vertical", title: "questionReaderTitle")
+                SettingsCard {
+                    NavigationLink {
+                        QuestionReaderView(configuration: configuration)
+                    } label: {
+                        HStack(spacing: Space.md.value) {
+                            Text("questionReaderEntryTitle")
+                                .font(CivicText.bodyMD.font)
+                                .foregroundStyle(palette.ink)
+                            Spacer(minLength: Space.sm.value)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .foregroundStyle(palette.dimmed)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                }
+                .padding(.bottom, Space.lg.value)
                 SettingsSectionTitle(icon: "newspaper", title: "officialAnswersSectionTitle")
                 OfficialAnswersSection(configuration: configuration)
                     .padding(.bottom, Space.lg.value)
