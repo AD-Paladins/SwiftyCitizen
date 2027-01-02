@@ -13,8 +13,9 @@ import Foundation
 // The builder is pure: no storage, no wall clock, no bank loading — callers inject the
 // bank questions for text/topic, mirroring buildMockTestReviewRows (MockTestReview.swift).
 
-/// One row of the most-missed review list.
-public struct MistakeRow: Equatable, Identifiable {
+/// One row of the most-missed review list. Hashable so the mistakes view can use rows
+/// as `navigationDestination(item:)` bindings (odd/tasks/mistakes-view.md, T2).
+public struct MistakeRow: Equatable, Identifiable, Hashable {
     public let stableID: String
     /// Bank question text; falls back to the raw stableID when the bank lacks the card.
     public let questionText: String
