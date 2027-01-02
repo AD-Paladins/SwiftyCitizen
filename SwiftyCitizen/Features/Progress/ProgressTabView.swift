@@ -16,8 +16,8 @@ struct ProgressTabView: View {
     @Query private var sessions: [StudySession]
     private var palette: AppPalette { themeManager.palette }
 
-    /// Drives the hero's secondary actions. The mistakes screen doesn't exist yet, so this routes
-    /// to a placeholder until the real window is built (see task tracker).
+    /// Drives the hero's secondary actions: the Mistakes button opens the real most-missed
+    /// review window (odd/tasks/mistakes-view.md, issue #96).
     @State private var mistakesRoute: HeroRoute? = nil
 
     private enum HeroRoute: Hashable {
@@ -121,6 +121,13 @@ struct ProgressTabView: View {
         return ProgressAnalytics.weakSpots(attempts: snapshots, questions: bankQuestions, version: version)
     }
 
+    /// Rows for the real mistakes window (issue #96): every missed question for the active
+    /// version, ordered most-missed first. Same snapshot stream as the weak-spot analytics.
+    private var mistakeRows: [MistakeRow] {
+        guard let version = bankVersion else { return [] }
+        return buildMistakeRows(attempts: snapshots, questions: bankQuestions, version: version)
+    }
+
     private var streakCount: Int {
         StudyProgressMetrics.streak(attempts: snapshots)
     }
@@ -182,25 +189,10 @@ struct ProgressTabView: View {
                 .background(palette.canvas.ignoresSafeArea())
                 .navigationTitle("progressTitle")
                 .navigationDestination(item: $mistakesRoute) { _ in
-                    mistakesComingSoon
+                    MistakesView(configuration: configuration, rows: mistakeRows)
                 }
             }
         }
-    }
-
-    /// Placeholder for the mistakes screen — the real window doesn't exist yet (see task tracker).
-    /// The hero's Mistakes button is wired to this so it is functional and testable now.
-    private var mistakesComingSoon: some View {
-        VStack(spacing: Space.lg.value) {
-            Image(systemName: "book.fill")
-                .font(CivicText.headlineLG.font)
-                .foregroundStyle(palette.dimmed)
-            Text("progressMistakesComingSoon")
-                .font(CivicText.headlineSM.font)
-                .foregroundStyle(palette.ink)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(Space.lg.value)
     }
 
     // MARK: - 2. Mastery buckets row
