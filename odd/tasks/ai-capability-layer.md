@@ -13,7 +13,8 @@ Las specs citan los strings exactos del owner (Log L1–L8).
   implementa el mismo contrato de entrada/salida/detección/degradación contra su API on-device nativa; las
   especificaciones de estado y copy compartido son idénticas entre plataformas (artboard 04-states-matrix).
 
-- **S2 — On-device-only; BYOK fuera del MVP.** «Aqui no existe qwen4… no puedo darle mi server a todo el mundo.»
+- **S2 — On-device-only; BYOK fuera del MVP.** «la app no es solo para mi y no puedo darle mi server a todo
+  el mundo, asi que aqui no existe qwen4.»
   Inferencia 100% en el dispositivo del usuario: Apple Foundation Models (iOS 26+), ML Kit `genai-prompt` 1.0.0
   (Gemini Nano vía AICore), Chrome Prompt API (Gemini Nano). Sin servidor propio ni API keys. «wappers que usen
   gemini/siri o la membresia de cada usuario» queda como slice futuro explícito (BYOK), fuera de este MVP.
@@ -91,7 +92,7 @@ Adapter capability (idéntico en las 3 plataformas):
 - **L7** (2027-01-02, decisión del owner): «02 - Bottom Sheet, Los modelos son muy pequenios y no creo que
   puedan entablar conversaciones decentes, no creo que sea conveniente que sea un chat a menos que se use
   servicios de la nube.» → Dirección B adoptada; adaptaciones 05/06 entregadas; owner confirmó que «Se ve
-  bastante bien la tabla de estados» (04-states-matrix).
+  bastante bien la tabla de estados…» (04-states-matrix).
 - **L8** (2027-01-02, decisión del owner): «Tal vez podria quedar como una feature para futuro. Si se lo
   desarrolla pero se mantiene oculto, no hace ningun mal.» → dirección conversacional = feature futura oculta
   (S5), fuera del MVP.
