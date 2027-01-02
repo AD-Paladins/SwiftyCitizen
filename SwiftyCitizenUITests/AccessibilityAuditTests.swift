@@ -11,29 +11,29 @@ final class AccessibilityAuditTests: XCTestCase {
 
         app.buttons["Set up your test"].tap()
 
-        let disclaimer = app.switches["I understand this is a study aid, not legal advice"]
-        if disclaimer.exists && !disclaimer.isSelected {
+        // The disclaimer switch label must match Localizable.xcstrings `configDisclaimerToggle`
+        // exactly; a stale label made the tap miss, leaving `disclaimerAccepted` false so the
+        // Save button stayed disabled (`.disabled(!isValid)`, TestConfigurationView:378) and
+        // onboarding never completed (issue #97).
+        let disclaimerLabel =
+            "I understand this is an unofficial study aid, not legal or immigration advice"
+        let disclaimer = app.switches[disclaimerLabel]
+        XCTAssertTrue(
+            disclaimer.waitForExistence(timeout: 3),
+            "Disclaimer switch should be present in the configuration form"
+        )
+        if !disclaimer.isSelected {
             disclaimer.tap()
-        }
-
-        // Study language picker: tap the cell, then pick English.
-        let languageCell: XCUIElement?
-        if app.buttons["Study support"].exists {
-            languageCell = app.buttons["Study support"]
-        } else if let choose = app.staticTexts.allElementsBoundByAccessibilityElement.first(where: { $0.label == "Choose a language" }) {
-            languageCell = choose
-        } else {
-            languageCell = nil
-        }
-        if let cell = languageCell, cell.waitForExistence(timeout: 2) {
-            cell.tap()
-            if app.buttons["English"].waitForExistence(timeout: 3) {
-                app.buttons["English"].tap()
-            }
         }
 
         app.buttons["Save"].waitForExistence(timeout: 3)
         app.buttons["Save"].tap()
+        // Wait for the tab bar so callers don't race the config-sheet dismiss animation
+        // (issue #97: the old helper returned immediately and the caller's exists-check raced).
+        XCTAssertTrue(
+            app.tabBars.buttons["Home"].waitForExistence(timeout: 5),
+            "Home tab should appear after completing onboarding"
+        )
     }
 
     private func launchAndEnsureHome() throws -> XCUIApplication {

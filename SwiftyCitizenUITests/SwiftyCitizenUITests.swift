@@ -110,4 +110,22 @@ final class SwiftyCitizenUITests: XCTestCase {
         )
         try captureScreenshot(app, filename: "progress_screenshot.png")
     }
+
+    /// Issue #96 (odd/tasks/mistakes-view.md, T4): the Progress hero's Mistakes destination is
+    /// now the real MistakesView; the old placeholder text must never render again. Fresh
+    /// launches complete onboarding via the fixed helper (issue #97), reach Home, then open
+    /// Progress. Row-level behaviour is covered by the MistakeReviewTests builder unit tests.
+    @MainActor
+    func testProgressMistakesPlaceholderRemoved() throws {
+        let app = try launchAndEnsureHome()
+        app.tabBars.buttons["Progress"].tap()
+        XCTAssertTrue(
+            app.tabBars.buttons["Progress"].isSelected,
+            "Progress tab should be selected after tap"
+        )
+        XCTAssertFalse(
+            app.staticTexts["Mistakes screen coming soon"].exists,
+            "The mistakes placeholder must not render (issue #96 replaced it with MistakesView)"
+        )
+    }
 }
