@@ -15,8 +15,13 @@ final class AccessibilityAuditTests: XCTestCase {
         // exactly; a stale label made the tap miss, leaving `disclaimerAccepted` false so the
         // Save button stayed disabled (`.disabled(!isValid)`, TestConfigurationView:378) and
         // onboarding never completed (issue #97).
-        let disclaimer = app.switches["I understand this is an unofficial study aid, not legal or immigration advice"]
-        XCTAssertTrue(disclaimer.waitForExistence(timeout: 3), "Disclaimer switch should be present in the configuration form")
+        let disclaimerLabel =
+            "I understand this is an unofficial study aid, not legal or immigration advice"
+        let disclaimer = app.switches[disclaimerLabel]
+        XCTAssertTrue(
+            disclaimer.waitForExistence(timeout: 3),
+            "Disclaimer switch should be present in the configuration form"
+        )
         if !disclaimer.isSelected {
             disclaimer.tap()
         }
